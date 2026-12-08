@@ -1,0 +1,898 @@
+fileFormatVersion: 2
+guid: 4439a3c0323159148d7e40155dda18c1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7957448538080123065
+    second: FastZombieOval_v01_idle_000
+  - first:
+      213: 5268528440762101540
+    second: FastZombieOval_v01_idle_001
+  - first:
+      213: 4408903549744424739
+    second: FastZombieOval_v01_idle_002
+  - first:
+      213: 3374327893528690367
+    second: FastZombieOval_v01_idle_003
+  - first:
+      213: 8626388419439751575
+    second: FastZombieOval_v01_idle_004
+  - first:
+      213: 5432274163930874084
+    second: FastZombieOval_v01_idle_005
+  - first:
+      213: 914736308318777306
+    second: FastZombieOval_v01_idle_006
+  - first:
+      213: 8275720249240646951
+    second: FastZombieOval_v01_idle_007
+  - first:
+      213: 4846213609107549558
+    second: FastZombieOval_v01_idle_008
+  - first:
+      213: 2670499258579758396
+    second: FastZombieOval_v01_idle_009
+  - first:
+      213: 5348088445739300357
+    second: FastZombieOval_v01_idle_010
+  - first:
+      213: 3786742605865996864
+    second: FastZombieOval_v01_idle_011
+  - first:
+      213: 3623645649415569145
+    second: FastZombieOval_v01_idle_012
+  - first:
+      213: 7899907697337241489
+    second: FastZombieOval_v01_idle_013
+  - first:
+      213: 4118520540665275815
+    second: FastZombieOval_v01_idle_014
+  - first:
+      213: 4621873312152484135
+    second: FastZombieOval_v01_idle_015
+  - first:
+      213: 5856461734885447637
+    second: FastZombieOval_v01_idle_016
+  - first:
+      213: 80372971666927694
+    second: FastZombieOval_v01_idle_017
+  - first:
+      213: 3736337101484039812
+    second: FastZombieOval_v01_idle_018
+  - first:
+      213: 5830360879565606387
+    second: FastZombieOval_v01_idle_019
+  - first:
+      213: 2891821207182258766
+    second: FastZombieOval_v01_idle_020
+  - first:
+      213: 8498725845667254537
+    second: FastZombieOval_v01_idle_021
+  - first:
+      213: 5516110766948552287
+    second: FastZombieOval_v01_idle_022
+  - first:
+      213: 3116138803417820258
+    second: FastZombieOval_v01_idle_023
+  - first:
+      213: 883821794862282434
+    second: FastZombieOval_v01_idle_024
+  - first:
+      213: 6239556023214553588
+    second: FastZombieOval_v01_idle_025
+  - first:
+      213: 4328129438309402288
+    second: FastZombieOval_v01_idle_026
+  - first:
+      213: 8413113356650159308
+    second: FastZombieOval_v01_idle_027
+  - first:
+      213: 6771203997163210438
+    second: FastZombieOval_v01_idle_028
+  - first:
+      213: 1486974885975458403
+    second: FastZombieOval_v01_idle_029
+  - first:
+      213: 126914402909184839
+    second: FastZombieOval_v01_idle_030
+  - first:
+      213: 6356383924495144943
+    second: FastZombieOval_v01_idle_031
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.16796875}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac5f7ec6574353379feb32fb5814ee1e
+      internalID: 7957448538080123065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_001
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe4165463aaa577dbbe13b511fd12be6
+      internalID: 5268528440762101540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_002
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07c2495f54185d7690925e80a7f1d070
+      internalID: 4408903549744424739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_003
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d22f7873f29259d48b59f16011c58df1
+      internalID: 3374327893528690367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_004
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e583c091a24e55b8a9824a882085cb70
+      internalID: 8626388419439751575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_005
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64fdb97cc9dc54e9ab7891fab1b9a0be
+      internalID: 5432274163930874084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_006
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c80f5a204a95485bbd93b3e0f9dc8c9
+      internalID: 914736308318777306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_007
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 235548aa026b54788944dcc6bf1f887b
+      internalID: 8275720249240646951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_008
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 406514043a425d9fb18764fc904e0d4d
+      internalID: 4846213609107549558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_009
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b11c51efbd75d8c90152fb547fa1aa1
+      internalID: 2670499258579758396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_010
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9588e1e5aca5c33adc8cd9b6b106f4e
+      internalID: 5348088445739300357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_011
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 228e704b57045617bd89c9fcf54b40ef
+      internalID: 3786742605865996864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_012
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15cca4e4b6bd5bada5801cf705a961b5
+      internalID: 3623645649415569145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_013
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3d9f221def851d49d0cf6fab3f44ad6
+      internalID: 7899907697337241489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_014
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b6132c86de3595fabb8ce5d88e024ec
+      internalID: 4118520540665275815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_015
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8f79bb2133451459952bda271036c6b
+      internalID: 4621873312152484135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_016
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70a89497e4ad58a898eb5e46ca160843
+      internalID: 5856461734885447637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_017
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e120277f8985e99a6f97ddf1862c79e
+      internalID: 80372971666927694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_018
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b1381098ca95f6389aae74fd585b2f2
+      internalID: 3736337101484039812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_019
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 142200c34da055b4a4f1290f28c78ed3
+      internalID: 5830360879565606387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_020
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b31da29556552fb83a40b7d3863aa49
+      internalID: 2891821207182258766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_021
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 707fdb1b577e524fa1098334f95c5903
+      internalID: 8498725845667254537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_022
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1145b6488d7f503cb8bc660adcccaa8d
+      internalID: 5516110766948552287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_023
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8475a5d61645a55aa27ad3389ee5fc8
+      internalID: 3116138803417820258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 873c97d1a2bd5cb9aa19418f03a5c965
+      internalID: 883821794862282434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_025
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ef3ee88eb5c5bf39f2a4ca3acc877a5
+      internalID: 6239556023214553588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_026
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45dfdb6799605387ad3aae05c15e8fa2
+      internalID: 4328129438309402288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_027
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 464bb0a73b555b52836ad8bfa4ccc31a
+      internalID: 8413113356650159308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_028
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9642cde00fbb51c5afc372c7ef9e16ec
+      internalID: 6771203997163210438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_029
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52f600908f6e592b9d907d71d5b5c75c
+      internalID: 1486974885975458403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_030
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90a0817375035dfb851b904d071d2598
+      internalID: 126914402909184839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FastZombieOval_v01_idle_031
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a370e89436805d8da61d45d63dd70dbb
+      internalID: 6356383924495144943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 7f4682f1913354d8991b6386226333ea
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      FastZombieOval_v01_idle_000: 7957448538080123065
+      FastZombieOval_v01_idle_001: 5268528440762101540
+      FastZombieOval_v01_idle_002: 4408903549744424739
+      FastZombieOval_v01_idle_003: 3374327893528690367
+      FastZombieOval_v01_idle_004: 8626388419439751575
+      FastZombieOval_v01_idle_005: 5432274163930874084
+      FastZombieOval_v01_idle_006: 914736308318777306
+      FastZombieOval_v01_idle_007: 8275720249240646951
+      FastZombieOval_v01_idle_008: 4846213609107549558
+      FastZombieOval_v01_idle_009: 2670499258579758396
+      FastZombieOval_v01_idle_010: 5348088445739300357
+      FastZombieOval_v01_idle_011: 3786742605865996864
+      FastZombieOval_v01_idle_012: 3623645649415569145
+      FastZombieOval_v01_idle_013: 7899907697337241489
+      FastZombieOval_v01_idle_014: 4118520540665275815
+      FastZombieOval_v01_idle_015: 4621873312152484135
+      FastZombieOval_v01_idle_016: 5856461734885447637
+      FastZombieOval_v01_idle_017: 80372971666927694
+      FastZombieOval_v01_idle_018: 3736337101484039812
+      FastZombieOval_v01_idle_019: 5830360879565606387
+      FastZombieOval_v01_idle_020: 2891821207182258766
+      FastZombieOval_v01_idle_021: 8498725845667254537
+      FastZombieOval_v01_idle_022: 5516110766948552287
+      FastZombieOval_v01_idle_023: 3116138803417820258
+      FastZombieOval_v01_idle_024: 883821794862282434
+      FastZombieOval_v01_idle_025: 6239556023214553588
+      FastZombieOval_v01_idle_026: 4328129438309402288
+      FastZombieOval_v01_idle_027: 8413113356650159308
+      FastZombieOval_v01_idle_028: 6771203997163210438
+      FastZombieOval_v01_idle_029: 1486974885975458403
+      FastZombieOval_v01_idle_030: 126914402909184839
+      FastZombieOval_v01_idle_031: 6356383924495144943
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1d1e7dcf0ce4464959f61eeb728a398, type: 3}
+  m_Name: wave.survival
+  m_EditorClassIdentifier: 
+  editorNotes: 
+  Data:
+    Source: 1
+    Id: wave.survival
+    FirstStage: stage.early
+    LaterStage: stage.later
+    BossStage: stage.boss
+    NormalCharacter: enemy
+    FastCharacter: fastEnemy
+    EliteCharacter: elite
+    BossCharacter: boss
+    EliteAt: 60
+    BossAt: 180
+    RefillInterval: 0.5
+    HealthPerRound: 0.2
+    DamagePerRound: 0.1
+    MaxAlive: 200
+    RefillNormal: 2
+    RefillBoss: 1
+    BatchPerRound: 2
+    MaxBatch: 20

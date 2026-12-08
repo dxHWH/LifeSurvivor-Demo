@@ -1,0 +1,176 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using GamePlayArchitecture;
+using GamePlayArchitecture.Combat;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace LifeSurvivor
+{
+    /// <summary>
+    /// 多类型身体池和共享 AI 池的拥有者。WaveDirector 排请求，本类在镜头 LateTick 后按容量投放。
+    /// Boss 优先；普通积压共用限速额度；死亡转发与换轮始终绑定本次出生身份。
+    /// </summary>
+    [DisallowMultipleComponent]
+    public sealed class EnemySpawner : AActor
+    {
+        [SerializeField] private EnemyPawn[] enemyPrefabs;
+        [SerializeField] private CombatWaveAsset waveSettings;
+        [SerializeField] private Camera spawnCamera;
+        [SerializeField, Min(0)] private int initialPoolCapacity = 8;
+        [SerializeField, Min(0.01f)] private float spawnMargin = 2.5f;
+        [SerializeField, Min(0)] private float stoppingDistance = 0.9f;
+        private readonly Dictionary<string, ActorPool<EnemyPawn>> _pools = new Dictionary<string, ActorPool<EnemyPawn>>();
+        private readonly HashSet<EnemyPawn> _live = new HashSet<EnemyPawn>();
+        private ActorPool<EnemyAIController> _controllers;
+        private Transform _poolRoot, _factoryRoot;
+        private APawn _target;
+        private AGameState _gameState;
+        private CombatSessionBehaviour _combatSession;
+        private bool _running, _spawnQueued;
+        private int _generation;
+        private CombatIdentity _bossIdentity;
+        public WaveDirector Waves { get; private set; }
+        public EnemyPawn Boss { get; private set; }
+        /// <summary>包含等待安全归还的槽位，防止同帧死亡与生成绕过总容量。</summary>
+        public int EnemyCount => _pools.Values.Sum(pool => pool.CountActive);
+        public bool IsSpawning => _running;
+        public event Action<EnemyDeath> EnemyDied;
+        private bool CanSpawn => _running && isActiveAndEnabled && IsTickEnabled && !IsRetiring &&
+            _combatSession != null && _combatSession.CanFight && Time.timeScale > 0 &&
+            _target != null && _target.CanBePossessed && _gameState != null &&
+            _gameState.MatchState == AGameState.EMatchState.InProgress && spawnCamera != null && spawnCamera.isActiveAndEnabled;
+
+        /// <summary>新局清旧池与出生身份，再按当前 Catalog 创建独立调度会话。</summary>
+        public void StartSpawning(APawn target, AGameState gameState, CombatSessionBehaviour combatSession)
+        {
+            if (_running) return;
+            StopSpawning(); DisposePools();
+            if (waveSettings == null || enemyPrefabs == null || spawnCamera == null || !spawnCamera.orthographic ||
+                Mathf.Abs(spawnCamera.transform.forward.z) < 0.9999f || target == null || gameState == null || combatSession == null)
+                throw new InvalidOperationException("Assign wave settings, enemy prefabs and an XY orthographic spawn camera.");
+            _target = target; _gameState = gameState; _combatSession = combatSession;
+            Waves = new WaveDirector(combatSession.Runtime.Catalog, waveSettings.Data.Id, combatSession.Runtime.Time);
+            CreatePools();
+            foreach (string id in new[] { Waves.Settings.NormalCharacter, Waves.Settings.FastCharacter, Waves.Settings.EliteCharacter, Waves.Settings.BossCharacter })
+                if (!_pools.ContainsKey(id)) throw new InvalidOperationException("Missing enemy prefab for " + id);
+            _running = true;
+            // 首批不等待间隔，位置仍在本帧镜头更新后采样。
+            QueueSpawn();
+        }
+        public void StopSpawning()
+        { _running = _spawnQueued = false; ++_generation; }
+
+        /// <summary>结束不产生死亡奖励；先禁生成，再走身体与 AI 的成对归还。</summary>
+        public void StopRun()
+        {
+            StopSpawning();
+            Waves?.CancelPending();
+            foreach (var pawn in _live.ToArray()) if (pawn != null && !pawn.IsRetiring) pawn.Despawn();
+            _live.Clear(); Boss = null; _bossIdentity = default;
+        }
+        public override void Tick(float deltaTime)
+        { base.Tick(deltaTime); if (CanSpawn && deltaTime > 0) QueueSpawn(); }
+
+        private void QueueSpawn()
+        {
+            if (_spawnQueued) return;
+            _spawnQueued = true; int generation = _generation;
+            World.Defer(() =>
+            {
+                if (this == null || generation != _generation) return;
+                _spawnQueued = false;
+                if (!CanSpawn) return;
+                Waves.Advance(_combatSession.Runtime.Time);
+                while (Waves.Bosses.Count > 0 && EnemyCount < Waves.Settings.MaxAlive)
+                {
+                    if (!SpawnEnemy(Waves.Bosses.Peek())) break;
+                    Waves.Bosses.Dequeue();
+                }
+                if (Waves.Normal.Count == 0) return;
+                var first = Waves.Normal.Peek();
+                int budget = first.Fresh ? first.Types.Length - first.Cursor : Waves.RefillDue ?
+                    (Waves.BossPresent ? Waves.Settings.RefillBoss : Waves.Settings.RefillNormal) : 0;
+                first.Fresh = false;
+                // 满员也消费本次检查机会，不能积攒补发次数。
+                while (budget-- > 0 && Waves.Normal.Count > 0 && Waves.Bosses.Count == 0 && EnemyCount < Waves.Settings.MaxAlive)
+                {
+                    var batch = Waves.Normal.Peek();
+                    if (!SpawnEnemy(batch.Types[batch.Cursor])) break;
+                    Waves.ConsumeNormal();
+                }
+            });
+        }
+        private bool SpawnEnemy(string type)
+        {
+            if (type == Waves.Settings.BossCharacter && Boss != null && Boss.Combat.Target.IsAlive) return false;
+            if (!OffscreenSpawnArea.TrySample(spawnCamera, _target.transform.position.z, spawnMargin, out Vector3 position)) return false;
+            var settings = Waves.Settings;
+            EnemyPawn enemy = _pools[type].Acquire(pawn =>
+            {
+                pawn.SetSpawnPosition(position);
+                pawn.InitializeCombat(_combatSession, NotifyEnemyDeath, Waves.Round, settings.HealthPerRound, settings.DamagePerRound);
+            });
+            if (enemy == null) return false;
+            var controller = _controllers.Acquire(ai => ai.Configure(_target, _gameState, stoppingDistance));
+            if (controller == null) { enemy.Despawn(); return false; }
+            controller.Possess(enemy);
+            if (controller.ControlledPawn != enemy) { enemy.Despawn(); controller.Despawn(); return false; }
+            _live.Add(enemy); enemy.Retired += RemoveEnemy;
+            if (type == settings.BossCharacter)
+            {
+                Boss = enemy; _bossIdentity = enemy.Combat.Target.Identity;
+                Waves.BossEntered(_combatSession.Runtime.Time);
+            }
+            return true;
+        }
+        private void RemoveEnemy(EnemyPawn pawn)
+        { pawn.Retired -= RemoveEnemy; _live.Remove(pawn); }
+
+        private void NotifyEnemyDeath(EnemyDeath death)
+        {
+            bool nextRound = death.Result.Target.Equals(_bossIdentity);
+            if (nextRound) { _bossIdentity = default; Boss = null; }
+            // 掉落先收到有效会话；订阅者结束本局时不再推进轮次。
+            try { EnemyDied?.Invoke(death); }
+            finally { if (nextRound && _running && _combatSession.CanFight) Waves.BossDefeated(_combatSession.Runtime.Time); }
+        }
+        private void CreatePools()
+        {
+            _poolRoot = new GameObject("Enemies").transform;
+            SceneManager.MoveGameObjectToScene(_poolRoot.gameObject, gameObject.scene);
+            _factoryRoot = new GameObject("Inactive Factory").transform;
+            _factoryRoot.SetParent(_poolRoot, false); _factoryRoot.gameObject.SetActive(false);
+            int capacity = Waves.Settings.MaxAlive;
+            foreach (var prefab in enemyPrefabs)
+            {
+                if (prefab == null || prefab.GetComponent<CombatantBehaviour>()?.CharacterAsset == null)
+                    throw new InvalidOperationException("Every enemy prefab requires a character definition.");
+                string id = prefab.GetComponent<CombatantBehaviour>().CharacterAsset.Data.Id;
+                int initial = prefab.Kind == EnemyKind.Normal ? Mathf.Min(initialPoolCapacity, capacity) : 0;
+                _pools.Add(id, new ActorPool<EnemyPawn>(initial, () => CreateEnemy(prefab), capacity));
+            }
+            _controllers = new ActorPool<EnemyAIController>(Mathf.Min(initialPoolCapacity, capacity), CreateController, capacity);
+        }
+        private EnemyPawn CreateEnemy(EnemyPawn prefab)
+        {
+            var enemy = Instantiate(prefab, _factoryRoot, false);
+            enemy.gameObject.SetActive(false); enemy.transform.SetParent(_poolRoot, false);
+            return enemy;
+        }
+        private EnemyAIController CreateController()
+        {
+            var instance = new GameObject("Enemy AI"); instance.SetActive(false);
+            instance.transform.SetParent(_poolRoot, false); return instance.AddComponent<EnemyAIController>();
+        }
+        private void DisposePools()
+        {
+            foreach (var pool in _pools.Values) pool.Dispose();
+            _pools.Clear(); _controllers?.Dispose(); _controllers = null;
+            if (_poolRoot != null) Destroy(_poolRoot.gameObject);
+        }
+        protected override void OnDestroy()
+        { StopRun(); DisposePools(); base.OnDestroy(); }
+    }
+}

@@ -1,0 +1,2 @@
+CooldownSeconds,Damage,Duration,Id,RecoverySeconds,Speed,TriggerRange,WarningSeconds,SpeedBuff
+4,30,0.5,dash.boss,0.7,12,6,0.8,buff.bossDashSpeed

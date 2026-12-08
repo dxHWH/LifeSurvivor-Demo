@@ -1,0 +1,5 @@
+Owner,Action,AttackCoefficient,CanCrit,Fixed,MaximumHealthFraction
+buff.contactDamage,Damage,1,false,0,0
+buff.levelHeal,Heal,0,false,0,0.1
+buff.projectileDamage,Damage,1,true,0,0
+demo.dot,Damage,0.2,false,0,0

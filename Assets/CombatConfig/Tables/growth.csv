@@ -1,0 +1,8 @@
+BaseInterval,Buff,HasLevelCap,Id,IntervalReductionPerLevel,LevelCap,Policy
+0,buff.growth.damage,false,growth.damage,0,0,Linear
+0.6,buff.growth.frequency,true,growth.frequency,0.05,5,IntervalToFrequency
+0,buff.growth.multishot,true,growth.multishot,0,3,Linear
+0,buff.growth.permanentDamage,true,growth.permanentDamage,0,5,Linear
+0,buff.growth.permanentHealth,true,growth.permanentHealth,0,5,Linear
+0,buff.growth.permanentPickup,true,growth.permanentPickup,0,5,Linear
+0,buff.growth.pierce,true,growth.pierce,0,3,Linear

@@ -1,0 +1,9 @@
+Description,Id
+GAS 风格能力样例标签，可按项目配置扩充,Ability
+GAS 风格能力样例标签，可按项目配置扩充,Ability.Attack
+GAS 风格能力样例标签，可按项目配置扩充,Ability.Cast
+GAS 风格能力样例标签，可按项目配置扩充,Event
+GAS 风格能力样例标签，可按项目配置扩充,Event.Release
+GAS 风格能力样例标签，可按项目配置扩充,State
+GAS 风格能力样例标签，可按项目配置扩充,State.Control
+GAS 风格能力样例标签，可按项目配置扩充,State.Control.Stunned

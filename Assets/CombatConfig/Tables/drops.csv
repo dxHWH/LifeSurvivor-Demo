@@ -1,0 +1,4 @@
+Experience,Gold,GoldChance,Id
+1,1,0.25,drop.normal
+15,5,1,drop.elite
+40,20,1,drop.boss

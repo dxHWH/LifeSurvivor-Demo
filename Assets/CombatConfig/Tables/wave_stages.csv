@@ -1,0 +1,4 @@
+BaseCount,CountMultiplier,FastWeight,Id,Interval,NormalWeight
+8,1,1,stage.early,10,3
+12,1,1,stage.later,8,2
+12,0.5,1,stage.boss,8,2

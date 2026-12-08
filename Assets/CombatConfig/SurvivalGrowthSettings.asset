@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e75fe2a4b31596d835830dcddb44dcb, type: 3}
+  m_Name: Survival Growth Settings
+  m_EditorClassIdentifier: 
+  Permanent:
+  - {fileID: 11400000, guid: e21802f9d6f4b8846968b721fe991765, type: 2}
+  - {fileID: 11400000, guid: 9b6920d4ed3926d4989403db39b4738d, type: 2}
+  - {fileID: 11400000, guid: 3beff9b8cd7772d49804b2031ab85188, type: 2}
+  RunUpgrades:
+  - {fileID: 11400000, guid: af33276b695fdb44a9ce9cf03455e3b8, type: 2}
+  - {fileID: 11400000, guid: 65fa7157d62b7b14695e2b504618c657, type: 2}
+  - {fileID: 11400000, guid: acda1e2ab5ca6ae42841b45e5be24950, type: 2}
+  - {fileID: 11400000, guid: 7c5b3b56c8aed12479da1dd7423fceda, type: 2}
+  LevelHeal: {fileID: 11400000, guid: e8f356e13ba6abe42862f89275eede97, type: 2}

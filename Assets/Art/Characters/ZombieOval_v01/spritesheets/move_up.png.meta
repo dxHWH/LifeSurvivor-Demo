@@ -1,0 +1,898 @@
+fileFormatVersion: 2
+guid: 45dd6d4c906f53cd8000bbd9d0f8d6df
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1988635051093505258
+    second: ZombieOval_v01_move_up_000
+  - first:
+      213: 2555298053505649
+    second: ZombieOval_v01_move_up_001
+  - first:
+      213: 7499199927227841422
+    second: ZombieOval_v01_move_up_002
+  - first:
+      213: 2973634203041970034
+    second: ZombieOval_v01_move_up_003
+  - first:
+      213: 953241719192757746
+    second: ZombieOval_v01_move_up_004
+  - first:
+      213: 5694543582821633035
+    second: ZombieOval_v01_move_up_005
+  - first:
+      213: 201588670945066418
+    second: ZombieOval_v01_move_up_006
+  - first:
+      213: 6455638561800066063
+    second: ZombieOval_v01_move_up_007
+  - first:
+      213: 3374476080726335158
+    second: ZombieOval_v01_move_up_008
+  - first:
+      213: 2741181505017225400
+    second: ZombieOval_v01_move_up_009
+  - first:
+      213: 3039047668750569766
+    second: ZombieOval_v01_move_up_010
+  - first:
+      213: 8330547243427682331
+    second: ZombieOval_v01_move_up_011
+  - first:
+      213: 4735597919066830973
+    second: ZombieOval_v01_move_up_012
+  - first:
+      213: 4930470769102213605
+    second: ZombieOval_v01_move_up_013
+  - first:
+      213: 5271004865027927576
+    second: ZombieOval_v01_move_up_014
+  - first:
+      213: 8524735315139390872
+    second: ZombieOval_v01_move_up_015
+  - first:
+      213: 2600588968471586025
+    second: ZombieOval_v01_move_up_016
+  - first:
+      213: 3897439619316136649
+    second: ZombieOval_v01_move_up_017
+  - first:
+      213: 2250632677413107122
+    second: ZombieOval_v01_move_up_018
+  - first:
+      213: 2965869473610210464
+    second: ZombieOval_v01_move_up_019
+  - first:
+      213: 7177685331285505412
+    second: ZombieOval_v01_move_up_020
+  - first:
+      213: 2205860521266059479
+    second: ZombieOval_v01_move_up_021
+  - first:
+      213: 7655496519518008712
+    second: ZombieOval_v01_move_up_022
+  - first:
+      213: 2730177407248410939
+    second: ZombieOval_v01_move_up_023
+  - first:
+      213: 8405247847453880598
+    second: ZombieOval_v01_move_up_024
+  - first:
+      213: 2061708157688034957
+    second: ZombieOval_v01_move_up_025
+  - first:
+      213: 8354990241042465429
+    second: ZombieOval_v01_move_up_026
+  - first:
+      213: 4567677335485865465
+    second: ZombieOval_v01_move_up_027
+  - first:
+      213: 1889311898729105610
+    second: ZombieOval_v01_move_up_028
+  - first:
+      213: 8692355702774765186
+    second: ZombieOval_v01_move_up_029
+  - first:
+      213: 6011964267651424408
+    second: ZombieOval_v01_move_up_030
+  - first:
+      213: 8824681406072377934
+    second: ZombieOval_v01_move_up_031
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.16796875}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5915be9e585f5f1b9d42e56bde6e9c61
+      internalID: 1988635051093505258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_001
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db399186940e5e7abfd82b67932ec3c1
+      internalID: 2555298053505649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_002
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e03d7ee175552378a8f79808517796f
+      internalID: 7499199927227841422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_003
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4db5a42aea3b5e008159de3c9dabf0eb
+      internalID: 2973634203041970034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_004
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf5c50432d315a11bbcf8db955a0a0b1
+      internalID: 953241719192757746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_005
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb90ec8cce145ad9b953c9965e08f8bb
+      internalID: 5694543582821633035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_006
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fc4340634bd54efbb3e79c6eb51c4e5
+      internalID: 201588670945066418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_007
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25c9208f13415bc49171618a9f1446dc
+      internalID: 6455638561800066063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_008
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fc2dcadf5235cf699b3d512d036cf03
+      internalID: 3374476080726335158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_009
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 647133b7ac2e5c4c96217dd5975a06c4
+      internalID: 2741181505017225400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_010
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67013becd1f554ce8090bde700e28aee
+      internalID: 3039047668750569766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_011
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b05433bf9a55404912ea256a06d9152
+      internalID: 8330547243427682331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_012
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b8c5c092f9654388609a5d757e090c1
+      internalID: 4735597919066830973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_013
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9379f256d78455058bdf013069509c31
+      internalID: 4930470769102213605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_014
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0106b24324f8567a9b30cfb33ebe0e86
+      internalID: 5271004865027927576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_015
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8183e59c3dbb5e53a2f57213cc22a84b
+      internalID: 8524735315139390872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_016
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc2817e3f2c65fa5abe9f16aec6abf64
+      internalID: 2600588968471586025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_017
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6d491b12f4959f19ed7baf421d6a7c2
+      internalID: 3897439619316136649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_018
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f2ee68fa3a75563b64333547ca7127e
+      internalID: 2250632677413107122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_019
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d89fa90ddacd54819bbe3cbbbd7dfde3
+      internalID: 2965869473610210464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_020
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cea745895595c8c912a529811b61938
+      internalID: 7177685331285505412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_021
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdb95aca588d51e0a5569e6be290473a
+      internalID: 2205860521266059479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_022
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f137b65c3695d288b62c1c5268763f0
+      internalID: 7655496519518008712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_023
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe76219eff67503a8d52696e217200e9
+      internalID: 2730177407248410939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8155f969df8b5ca6b209b8d3210286bf
+      internalID: 8405247847453880598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_025
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 733b4d81625b541eb784950fe59fc20a
+      internalID: 2061708157688034957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_026
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ace222ade4a3593091ebee22e55a4743
+      internalID: 8354990241042465429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_027
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17780e0de9d1513c92207d71df17ef2e
+      internalID: 4567677335485865465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_028
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b018ca77a33c5481ac4ef0284ff3f52c
+      internalID: 1889311898729105610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_029
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdb5ce340f5b5e27a580d8e341451dcc
+      internalID: 8692355702774765186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_030
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6002af2ba9ca5fe7979e49f03a79b1fb
+      internalID: 6011964267651424408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ZombieOval_v01_move_up_031
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3466e1e517f5c1db454ca420ecb25ef
+      internalID: 8824681406072377934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: bb27971348045e04a5f3361e01d35a18
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      ZombieOval_v01_move_up_000: 1988635051093505258
+      ZombieOval_v01_move_up_001: 2555298053505649
+      ZombieOval_v01_move_up_002: 7499199927227841422
+      ZombieOval_v01_move_up_003: 2973634203041970034
+      ZombieOval_v01_move_up_004: 953241719192757746
+      ZombieOval_v01_move_up_005: 5694543582821633035
+      ZombieOval_v01_move_up_006: 201588670945066418
+      ZombieOval_v01_move_up_007: 6455638561800066063
+      ZombieOval_v01_move_up_008: 3374476080726335158
+      ZombieOval_v01_move_up_009: 2741181505017225400
+      ZombieOval_v01_move_up_010: 3039047668750569766
+      ZombieOval_v01_move_up_011: 8330547243427682331
+      ZombieOval_v01_move_up_012: 4735597919066830973
+      ZombieOval_v01_move_up_013: 4930470769102213605
+      ZombieOval_v01_move_up_014: 5271004865027927576
+      ZombieOval_v01_move_up_015: 8524735315139390872
+      ZombieOval_v01_move_up_016: 2600588968471586025
+      ZombieOval_v01_move_up_017: 3897439619316136649
+      ZombieOval_v01_move_up_018: 2250632677413107122
+      ZombieOval_v01_move_up_019: 2965869473610210464
+      ZombieOval_v01_move_up_020: 7177685331285505412
+      ZombieOval_v01_move_up_021: 2205860521266059479
+      ZombieOval_v01_move_up_022: 7655496519518008712
+      ZombieOval_v01_move_up_023: 2730177407248410939
+      ZombieOval_v01_move_up_024: 8405247847453880598
+      ZombieOval_v01_move_up_025: 2061708157688034957
+      ZombieOval_v01_move_up_026: 8354990241042465429
+      ZombieOval_v01_move_up_027: 4567677335485865465
+      ZombieOval_v01_move_up_028: 1889311898729105610
+      ZombieOval_v01_move_up_029: 8692355702774765186
+      ZombieOval_v01_move_up_030: 6011964267651424408
+      ZombieOval_v01_move_up_031: 8824681406072377934
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

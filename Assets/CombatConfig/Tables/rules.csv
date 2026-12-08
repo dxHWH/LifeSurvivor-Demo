@@ -1,0 +1,2 @@
+Defense,DefenseK,ExternalOrder,HitLayerMask,HurtTrigger,Id,MaximumHealth,PeriodBudget,PeriodCatchUp,ProjectilePoolCapacity,ProjectilePoolInitial,PublishZeroDamage,RandomSeed,Reduction,ReductionCap
+KRatio,100,InvocationOrder,-1,PositiveHealthLoss,combat.rules,KeepCurrentClampExcess,64,BudgetedDefer,512,16,false,8102,MultiplyRemaining,0.9

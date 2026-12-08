@@ -1,0 +1,898 @@
+fileFormatVersion: 2
+guid: 783ffaec1a465daebe751507be62db2e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6795920713100134786
+    second: SurvivorOval_v01_move_right_000
+  - first:
+      213: 7693124516830045335
+    second: SurvivorOval_v01_move_right_001
+  - first:
+      213: 4449516649459051025
+    second: SurvivorOval_v01_move_right_002
+  - first:
+      213: 8677924216851337488
+    second: SurvivorOval_v01_move_right_003
+  - first:
+      213: 4039579959433821051
+    second: SurvivorOval_v01_move_right_004
+  - first:
+      213: 9189763446356042998
+    second: SurvivorOval_v01_move_right_005
+  - first:
+      213: 1261598483685799175
+    second: SurvivorOval_v01_move_right_006
+  - first:
+      213: 3819542149492845791
+    second: SurvivorOval_v01_move_right_007
+  - first:
+      213: 6030317282874822809
+    second: SurvivorOval_v01_move_right_008
+  - first:
+      213: 1870247903392138286
+    second: SurvivorOval_v01_move_right_009
+  - first:
+      213: 7429476961046687516
+    second: SurvivorOval_v01_move_right_010
+  - first:
+      213: 8156391937966107609
+    second: SurvivorOval_v01_move_right_011
+  - first:
+      213: 2147895767275006771
+    second: SurvivorOval_v01_move_right_012
+  - first:
+      213: 5586717013942369139
+    second: SurvivorOval_v01_move_right_013
+  - first:
+      213: 2442131864166289345
+    second: SurvivorOval_v01_move_right_014
+  - first:
+      213: 2521471722720398
+    second: SurvivorOval_v01_move_right_015
+  - first:
+      213: 1608401152379919100
+    second: SurvivorOval_v01_move_right_016
+  - first:
+      213: 8237834973437276396
+    second: SurvivorOval_v01_move_right_017
+  - first:
+      213: 8207967956872893054
+    second: SurvivorOval_v01_move_right_018
+  - first:
+      213: 7061252381886133524
+    second: SurvivorOval_v01_move_right_019
+  - first:
+      213: 3198624538699250385
+    second: SurvivorOval_v01_move_right_020
+  - first:
+      213: 6800848507296040522
+    second: SurvivorOval_v01_move_right_021
+  - first:
+      213: 5060471171172137841
+    second: SurvivorOval_v01_move_right_022
+  - first:
+      213: 84288722558651349
+    second: SurvivorOval_v01_move_right_023
+  - first:
+      213: 3526857156311995300
+    second: SurvivorOval_v01_move_right_024
+  - first:
+      213: 7651416507741674933
+    second: SurvivorOval_v01_move_right_025
+  - first:
+      213: 7129484161547597332
+    second: SurvivorOval_v01_move_right_026
+  - first:
+      213: 4761932308137926138
+    second: SurvivorOval_v01_move_right_027
+  - first:
+      213: 472704743484401604
+    second: SurvivorOval_v01_move_right_028
+  - first:
+      213: 4427654087204806444
+    second: SurvivorOval_v01_move_right_029
+  - first:
+      213: 2108353455683952419
+    second: SurvivorOval_v01_move_right_030
+  - first:
+      213: 3769640584955790084
+    second: SurvivorOval_v01_move_right_031
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.16796875}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fb014a883dc580f9e22c480c27e43b0
+      internalID: 6795920713100134786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_001
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcb23aa0558c59349bcfdae7e2c79f5d
+      internalID: 7693124516830045335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_002
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2568bed185695279a35e2354325c2268
+      internalID: 4449516649459051025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_003
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 804b59f0bc475f0cb0df230d39518288
+      internalID: 8677924216851337488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_004
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59490ed207d35a4ea5018e3e30823f11
+      internalID: 4039579959433821051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_005
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0216f49298e358288f648ecaf51e8fc5
+      internalID: 9189763446356042998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_006
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7fe3038438a5451bc43501ea60e8e39
+      internalID: 1261598483685799175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_007
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 517642adaca05a7c8f272a5cfcfea541
+      internalID: 3819542149492845791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_008
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e67b39ff40159ed86ac09f0c2c5abe7
+      internalID: 6030317282874822809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_009
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcd2d56f9f1059da8b648aa600e6a2a3
+      internalID: 1870247903392138286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_010
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c6d456f92bc5b4689a586127acef134
+      internalID: 7429476961046687516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_011
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abf7c6d9e4ba56dcbd672ce30e417331
+      internalID: 8156391937966107609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_012
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5e7b2fa0cb856b388d58c18b03f6941
+      internalID: 2147895767275006771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_013
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a21bc9eeb6415c1194bddf62ddd6572c
+      internalID: 5586717013942369139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_014
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4a749f83693575ca72248a463577cc7
+      internalID: 2442131864166289345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_015
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faf58bb2a3fe55bcac6c82fae94ae770
+      internalID: 2521471722720398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_016
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2dab2f9468b5aebab2edb0d32f9cbb3
+      internalID: 1608401152379919100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_017
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d7a17461c525c78876c161904fbd6ea
+      internalID: 8237834973437276396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_018
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35825fd694545b2a95cf0dbdd2449ceb
+      internalID: 8207967956872893054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_019
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9797de090efc5da9a5f28dba1079191d
+      internalID: 7061252381886133524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_020
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10f3b9e61ee45683aa18770ab39e7d09
+      internalID: 3198624538699250385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_021
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35e45f9580595a058e6b8613d4b405aa
+      internalID: 6800848507296040522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_022
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c8980b8091e5b3db602826bc8bc4e3a
+      internalID: 5060471171172137841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_023
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f0a3f29e18b52d2a3e68729ab0cddf1
+      internalID: 84288722558651349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8c0f2bed579504ca4da41ecfa7f1c27
+      internalID: 3526857156311995300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_025
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06673299e84455f7aa8ef3d38da28ce4
+      internalID: 7651416507741674933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_026
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cb7a999273958f6a47ba6ba32dedf21
+      internalID: 7129484161547597332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_027
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb0e17bce1d75d479c1ce12a74e28030
+      internalID: 4761932308137926138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_028
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d6bb6b450f85f919135146df8daaeb9
+      internalID: 472704743484401604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_029
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 214f001322e25b5cacef85effce54910
+      internalID: 4427654087204806444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_030
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b050a5098435ee680af7abd96d41ebd
+      internalID: 2108353455683952419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SurvivorOval_v01_move_right_031
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2db5c78904d55d4eb8d44dfe2494df63
+      internalID: 3769640584955790084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: e68d8eb849d4514fb35a123bb01d4e2a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      SurvivorOval_v01_move_right_000: 6795920713100134786
+      SurvivorOval_v01_move_right_001: 7693124516830045335
+      SurvivorOval_v01_move_right_002: 4449516649459051025
+      SurvivorOval_v01_move_right_003: 8677924216851337488
+      SurvivorOval_v01_move_right_004: 4039579959433821051
+      SurvivorOval_v01_move_right_005: 9189763446356042998
+      SurvivorOval_v01_move_right_006: 1261598483685799175
+      SurvivorOval_v01_move_right_007: 3819542149492845791
+      SurvivorOval_v01_move_right_008: 6030317282874822809
+      SurvivorOval_v01_move_right_009: 1870247903392138286
+      SurvivorOval_v01_move_right_010: 7429476961046687516
+      SurvivorOval_v01_move_right_011: 8156391937966107609
+      SurvivorOval_v01_move_right_012: 2147895767275006771
+      SurvivorOval_v01_move_right_013: 5586717013942369139
+      SurvivorOval_v01_move_right_014: 2442131864166289345
+      SurvivorOval_v01_move_right_015: 2521471722720398
+      SurvivorOval_v01_move_right_016: 1608401152379919100
+      SurvivorOval_v01_move_right_017: 8237834973437276396
+      SurvivorOval_v01_move_right_018: 8207967956872893054
+      SurvivorOval_v01_move_right_019: 7061252381886133524
+      SurvivorOval_v01_move_right_020: 3198624538699250385
+      SurvivorOval_v01_move_right_021: 6800848507296040522
+      SurvivorOval_v01_move_right_022: 5060471171172137841
+      SurvivorOval_v01_move_right_023: 84288722558651349
+      SurvivorOval_v01_move_right_024: 3526857156311995300
+      SurvivorOval_v01_move_right_025: 7651416507741674933
+      SurvivorOval_v01_move_right_026: 7129484161547597332
+      SurvivorOval_v01_move_right_027: 4761932308137926138
+      SurvivorOval_v01_move_right_028: 472704743484401604
+      SurvivorOval_v01_move_right_029: 4427654087204806444
+      SurvivorOval_v01_move_right_030: 2108353455683952419
+      SurvivorOval_v01_move_right_031: 3769640584955790084
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

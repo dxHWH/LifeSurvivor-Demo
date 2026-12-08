@@ -1,0 +1,7 @@
+Owner,Buff,Condition,DependsOn,Id,Order,Target,Trigger
+demo.area,buff.projectileDamage,LivingTarget,,damage,0,HitTarget,Hit
+demo.area,demo.dot,PreviousDamageDealt,damage,dot,1,HitTarget,Hit
+skill.contact,buff.contactDamage,LivingTarget,,damage,0,HitTarget,Hit
+skill.starter,buff.projectileDamage,LivingTarget,,damage,0,HitTarget,Hit
+demo.event,buff.projectileDamage,LivingTarget,,damage,0,HitTarget,Hit
+demo.windup,buff.projectileDamage,LivingTarget,,damage,0,HitTarget,Hit

@@ -1,0 +1,13 @@
+Owner,Match,Tag,Use
+demo.event,Exact,Ability.Attack,Identity
+demo.event,IncludeDescendants,State.Control,SourceBlocked
+demo.event,IncludeDescendants,State.Control,CancelOnSource
+demo.windup,Exact,Ability.Attack,Identity
+demo.windup,IncludeDescendants,State.Control,SourceBlocked
+demo.windup,IncludeDescendants,State.Control,CancelOnSource
+skill.contact,Exact,Ability.Attack,Identity
+skill.contact,IncludeDescendants,State.Control,SourceBlocked
+skill.contact,IncludeDescendants,State.Control,CancelOnSource
+skill.starter,Exact,Ability.Attack,Identity
+skill.starter,IncludeDescendants,State.Control,SourceBlocked
+skill.starter,IncludeDescendants,State.Control,CancelOnSource

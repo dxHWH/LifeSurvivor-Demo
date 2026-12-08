@@ -1,0 +1,6 @@
+BaseReduction,DropTable,Faction,HurtInvulnerabilityBuff,Id,InitialHealth,InitialHealthFraction,RoundScalingBuff
+0,drop.normal,enemy,,enemy,FullFinalMaximum,1,buff.roundScaling
+0,drop.normal,enemy,,fastEnemy,FullFinalMaximum,1,buff.roundScaling
+0,,player,buff.hurtInvulnerability,player,FullFinalMaximum,1,
+0,drop.elite,enemy,,elite,FullFinalMaximum,1,buff.roundScaling
+0,drop.boss,enemy,,boss,FullFinalMaximum,1,buff.roundScaling

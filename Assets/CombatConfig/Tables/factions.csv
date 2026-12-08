@@ -1,0 +1,3 @@
+Owner,Attacker,Target
+combat.rules,player,enemy
+combat.rules,enemy,player

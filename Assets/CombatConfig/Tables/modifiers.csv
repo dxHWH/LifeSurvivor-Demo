@@ -1,0 +1,13 @@
+Owner,Operation,Scope,Stat,Value,ValueSource,Parameter
+buff.growth.damage,Flat,WeaponInstance,stat.Attack,2,Configured,
+buff.growth.frequency,Flat,WeaponInstance,stat.AttackFrequency,0,Configured,
+buff.growth.multishot,Flat,WeaponInstance,stat.ProjectileCount,1,Configured,
+buff.growth.permanentDamage,Flat,AllWeapons,stat.Attack,1,Configured,
+buff.growth.permanentHealth,Flat,Character,stat.MaxHealth,10,Configured,
+buff.growth.permanentPickup,Flat,Character,stat.PickupRadius,0.2,Configured,
+buff.growth.pierce,Flat,WeaponInstance,stat.ExtraPierce,1,Configured,
+demo.attack,Percent,AllWeapons,stat.Attack,0.2,Configured,
+demo.slow,Percent,Character,stat.MoveSpeed,-0.3,Configured,
+buff.roundScaling,Percent,Character,stat.MaxHealth,0,Parameter,HealthGrowth
+buff.roundScaling,Percent,Character,stat.Attack,0,Parameter,DamageGrowth
+buff.bossDashSpeed,Flat,Character,stat.MoveSpeed,0,Parameter,SpeedDelta

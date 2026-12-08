@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39783658b4be5241a1b8d4a54b212f69, type: 3}
+  m_Name: stat.Defense
+  m_EditorClassIdentifier: 
+  editorNotes: 
+  Data:
+    Id: stat.Defense
+    Source: 1
+    Role: 5
+    Unit: value
+    AllowFlat: 1
+    AllowPercent: 1
+    HasMinimum: 1
+    Minimum: 0
+    HasMaximum: 0
+    Maximum: 0
+    Rounding: 0

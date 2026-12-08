@@ -1,0 +1,7 @@
+Owner,Stat,Value
+weapon.starter,stat.Attack,10
+weapon.starter,stat.AttackFrequency,1.6666666666666667
+weapon.starter,stat.Range,6
+weapon.starter,stat.ProjectileSpeed,12
+weapon.starter,stat.ProjectileCount,1
+weapon.starter,stat.ExtraPierce,0

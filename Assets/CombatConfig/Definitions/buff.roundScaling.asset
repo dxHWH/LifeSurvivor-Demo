@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d081af0d0caa5fe8bffa243a0dea5659, type: 3}
+  m_Name: buff.roundScaling
+  m_EditorClassIdentifier: 
+  editorNotes: 
+  Data:
+    Source: 1
+    Duration: 0
+    Expiry: 0
+    Id: "buff.roundScaling"
+    Interval: 0
+    IntervalChange: 0
+    Invulnerable: 0
+    Lifetime: 2
+    PeriodRefresh: 0
+    PeriodStart: 0
+    Periodic: 0
+    Refresh: 0
+    Modifiers:
+    - Operation: 1
+      Scope: 0
+      Stat: "stat.MaxHealth"
+      Value: 0
+      ValueSource: 1
+      Parameter: "HealthGrowth"
+    - Operation: 1
+      Scope: 0
+      Stat: "stat.Attack"
+      Value: 0
+      ValueSource: 1
+      Parameter: "DamageGrowth"
+    Operations: []
+    GrantedTags: []

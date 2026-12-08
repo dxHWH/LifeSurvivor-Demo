@@ -1,0 +1,13 @@
+AllowFlat,AllowPercent,HasMaximum,HasMinimum,Id,Maximum,Minimum,Role,Rounding,Unit
+true,true,false,true,stat.Attack,0,0,Attack,None,value
+true,true,false,true,stat.AttackFrequency,0,0,AttackFrequency,None,value
+true,false,true,true,stat.CritChance,1,0,CritChance,None,value
+true,true,false,true,stat.CritMultiplier,0,1,CritMultiplier,None,value
+true,true,false,true,stat.Defense,0,0,Defense,None,value
+true,true,false,true,stat.ExtraPierce,0,0,ExtraPierce,Floor,value
+true,true,false,true,stat.MaxHealth,0,1,MaxHealth,None,value
+true,true,false,true,stat.MoveSpeed,0,0,MoveSpeed,None,value
+true,true,false,true,stat.PickupRadius,0,0,PickupRadius,None,value
+true,true,false,true,stat.ProjectileCount,0,1,ProjectileCount,Floor,value
+true,true,false,true,stat.ProjectileSpeed,0,0.001,ProjectileSpeed,None,value
+true,true,false,true,stat.Range,0,0.001,Range,None,value
