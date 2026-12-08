@@ -1,0 +1,75 @@
+{
+  "name": "LifeSurvivor simplified oval zombie v01",
+  "canvas_px": [
+    256,
+    256
+  ],
+  "fps": 20,
+  "frame_count": 32,
+  "frame_duration_ms": 50,
+  "loop": true,
+  "spritesheet_columns": 8,
+  "spritesheet_rows": 4,
+  "sprite_pivot_normalized_bottom_left": [
+    0.5,
+    0.16796875
+  ],
+  "preview_status": "Concept cutout animation, not a Unity rig or production animator.",
+  "directions": [
+    "down",
+    "right",
+    "up",
+    "left"
+  ],
+  "clips": [
+    {
+      "name": "idle",
+      "direction": "down",
+      "sheet": "spritesheets/idle.png",
+      "frame_count": 32
+    },
+    {
+      "name": "attack",
+      "direction": "right",
+      "sheet": "spritesheets/attack.png",
+      "frame_count": 32
+    },
+    {
+      "name": "move_up",
+      "direction": "up",
+      "sheet": "spritesheets/move_up.png",
+      "frame_count": 32
+    },
+    {
+      "name": "move_down",
+      "direction": "down",
+      "sheet": "spritesheets/move_down.png",
+      "frame_count": 32
+    },
+    {
+      "name": "move_left",
+      "direction": "left",
+      "sheet": "spritesheets/move_left.png",
+      "frame_count": 32
+    },
+    {
+      "name": "move_right",
+      "direction": "right",
+      "sheet": "spritesheets/move_right.png",
+      "frame_count": 32
+    }
+  ],
+  "layers": [
+    "body",
+    "far_arm",
+    "near_arm"
+  ],
+  "attack_contact_sample_frames": [
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "motion_demo_frames": 168
+}

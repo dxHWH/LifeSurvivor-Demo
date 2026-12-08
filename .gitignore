@@ -56,14 +56,32 @@ Thumbs.db
 /Docs/
 /Docs.meta
 
-# Local art-generation workspace (prompts, previews and bundled copies).
-# Imported Unity art, animations, materials and prefabs remain in Assets/Art.
-/Art/
-/Art.meta
+# AI art-generation records; artwork and animation data in Art stay tracked
+/Art/**/README.txt
+/Art/**/README.txt.meta
+/Art/**/asset_manifest.json
+/Art/**/asset_manifest.json.meta
+/Art/**/validation.json
+/Art/**/validation.json.meta
+/Art/**/unity-render-report.json
+/Art/**/unity-render-report.json.meta
 /Assets/Art/**/asset_manifest.json
 /Assets/Art/**/asset_manifest.json.meta
 generation_prompt.txt
 generation_prompt.txt.meta
+
+# Local generation/preview tools (keep only the art resources)
+/Art/**/*.py
+/Art/**/*.py.meta
+/Art/**/*.ps1
+/Art/**/*.ps1.meta
+/Art/**/*.cs
+/Art/**/*.cs.meta
+
+# Source bundles also contain AI prompts, documentation and generation tools.
+# Their unpacked art resources are tracked individually.
+/Art/**/*.zip
+/Art/**/*.zip.meta
 
 # AI Agent instructions and skills, including copies nested inside Assets
 AGENTS*.md

@@ -1,0 +1,898 @@
+fileFormatVersion: 2
+guid: 2fcfe85a09515ee78ca46e62463dc44c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8810103857892113226
+    second: EliteZombieOval_v01_move_left_000
+  - first:
+      213: 270610084262143514
+    second: EliteZombieOval_v01_move_left_001
+  - first:
+      213: 8103784994120001788
+    second: EliteZombieOval_v01_move_left_002
+  - first:
+      213: 1572735931103994465
+    second: EliteZombieOval_v01_move_left_003
+  - first:
+      213: 2920275143427306527
+    second: EliteZombieOval_v01_move_left_004
+  - first:
+      213: 3999576784070662066
+    second: EliteZombieOval_v01_move_left_005
+  - first:
+      213: 5538528247702818425
+    second: EliteZombieOval_v01_move_left_006
+  - first:
+      213: 2184941446076796660
+    second: EliteZombieOval_v01_move_left_007
+  - first:
+      213: 5500034422975695390
+    second: EliteZombieOval_v01_move_left_008
+  - first:
+      213: 266261514224049903
+    second: EliteZombieOval_v01_move_left_009
+  - first:
+      213: 522901804027147290
+    second: EliteZombieOval_v01_move_left_010
+  - first:
+      213: 3878943202210415911
+    second: EliteZombieOval_v01_move_left_011
+  - first:
+      213: 2313746464785488378
+    second: EliteZombieOval_v01_move_left_012
+  - first:
+      213: 4272944456533624440
+    second: EliteZombieOval_v01_move_left_013
+  - first:
+      213: 6460416331807346396
+    second: EliteZombieOval_v01_move_left_014
+  - first:
+      213: 3323671365427876840
+    second: EliteZombieOval_v01_move_left_015
+  - first:
+      213: 1095850154746628049
+    second: EliteZombieOval_v01_move_left_016
+  - first:
+      213: 8031967861785075370
+    second: EliteZombieOval_v01_move_left_017
+  - first:
+      213: 3220603753817628962
+    second: EliteZombieOval_v01_move_left_018
+  - first:
+      213: 1294324824907941481
+    second: EliteZombieOval_v01_move_left_019
+  - first:
+      213: 5874777974942802778
+    second: EliteZombieOval_v01_move_left_020
+  - first:
+      213: 4373921215772626927
+    second: EliteZombieOval_v01_move_left_021
+  - first:
+      213: 2631421064844786760
+    second: EliteZombieOval_v01_move_left_022
+  - first:
+      213: 2968605490566458032
+    second: EliteZombieOval_v01_move_left_023
+  - first:
+      213: 9006065223068572519
+    second: EliteZombieOval_v01_move_left_024
+  - first:
+      213: 5370076416466062250
+    second: EliteZombieOval_v01_move_left_025
+  - first:
+      213: 4937853527864794426
+    second: EliteZombieOval_v01_move_left_026
+  - first:
+      213: 5107576796056794986
+    second: EliteZombieOval_v01_move_left_027
+  - first:
+      213: 6302957620507480265
+    second: EliteZombieOval_v01_move_left_028
+  - first:
+      213: 6731465567591562974
+    second: EliteZombieOval_v01_move_left_029
+  - first:
+      213: 2606784926090801628
+    second: EliteZombieOval_v01_move_left_030
+  - first:
+      213: 3990087949401346011
+    second: EliteZombieOval_v01_move_left_031
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.16796875}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82007aabd8855b5ca0abeeb23431ff03
+      internalID: 8810103857892113226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_001
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ddd6828e514524da746486e5a54b11b
+      internalID: 270610084262143514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_002
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 385cfb416d745e42af7399cada72b88c
+      internalID: 8103784994120001788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_003
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fafb0bd6526b512aa09bd8904faf9a46
+      internalID: 1572735931103994465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_004
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8021d99538e956fb90722dd720b3a400
+      internalID: 2920275143427306527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_005
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3648835ab24450ab98181d8eb65ee867
+      internalID: 3999576784070662066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_006
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9a5b58cce4855acb59f695708b90635
+      internalID: 5538528247702818425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_007
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a6aa81c6c1b5fcc924c379514dbf75e
+      internalID: 2184941446076796660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_008
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25129600ee5556c6a04bbc6d4025f356
+      internalID: 5500034422975695390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_009
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4d22f8d32815164bece76f33a202eaa
+      internalID: 266261514224049903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_010
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e058d17c99ba5cd899415233c348b3db
+      internalID: 522901804027147290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_011
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ff479b8db6c5c0695024b1c148dba97
+      internalID: 3878943202210415911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_012
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 278f8b9c022e517d823c09e36bfd20f7
+      internalID: 2313746464785488378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_013
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49b5dc313e4e518fa3ffb4c21ae29bd6
+      internalID: 4272944456533624440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_014
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85468967838f5fe292f1b426229ed32e
+      internalID: 6460416331807346396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_015
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecc29cad7de25bbbb08c802cd2f49aa2
+      internalID: 3323671365427876840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_016
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12ba7b2251095bd9887749440f880a1f
+      internalID: 1095850154746628049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_017
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7f332cf9f0454ba886ec37cd78028c3
+      internalID: 8031967861785075370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_018
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9410b8df27775d40af3a0f3652906037
+      internalID: 3220603753817628962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_019
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ebfbb1514e05f41a0b4ff8fcc53e64d
+      internalID: 1294324824907941481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_020
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a13c84d6b5005abb8510586f04d06bfa
+      internalID: 5874777974942802778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_021
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3549d4277e2f532780363376a017f4ee
+      internalID: 4373921215772626927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_022
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de1950670fd55cc5821e65fe9e1600fd
+      internalID: 2631421064844786760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_023
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9e83df346565ee1baa859ed498f59e1
+      internalID: 2968605490566458032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f2da91e0ddb5c1393ebb42b66546adc
+      internalID: 9006065223068572519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_025
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd3910f98d1f570eb29dd835a4fffa4b
+      internalID: 5370076416466062250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_026
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 193d282472065b5aa15bcb9a82550d79
+      internalID: 4937853527864794426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_027
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d663e9dd03b5651a644a4790174bae9
+      internalID: 5107576796056794986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_028
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 337d223835265dd895e86b11d9bd51f1
+      internalID: 6302957620507480265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_029
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1ab8093eca4548fabc5beb80e100df7
+      internalID: 6731465567591562974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_030
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43b324a2d03e51d780be437b00754521
+      internalID: 2606784926090801628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EliteZombieOval_v01_move_left_031
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5b6eb0f15b45510be9c467f2a96ecd4
+      internalID: 3990087949401346011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: fdc0e41c3ea05430b7a3e771d6b83fe7
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      EliteZombieOval_v01_move_left_000: 8810103857892113226
+      EliteZombieOval_v01_move_left_001: 270610084262143514
+      EliteZombieOval_v01_move_left_002: 8103784994120001788
+      EliteZombieOval_v01_move_left_003: 1572735931103994465
+      EliteZombieOval_v01_move_left_004: 2920275143427306527
+      EliteZombieOval_v01_move_left_005: 3999576784070662066
+      EliteZombieOval_v01_move_left_006: 5538528247702818425
+      EliteZombieOval_v01_move_left_007: 2184941446076796660
+      EliteZombieOval_v01_move_left_008: 5500034422975695390
+      EliteZombieOval_v01_move_left_009: 266261514224049903
+      EliteZombieOval_v01_move_left_010: 522901804027147290
+      EliteZombieOval_v01_move_left_011: 3878943202210415911
+      EliteZombieOval_v01_move_left_012: 2313746464785488378
+      EliteZombieOval_v01_move_left_013: 4272944456533624440
+      EliteZombieOval_v01_move_left_014: 6460416331807346396
+      EliteZombieOval_v01_move_left_015: 3323671365427876840
+      EliteZombieOval_v01_move_left_016: 1095850154746628049
+      EliteZombieOval_v01_move_left_017: 8031967861785075370
+      EliteZombieOval_v01_move_left_018: 3220603753817628962
+      EliteZombieOval_v01_move_left_019: 1294324824907941481
+      EliteZombieOval_v01_move_left_020: 5874777974942802778
+      EliteZombieOval_v01_move_left_021: 4373921215772626927
+      EliteZombieOval_v01_move_left_022: 2631421064844786760
+      EliteZombieOval_v01_move_left_023: 2968605490566458032
+      EliteZombieOval_v01_move_left_024: 9006065223068572519
+      EliteZombieOval_v01_move_left_025: 5370076416466062250
+      EliteZombieOval_v01_move_left_026: 4937853527864794426
+      EliteZombieOval_v01_move_left_027: 5107576796056794986
+      EliteZombieOval_v01_move_left_028: 6302957620507480265
+      EliteZombieOval_v01_move_left_029: 6731465567591562974
+      EliteZombieOval_v01_move_left_030: 2606784926090801628
+      EliteZombieOval_v01_move_left_031: 3990087949401346011
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,132 @@
+{
+  "name": "LifeSurvivor elite bruiser oval zombie v01",
+  "enemy_role": "elite_miniboss",
+  "movement_cycle_frames": 32,
+  "canvas_px": [
+    256,
+    256
+  ],
+  "fps": 20,
+  "frame_count": 32,
+  "frame_duration_ms": 50,
+  "loop": true,
+  "spritesheet_columns": 8,
+  "spritesheet_rows": 4,
+  "sprite_pivot_normalized_bottom_left": [
+    0.5,
+    0.16796875
+  ],
+  "preview_status": "Concept cutout animation, not a Unity rig or production animator.",
+  "directions": [
+    "down",
+    "right",
+    "up",
+    "left"
+  ],
+  "clips": [
+    {
+      "name": "idle",
+      "direction": "down",
+      "sheet": "spritesheets/idle.png",
+      "frame_count": 32,
+      "rows": 4,
+      "columns": 8,
+      "duration_ms": 1600,
+      "loop": true
+    },
+    {
+      "name": "attack",
+      "direction": "right",
+      "sheet": "spritesheets/attack.png",
+      "frame_count": 32,
+      "rows": 4,
+      "columns": 8,
+      "duration_ms": 1600,
+      "loop": false
+    },
+    {
+      "name": "move_up",
+      "direction": "up",
+      "sheet": "spritesheets/move_up.png",
+      "frame_count": 32,
+      "rows": 4,
+      "columns": 8,
+      "duration_ms": 1600,
+      "loop": true
+    },
+    {
+      "name": "move_down",
+      "direction": "down",
+      "sheet": "spritesheets/move_down.png",
+      "frame_count": 32,
+      "rows": 4,
+      "columns": 8,
+      "duration_ms": 1600,
+      "loop": true
+    },
+    {
+      "name": "move_left",
+      "direction": "left",
+      "sheet": "spritesheets/move_left.png",
+      "frame_count": 32,
+      "rows": 4,
+      "columns": 8,
+      "duration_ms": 1600,
+      "loop": true
+    },
+    {
+      "name": "move_right",
+      "direction": "right",
+      "sheet": "spritesheets/move_right.png",
+      "frame_count": 32,
+      "rows": 4,
+      "columns": 8,
+      "duration_ms": 1600,
+      "loop": true
+    },
+    {
+      "name": "charge",
+      "direction": "right",
+      "sheet": "spritesheets/charge.png",
+      "frame_count": 40,
+      "rows": 5,
+      "columns": 8,
+      "duration_ms": 2000,
+      "loop": false
+    }
+  ],
+  "layers": [
+    "body",
+    "far_arm",
+    "near_arm"
+  ],
+  "attack_cycle_frames": 32,
+  "attack_contact_sample_frames": [
+    12,
+    13,
+    14
+  ],
+  "relative_size_to_basic": 1.5,
+  "charge": {
+    "target": "player_position_at_windup_start",
+    "homing_after_lock": false,
+    "windup_frames": [
+      0,
+      15
+    ],
+    "dash_frames": [
+      16,
+      25
+    ],
+    "recovery_frames": [
+      26,
+      39
+    ],
+    "windup_seconds": 0.8,
+    "dash_seconds": 0.5,
+    "recovery_seconds": 0.7,
+    "root_motion_baked": false,
+    "gameplay_implemented": false
+  },
+  "charge_demo_frames": 84
+}
