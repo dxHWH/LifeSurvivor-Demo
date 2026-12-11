@@ -19,6 +19,8 @@ namespace LifeSurvivor
         public long ChoiceId { get; private set; }
         public CombatGrowthAsset[] Choices { get; private set; } = Array.Empty<CombatGrowthAsset>();
         public int FallbackGold => _settings.FallbackGold;
+        // 候选与票据提交后通知适配器，UI 不再扫描 AwaitingChoice / ChoiceId。
+        public event Action Changed;
         public UpgradeService(TopDownGameMode mode, RunLevelDefinition settings)
         {
             _mode = mode; _progress = mode.Progress; _settings = settings;
@@ -38,6 +40,7 @@ namespace LifeSurvivor
                 for (int i = available.Length - 1; i > 0; i--)
                 { int j = _random.Next(i + 1); var swap = available[i]; available[i] = available[j]; available[j] = swap; }
                 Choices = available.Take(_settings.ChoiceCount).ToArray();
+                Changed?.Invoke();
             }
             finally { _busy = false; }
         }
@@ -58,6 +61,7 @@ namespace LifeSurvivor
             }
             finally { _busy = false; }
             PrepareNext();
+            Changed?.Invoke();
             return true;
         }
         public void Dispose()
@@ -66,6 +70,7 @@ namespace LifeSurvivor
             _disposed = true; _progress.Changed -= PrepareNext;
             AwaitingChoice = false; Choices = Array.Empty<CombatGrowthAsset>();
             _mode.SetPaused(this, false);
+            Changed = null;
         }
     }
 }

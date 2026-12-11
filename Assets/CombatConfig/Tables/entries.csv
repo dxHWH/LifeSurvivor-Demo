@@ -5,3 +5,11 @@ skill.contact,buff.contactDamage,LivingTarget,,damage,0,HitTarget,Hit
 skill.starter,buff.projectileDamage,LivingTarget,,damage,0,HitTarget,Hit
 demo.event,buff.projectileDamage,LivingTarget,,damage,0,HitTarget,Hit
 demo.windup,buff.projectileDamage,LivingTarget,,damage,0,HitTarget,Hit
+skill.poisonSpit,buff.projectileDamage,LivingTarget,,damage,0,HitTarget,Hit
+skill.poisonSpit,buff.poisonSlow,PreviousDamageDealt,damage,slow,1,HitTarget,Hit
+skill.bossSlam,buff.contactDamage,LivingTarget,,damage,0,HitTarget,Hit
+skill.fragGrenade,buff.fragGrenadeDamage,LivingTarget,,damage,0,HitTarget,Hit
+skill.ammo.fire,buff.projectileDamage,LivingTarget,,damage,0,HitTarget,Hit
+skill.ammo.electric,buff.projectileDamage,LivingTarget,,damage,0,HitTarget,Hit
+skill.ammo.frost,buff.projectileDamage,LivingTarget,,damage,0,HitTarget,Hit
+skill.ammo.armor,buff.projectileDamage,LivingTarget,,damage,0,HitTarget,Hit

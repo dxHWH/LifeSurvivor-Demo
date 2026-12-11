@@ -1,0 +1,4 @@
+Owner,Supply,Count,Chance
+drop.normal,supply.medkit,1,0.05
+drop.elite,supply.stimulant,1,1
+drop.normal,supply.fragGrenade,1,0.02

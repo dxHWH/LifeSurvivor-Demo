@@ -10,6 +10,7 @@ namespace GamePlayArchitecture.Combat
         internal AttackSnapshot Attack;
         internal string Skill;
         internal long Weapon;
+        internal int Charges;
         internal double Expires, NextTick;
         internal double Due => Math.Min(Expires, NextTick);
         internal TimerHandle Timer = TimerHandle.Invalid;
@@ -22,6 +23,26 @@ namespace GamePlayArchitecture.Combat
         private readonly List<BuffInstance> _active = new List<BuffInstance>();
         public int Count => _active.Count;
         public bool IsInvulnerable => _active.Exists(x => x.Definition.Invulnerable);
+        public event Action<BuffChange> Changed;
+        /// <summary>枚举唯一容器的当前效果；瞬时伤害/治疗没有驻留实例，因此不会形成常驻图标。</summary>
+        public ActiveBuffView[] GetActiveEffects() => _active.ConvertAll(x => new ActiveBuffView(x)).ToArray();
+        public bool Contains(long handle) => _active.Exists(x => x.Handle == handle);
+        public bool TryGet(string id, out ActiveBuffView view)
+        {
+            var instance = _active.Find(x => x.Definition.Id == id);
+            view = instance == null ? default : new ActiveBuffView(instance);
+            return instance != null;
+        }
+        /// <summary>先提交次数再通知；最后一次直接移除，重入不能重复消费同一份标记。</summary>
+        public bool TryConsumeCharge(long handle)
+        {
+            if (!_owner.IsAlive || !_owner.World.CanFight) return false;
+            var instance = _active.Find(x => x.Handle == handle);
+            if (instance == null || instance.Charges <= 0) return false;
+            if (--instance.Charges == 0) Remove(handle);
+            else Changed?.Invoke(new BuffChange(BuffChangeKind.ChargesChanged, handle));
+            return true;
+        }
         internal BuffContainer(Combatant owner) { _owner = owner; }
 
         public BuffResult Apply(string buff, AttackSnapshot attack, EffectExecution execution, string entry, string skill = null, long weapon = 0)
@@ -32,6 +53,18 @@ namespace GamePlayArchitecture.Combat
         {
             if (spec == null) throw new ArgumentNullException(nameof(spec));
             var definition = (BuffDefinition)_owner.World.Catalog.Get<BuffDefinition>(spec.Buff).Copy();
+            definition.Duration = Parameter(spec, definition.DurationParameter, definition.Duration);
+            double charges = Parameter(spec, definition.ChargesParameter, definition.Charges);
+            if (definition.Duration < 0 || (definition.Lifetime == BuffLifetime.Timed && definition.Duration <= 0) ||
+                charges < 0 || charges > int.MaxValue || charges != Math.Floor(charges))
+                throw new ArgumentOutOfRangeException(nameof(spec), "Invalid Buff duration or charge count.");
+            definition.Charges = (int)charges;
+            foreach (var operation in definition.Operations)
+            {
+                operation.Fixed = Parameter(spec, operation.FixedParameter, operation.Fixed);
+                operation.AttackCoefficient = Parameter(spec, operation.CoefficientParameter, operation.AttackCoefficient);
+                if (operation.Fixed < 0 || operation.AttackCoefficient < 0) throw new ArgumentOutOfRangeException(nameof(spec));
+            }
             foreach (var modifier in definition.Modifiers)
                 if (modifier.ValueSource == ModifierValueSource.Parameter)
                 {
@@ -44,6 +77,12 @@ namespace GamePlayArchitecture.Combat
                 }
             return ApplyDefinition(definition, spec.Attack, spec.Execution, spec.Entry, spec.Skill, spec.Weapon);
         }
+        private static double Parameter(BuffSpec spec, string name, double configured)
+        {
+            if (string.IsNullOrEmpty(name)) return configured;
+            if (!spec.Parameters.TryGetValue(name, out double value)) throw new ArgumentException("Missing Buff parameter: " + name);
+            return value;
+        }
 
         /// <summary>成长仍通过同一个 Buff 入口替换总贡献。等级保存在调用方运行状态，定义不被改写。</summary>
         public BuffResult ApplyGrowth(string growth, int level, AttackSnapshot source, long weapon = 0)
@@ -53,6 +92,8 @@ namespace GamePlayArchitecture.Combat
             var buff = (BuffDefinition)_owner.World.Catalog.Get<BuffDefinition>(definition.Buff).Copy();
             foreach (var modifier in buff.Modifiers)
                 modifier.Value = definition.Policy == GrowthPolicy.Linear ? modifier.Value * level :
+                    definition.Policy == GrowthPolicy.IntervalToFrequencyPercent ?
+                    definition.BaseInterval / (definition.BaseInterval - definition.IntervalReductionPerLevel * level) - 1 :
                     1 / (definition.BaseInterval - definition.IntervalReductionPerLevel * level) - 1 / definition.BaseInterval;
             return ApplyDefinition(buff, source, new EffectExecution(), growth, null, weapon);
         }
@@ -77,8 +118,11 @@ namespace GamePlayArchitecture.Combat
                 return result;
             }
             double now = _owner.World.Time;
-            // 武器专属状态绑定武器实例；对敌方的 DoT 不因来源武器不同而另造施加者身份。
-            var instance = _active.Find(x => x.Definition.Id == definition.Id && x.Attack.Source.Equals(attack.Source) && x.Weapon == weapon);
+            // 默认按真实来源出生刷新；目标唯一策略跨来源复用同一实例，更新快照而不伪造施加者身份。
+            // 武器专属 Buff 继续按武器实例隔离；目标唯一策略的配置预检禁止混用武器专属范围。
+            var instance = _active.Find(x => x.Definition.Id == definition.Id && x.Weapon == weapon &&
+                (definition.Stacking == BuffStackingPolicy.UniquePerTarget || x.Attack.Source.Equals(attack.Source)));
+            bool added = instance == null;
             if (instance == null)
             {
                 instance = new BuffInstance { Handle = _owner.Stats.NewHandle(), NextTick = definition.Periodic ? now + definition.Interval : double.PositiveInfinity };
@@ -89,6 +133,7 @@ namespace GamePlayArchitecture.Combat
             else if (definition.Periodic && !instance.Definition.Periodic) instance.NextTick = now + definition.Interval;
             if (!definition.Periodic) instance.NextTick = double.PositiveInfinity;
             instance.Definition = definition;
+            instance.Charges = definition.Charges;
             instance.Attack = attack;
             instance.Skill = skill;
             instance.Weapon = weapon;
@@ -99,6 +144,9 @@ namespace GamePlayArchitecture.Combat
             // 属性通知可能导致死亡、驱散或回调内刷新；只给仍持有的实例登记下一次事件。
             Schedule(instance);
             if (_owner.IsAlive && _active.Contains(instance)) _owner.Tags.Replace(instance, instance.Definition.GrantedTags);
+            // 属性/标签回调可以移除效果；只有仍有效的实例才发出已施加通知。
+            if (_owner.IsAlive && _active.Contains(instance))
+                Changed?.Invoke(new BuffChange(added ? BuffChangeKind.Added : BuffChangeKind.Refreshed, instance.Handle));
             return result;
         }
 
@@ -125,6 +173,7 @@ namespace GamePlayArchitecture.Combat
             _active.RemoveAt(index);
             _owner.Stats.Remove(handle);
             _owner.Tags.Remove(removed);
+            Changed?.Invoke(new BuffChange(BuffChangeKind.Removed, handle));
             return true;
         }
         public void RemoveWeapon(long weapon)
@@ -139,6 +188,7 @@ namespace GamePlayArchitecture.Combat
             _active.Clear();
             _owner.Stats.Clear();
             _owner.Tags.RemoveSources(removed);
+            if (removed.Length > 0) Changed?.Invoke(new BuffChange(BuffChangeKind.Cleared));
         }
         /// <summary>
         /// 一个 Buff 同时只登记最近的一件事。周期与到期相同仍由一次回调先跳后移除；

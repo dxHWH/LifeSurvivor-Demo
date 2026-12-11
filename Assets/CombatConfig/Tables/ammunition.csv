@@ -1,0 +1,6 @@
+Id,Kind,Skill,EffectBuff,ControlBuff,DamageBuff,KnockbackBuff,MinimumDamageFraction
+ammo.fire,Fire,skill.ammo.fire,buff.ammoBurn,,,,0.25
+ammo.electric,Electric,skill.ammo.electric,buff.ammoArc,buff.ammoStun,buff.ammoLightning,,0.25
+ammo.frost,Frost,skill.ammo.frost,buff.ammoSlow,buff.ammoFreeze,,,0.25
+ammo.armor,Armor,skill.ammo.armor,,,,buff.ammoKnockback,0.25
+ammo.explosive,Explosive,skill.ammo.explosive,,,buff.ammoBlast,buff.ammoKnockback,0.25

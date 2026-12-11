@@ -14,37 +14,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   editorNotes: 
   Data:
-    Id: elite
-    Source: 1
-    Faction: enemy
-    DropTable: drop.elite
+    Faction: "enemy"
     Stats:
-    - Stat: stat.MaxHealth
-      Value: 200
-    - Stat: stat.Attack
-      Value: 15
-    - Stat: stat.MoveSpeed
-      Value: 2
-    - Stat: stat.CritChance
+    - Stat: "stat.MaxHealth"
+      Value: 240
+    - Stat: "stat.Attack"
+      Value: 18
+    - Stat: "stat.MoveSpeed"
+      Value: 2.2
+    - Stat: "stat.CritChance"
       Value: 0
-    - Stat: stat.CritMultiplier
+    - Stat: "stat.CritMultiplier"
       Value: 2
-    - Stat: stat.Defense
+    - Stat: "stat.Defense"
       Value: 0
-    - Stat: stat.AttackFrequency
+    - Stat: "stat.AttackFrequency"
       Value: 1.6666666666666667
-    - Stat: stat.ProjectileCount
+    - Stat: "stat.ProjectileCount"
       Value: 1
-    - Stat: stat.ExtraPierce
+    - Stat: "stat.ExtraPierce"
       Value: 0
-    - Stat: stat.Range
+    - Stat: "stat.Range"
       Value: 6
-    - Stat: stat.ProjectileSpeed
+    - Stat: "stat.ProjectileSpeed"
       Value: 12
-    - Stat: stat.PickupRadius
+    - Stat: "stat.PickupRadius"
       Value: 1.2
     InitialHealth: 0
     InitialHealthFraction: 1
     BaseReduction: 0
     HurtInvulnerabilityBuff: 
+    Tags: []
+    InitialSkills: []
+    DropTable: "drop.elite"
     RoundScalingBuff: "buff.roundScaling"
+    ControlDurationScale: 0.5
+    Id: "elite"
+    Source: 1

@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c6e9f8460be4e1885ad466ff4894138, type: 3}
+  m_Name: SpitterZombieOval_v01 Attack Visual
+  m_EditorClassIdentifier: 
+  ContactSeconds: 0.26
+  RightContactFrames: []
+  Up:
+    Body: {fileID: 21300000, guid: e1df066475fc5378a98aa43febe9fed0, type: 3}
+    NearArm: {fileID: 21300000, guid: 2b5d63d3d646519d8c7e4361f35c51d8, type: 3}
+    FarArm: {fileID: 21300000, guid: e3d7a809e43d5eb5b7948f14f0f4c28d, type: 3}
+    NearShoulder: {x: 0.140625, y: 0.6875}
+    FarShoulder: {x: -0.1484375, y: 0.6875}
+    NearRestAngle: -60
+    FarRestAngle: 60
+    NearStrikeAngle: 18
+    FarStrikeAngle: 12
+  Down:
+    Body: {fileID: 21300000, guid: cb19191654975c16bab93b644e4e7fc1, type: 3}
+    NearArm: {fileID: 21300000, guid: 5f6633c1587a554ebfc2bd365112b86a, type: 3}
+    FarArm: {fileID: 21300000, guid: ef117531a51754b8a70184dbbbb57476, type: 3}
+    NearShoulder: {x: -0.1796875, y: 0.6875}
+    FarShoulder: {x: 0.1796875, y: 0.6875}
+    NearRestAngle: -25
+    FarRestAngle: 55
+    NearStrikeAngle: 18
+    FarStrikeAngle: 12
+  Left:
+    Body: {fileID: 21300000, guid: f32d4f8d16a95d6e98455890c87aeb08, type: 3}
+    NearArm: {fileID: 21300000, guid: fd6e4971aa925ff0aaf73467a39ca687, type: 3}
+    FarArm: {fileID: 21300000, guid: 04b3336d3cf15d80b530ada8bf028c42, type: 3}
+    NearShoulder: {x: 0.0234375, y: 0.6953125}
+    FarShoulder: {x: -0.109375, y: 0.7265625}
+    NearRestAngle: 35
+    FarRestAngle: 50
+    NearStrikeAngle: 18
+    FarStrikeAngle: 12
+  Right:
+    Body: {fileID: 21300000, guid: e765656807625474b03a04fa8a5a437e, type: 3}
+    NearArm: {fileID: 21300000, guid: f1bac6a6561b5154ac37ea94ec668995, type: 3}
+    FarArm: {fileID: 21300000, guid: f177723b580b59eca98092b822ec3bb2, type: 3}
+    NearShoulder: {x: -0.0234375, y: 0.6953125}
+    FarShoulder: {x: 0.109375, y: 0.7265625}
+    NearRestAngle: -35
+    FarRestAngle: -50
+    NearStrikeAngle: -18
+    FarStrikeAngle: -12
+  ContactReach: 0.04
+  ContactLean: 5
+  ArmReach: 0.01
+  ArmStretch: 0.03
+  ShadowScale: {x: 0.75, y: 1}

@@ -22,6 +22,7 @@ MonoBehaviour:
     IntervalChange: 0
     Invulnerable: 0
     Lifetime: 2
+    Stacking: 0
     PeriodRefresh: 0
     PeriodStart: 0
     Periodic: 0

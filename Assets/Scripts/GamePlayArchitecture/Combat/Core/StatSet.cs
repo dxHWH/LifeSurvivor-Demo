@@ -79,6 +79,14 @@ namespace GamePlayArchitecture.Combat
             if (weapon != 0 && !_weapons.ContainsKey(weapon)) throw new InvalidOperationException("Expired weapon instance.");
             if (weapon == 0 || !_weapons[weapon].TryGetValue(stat, out value))
                 if (!_base.TryGetValue(stat, out value)) throw new InvalidOperationException("Missing base stat: " + stat);
+            return GetWithBase(stat, value, weapon);
+        }
+
+        /// <summary>使用明确传入的基础值计算属性，仍聚合当前武器上的同一份 Buff 贡献。</summary>
+        public double GetWithBase(string stat, double value, long weapon)
+        {
+            Numbers.RequireFinite(value, nameof(value));
+            if (weapon != 0 && !_weapons.ContainsKey(weapon)) throw new InvalidOperationException("Expired weapon instance.");
             double flat = 0, percent = 0;
             foreach (var contribution in _contributions.Values)
                 foreach (var item in contribution.Modifiers)

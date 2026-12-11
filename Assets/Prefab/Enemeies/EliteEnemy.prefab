@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &100100000
+--- !u!1001 &100100100
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -34,21 +34,59 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 920000010, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
       propertyPath: tint.g
-      value: 0.78
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 920000010, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
       propertyPath: tint.b
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 920000010, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
+      propertyPath: animations
+      value: 
+      objectReference: {fileID: 11400000, guid: f375db3a68895ddc9a2a9f360ec2a10b, type: 2}
+    - target: {fileID: 920000010, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
+      propertyPath: tint.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 920000003, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 7867238927970924930, guid: 09a63930f1c95cb8bcd8ca6627da503f, type: 3}
+    - target: {fileID: 920000003, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 920000003, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 920000003, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 920000003, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 920000010, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
+      propertyPath: attacks
+      value: 
+      objectReference: {fileID: 11400000, guid: 82a4c38992de4663901fbafd150bd60f, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 7916498191260018480, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 910000002}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8763846426383473719, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 910000010}
   m_SourcePrefab: {fileID: 100100000, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
 --- !u!114 &100100002 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5025141840271659916, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
-  m_PrefabInstance: {fileID: 100100000}
+  m_PrefabInstance: {fileID: 100100100}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -56,3 +94,111 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d99cddb8c58a4c63afba4c30566f3a4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &910009901 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8763846426383473719, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
+  m_PrefabInstance: {fileID: 100100100}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &910009902 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7916498191260018480, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
+  m_PrefabInstance: {fileID: 100100100}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &910000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 910000002}
+  - component: {fileID: 910000003}
+  m_Layer: 0
+  m_Name: Dash Warning
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &910000002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910000001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 910009902}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &910000003
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910000001}
+  m_Enabled: 0
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: -30000
+  m_Sprite: {fileID: 0}
+  m_Color: {r: 1, g: 0.18, b: 0.07, a: 0.38}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
+--- !u!114 &910000010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910009901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30dcbc3ec3ba4fcdb17d2cfc9e957971, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  settings: {fileID: 11400000, guid: c96c7c37ccf55b599585602568611195, type: 2}
+  warning: {fileID: 910000003}

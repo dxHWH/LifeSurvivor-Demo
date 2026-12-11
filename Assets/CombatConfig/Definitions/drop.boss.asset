@@ -19,3 +19,4 @@ MonoBehaviour:
     Experience: 40
     Gold: 20
     GoldChance: 1
+    Supplies: []

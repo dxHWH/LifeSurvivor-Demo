@@ -14,21 +14,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   editorNotes: 
   Data:
-    Id: buff.growth.permanentHealth
-    Source: 1
     Lifetime: 2
+    Stacking: 0
     Duration: 0
+    DurationParameter: 
+    Charges: 0
+    ChargesParameter: 
     Periodic: 0
     Interval: 0
     Invulnerable: 0
+    GrantedTags: []
     Refresh: 0
     PeriodStart: 0
     PeriodRefresh: 0
     IntervalChange: 0
     Expiry: 0
     Modifiers:
-    - Stat: stat.MaxHealth
+    - Stat: "stat.MaxHealth"
       Operation: 0
       Scope: 0
       Value: 10
+      ValueSource: 0
+      Parameter: 
     Operations: []
+    Id: "buff.growth.permanentHealth"
+    Source: 1

@@ -37,6 +37,8 @@ namespace LifeSurvivor
         public int EnemyCount => _pools.Values.Sum(pool => pool.CountActive);
         public bool IsSpawning => _running;
         public event Action<EnemyDeath> EnemyDied;
+        /// <summary>Boss 出生、离场或轮次提交后通知 HUD 适配器，不依赖显示端逐帧查询。</summary>
+        public event Action EncounterChanged;
         private bool CanSpawn => _running && isActiveAndEnabled && IsTickEnabled && !IsRetiring &&
             _combatSession != null && _combatSession.CanFight && Time.timeScale > 0 &&
             _target != null && _target.CanBePossessed && _gameState != null &&
@@ -55,6 +57,10 @@ namespace LifeSurvivor
             CreatePools();
             foreach (string id in new[] { Waves.Settings.NormalCharacter, Waves.Settings.FastCharacter, Waves.Settings.EliteCharacter, Waves.Settings.BossCharacter })
                 if (!_pools.ContainsKey(id)) throw new InvalidOperationException("Missing enemy prefab for " + id);
+            if (!string.IsNullOrEmpty(Waves.Settings.RangedCharacter) && !_pools.ContainsKey(Waves.Settings.RangedCharacter))
+                throw new InvalidOperationException("Missing ranged enemy prefab for " + Waves.Settings.RangedCharacter);
+            if (!string.IsNullOrEmpty(Waves.Settings.FastEliteCharacter) && !_pools.ContainsKey(Waves.Settings.FastEliteCharacter))
+                throw new InvalidOperationException("Missing fast elite enemy prefab for " + Waves.Settings.FastEliteCharacter);
             _running = true;
             // 首批不等待间隔，位置仍在本帧镜头更新后采样。
             QueueSpawn();
@@ -69,6 +75,7 @@ namespace LifeSurvivor
             Waves?.CancelPending();
             foreach (var pawn in _live.ToArray()) if (pawn != null && !pawn.IsRetiring) pawn.Despawn();
             _live.Clear(); Boss = null; _bossIdentity = default;
+            EncounterChanged?.Invoke();
         }
         public override void Tick(float deltaTime)
         { base.Tick(deltaTime); if (CanSpawn && deltaTime > 0) QueueSpawn(); }
@@ -122,11 +129,15 @@ namespace LifeSurvivor
             {
                 Boss = enemy; _bossIdentity = enemy.Combat.Target.Identity;
                 Waves.BossEntered(_combatSession.Runtime.Time);
+                EncounterChanged?.Invoke();
             }
             return true;
         }
         private void RemoveEnemy(EnemyPawn pawn)
-        { pawn.Retired -= RemoveEnemy; _live.Remove(pawn); }
+        {
+            pawn.Retired -= RemoveEnemy; _live.Remove(pawn);
+            if (Boss == pawn) { Boss = null; _bossIdentity = default; EncounterChanged?.Invoke(); }
+        }
 
         private void NotifyEnemyDeath(EnemyDeath death)
         {
@@ -134,7 +145,11 @@ namespace LifeSurvivor
             if (nextRound) { _bossIdentity = default; Boss = null; }
             // 掉落先收到有效会话；订阅者结束本局时不再推进轮次。
             try { EnemyDied?.Invoke(death); }
-            finally { if (nextRound && _running && _combatSession.CanFight) Waves.BossDefeated(_combatSession.Runtime.Time); }
+            finally
+            {
+                if (nextRound && _running && _combatSession.CanFight) Waves.BossDefeated(_combatSession.Runtime.Time);
+                if (nextRound) EncounterChanged?.Invoke();
+            }
         }
         private void CreatePools()
         {

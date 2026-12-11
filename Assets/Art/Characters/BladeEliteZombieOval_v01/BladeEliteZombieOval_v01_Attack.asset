@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c6e9f8460be4e1885ad466ff4894138, type: 3}
+  m_Name: BladeEliteZombieOval_v01 Attack Visual
+  m_EditorClassIdentifier: 
+  ContactSeconds: 0.22
+  RightContactFrames:
+  - {fileID: 3276270177952968403, guid: 914f64c80dac58579d300dc2afe4537e, type: 3}
+  - {fileID: 8608373455072403337, guid: 914f64c80dac58579d300dc2afe4537e, type: 3}
+  - {fileID: 8461171076093477267, guid: 914f64c80dac58579d300dc2afe4537e, type: 3}
+  - {fileID: 8367499376245621650, guid: 914f64c80dac58579d300dc2afe4537e, type: 3}
+  - {fileID: 1287439749750769093, guid: 914f64c80dac58579d300dc2afe4537e, type: 3}
+  - {fileID: 174816832378531570, guid: 914f64c80dac58579d300dc2afe4537e, type: 3}
+  - {fileID: 5876039499515643734, guid: 914f64c80dac58579d300dc2afe4537e, type: 3}
+  Up:
+    Body: {fileID: 21300000, guid: af4c458865555354bb0ac6daffba4dd8, type: 3}
+    NearArm: {fileID: 21300000, guid: 4f23e21e226c55eabb53053ef2b49e21, type: 3}
+    FarArm: {fileID: 21300000, guid: 2578f641a4ea5fa399647e3c15d245a9, type: 3}
+    NearShoulder: {x: 0.203125, y: 0.703125}
+    NearRestAngle: -75
+    FarShoulder: {x: -0.2109375, y: 0.703125}
+    FarRestAngle: 75
+    NearStrikeAngle: -60
+    FarStrikeAngle: 50
+  Down:
+    Body: {fileID: 21300000, guid: 23af86f4c8de59ab896e540f08f4af0f, type: 3}
+    NearArm: {fileID: 21300000, guid: 8816eff7f5545ac4b1ea9f560f2c1667, type: 3}
+    FarArm: {fileID: 21300000, guid: d82c5810eece59639812c44121589102, type: 3}
+    NearShoulder: {x: -0.2109375, y: 0.71875}
+    NearRestAngle: -60
+    FarShoulder: {x: 0.2109375, y: 0.71875}
+    FarRestAngle: 60
+    NearStrikeAngle: 50
+    FarStrikeAngle: -50
+  Left:
+    Body: {fileID: 21300000, guid: 96b9f67dea365550826659877b99174f, type: 3}
+    NearArm: {fileID: 21300000, guid: 3bb3a47771c5551aba3aed47457c5b6f, type: 3}
+    FarArm: {fileID: 21300000, guid: 152c4a96f5575b5d93caa59dbeba1c2c, type: 3}
+    NearShoulder: {x: 0.0625, y: 0.6953125}
+    NearRestAngle: 14
+    FarShoulder: {x: -0.0703125, y: 0.734375}
+    FarRestAngle: -4
+    NearStrikeAngle: -55
+    FarStrikeAngle: -45
+  Right:
+    Body: {fileID: 21300000, guid: 88353dfaa28f542697f8975bb67faa43, type: 3}
+    NearArm: {fileID: 21300000, guid: e1ec9106e3685f148163298079caa2b6, type: 3}
+    FarArm: {fileID: 21300000, guid: d5645bbd75aa511fb9730502830fc2dd, type: 3}
+    NearShoulder: {x: -0.0625, y: 0.6953125}
+    NearRestAngle: -14
+    FarShoulder: {x: 0.0703125, y: 0.734375}
+    FarRestAngle: 4
+    NearStrikeAngle: 55
+    FarStrikeAngle: 45
+  ContactReach: 0.046875
+  ContactLean: 7
+  ArmReach: 0
+  ArmStretch: 0.02
+  ShadowScale: {x: 0.875, y: 1}

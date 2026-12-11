@@ -93,6 +93,8 @@ namespace GamePlayArchitecture.Combat
         private long _birth;
         public CombatCatalog Catalog { get; }
         public ICombatRandom Random { get; }
+        // 冻结概率独立于暴击与金币随机序列；仍由同一局配置种子重建。
+        public ICombatRandom StatusRandom { get; }
         public TimerScope Timers { get; }
         public double Time => Timers.Time;
         public bool Paused { get => Timers.Paused; set => Timers.Paused = value; }
@@ -102,6 +104,7 @@ namespace GamePlayArchitecture.Combat
         {
             Catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
             Random = random ?? throw new ArgumentNullException(nameof(random));
+            StatusRandom = new CombatRandom(unchecked(catalog.Rules.RandomSeed ^ 0x41A3B7));
             Timers = timers ?? new TimerScope();
             if (Timers.IsDisposed || Timers.Time != 0 || Timers.Count != 0)
                 throw new ArgumentException("A combat session requires a fresh timer scope.", nameof(timers));
@@ -136,6 +139,14 @@ namespace GamePlayArchitecture.Combat
                 if (!_entities[i].IsValid) { _entities[i].Invalidate(); _entities.RemoveAt(i); }
         }
 
+        /// <summary>连锁先取得原实体表的快照，死亡或回收仍需在每次结算前再次检查。</summary>
+        public CombatTarget[] LivingTargets()
+        {
+            var targets = new List<CombatTarget>();
+            foreach (var entity in _entities) if (entity.IsAlive) targets.Add(entity.Target);
+            return targets.ToArray();
+        }
+
         public void End()
         {
             if (Ended) return;
@@ -157,6 +168,7 @@ namespace GamePlayArchitecture.Combat
         public CombatWorld World { get; }
         public CombatIdentity Identity { get; }
         public string Faction => _definition.Faction;
+        public double ControlDurationScale => _definition.ControlDurationScale;
         public StatSet Stats { get; }
         public BuffContainer Buffs { get; }
         public GameplayTagContainer Tags { get; }

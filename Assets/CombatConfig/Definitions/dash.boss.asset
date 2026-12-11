@@ -17,10 +17,10 @@ MonoBehaviour:
     Source: 1
     Id: dash.boss
     TriggerRange: 6
-    WarningSeconds: 0.8
+    WarningSeconds: 0.5
     Speed: 12
     Duration: 0.5
     RecoverySeconds: 0.7
-    CooldownSeconds: 4
-    Damage: 30
+    CooldownSeconds: 3.5
+    Damage: 34
     SpeedBuff: "buff.bossDashSpeed"

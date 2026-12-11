@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5815f3ae23fa56ebb0b45dbe74a94d48, type: 3}
+  m_Name: weapon.ammo.frost
+  m_EditorClassIdentifier: 
+  editorNotes: 
+  Data:
+    Skill: "skill.ammo.frost"
+    Stats:
+    - Stat: "stat.Attack"
+      Value: 10
+    - Stat: "stat.AttackFrequency"
+      Value: 1.6666666666666667
+    - Stat: "stat.Range"
+      Value: 6
+    - Stat: "stat.ProjectileSpeed"
+      Value: 12
+    - Stat: "stat.ProjectileCount"
+      Value: 1
+    - Stat: "stat.ExtraPierce"
+      Value: 0
+    - Stat: "stat.FrostDuration"
+      Value: 2
+    - Stat: "stat.FrostSlow"
+      Value: 0.25
+    - Stat: "stat.FreezeChance"
+      Value: 0.03
+    - Stat: "stat.FreezeDuration"
+      Value: 0.5
+    Id: "weapon.ammo.frost"
+    Source: 1

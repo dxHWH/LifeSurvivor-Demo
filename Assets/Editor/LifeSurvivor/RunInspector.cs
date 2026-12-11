@@ -28,6 +28,16 @@ namespace LifeSurvivor.Editor
                 Read("待投放普通 / Boss", mode.Enemies.Waves.PendingNormal + " / " + mode.Enemies.Waves.Bosses.Count);
             }
             Read("地面物品", mode.Drops?.ActivePickups ?? 0);
+            var skills = mode.PlayerSkills?.Runtime;
+            if (skills != null)
+            {
+                EditorGUILayout.Space(); EditorGUILayout.LabelField("玩家技能（只读）", EditorStyles.boldLabel);
+                Read("手雷 / 上限", skills.Grenades + " / " + skills.GrenadeCapacity);
+                Read("正在闪避", skills.IsDodging);
+                Read("闪避冷却（秒）", Math.Max(0, skills.DodgeCooldownEndsAt - skills.Owner.World.Time).ToString("0.00"));
+                Read("投掷冷却（秒）", Math.Max(0, skills.GrenadeCooldownEndsAt - skills.Owner.World.Time).ToString("0.00"));
+                Read("场上手雷", mode.PlayerSkills.ActiveGrenades);
+            }
             var combat = mode.PlayerCombat;
             if (combat != null && combat.Runtime != null)
             {

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7eb30946d26f5814ab788f66fe96c7e5, type: 3}
+  m_Name: player.skills
+  m_EditorClassIdentifier: 
+  editorNotes: 
+  Data:
+    Id: player.skills
+    DodgeSkill: skill.playerDodge
+    DodgeInvulnerabilityBuff: buff.playerDodgeInvulnerability
+    DodgeDistance: 2.1
+    GrenadeSkill: skill.fragGrenade
+    GrenadeInitial: 3
+    GrenadeCapacity: 5
+    GrenadePoolCapacity: 8
+    GrenadeRange: 7
+    GrenadeFlightSeconds: .45
+    GrenadeFuseSeconds: .35
+    GrenadeBlastVisualSeconds: .3
+    Source: 1

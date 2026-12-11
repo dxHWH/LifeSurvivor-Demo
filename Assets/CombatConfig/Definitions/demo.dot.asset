@@ -14,13 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   editorNotes: 
   Data:
-    Id: demo.dot
-    Source: 1
     Lifetime: 1
+    Stacking: 0
     Duration: 3
+    DurationParameter: 
+    Charges: 0
+    ChargesParameter: 
     Periodic: 1
     Interval: 1
     Invulnerable: 0
+    GrantedTags: []
     Refresh: 0
     PeriodStart: 0
     PeriodRefresh: 0
@@ -33,3 +36,7 @@ MonoBehaviour:
       AttackCoefficient: 0.2
       MaximumHealthFraction: 0
       CanCrit: 0
+      FixedParameter: 
+      CoefficientParameter: 
+    Id: "demo.dot"
+    Source: 1

@@ -18,6 +18,8 @@ namespace GamePlayArchitecture.Combat
         public AbilityHandle Handle => Spec.Handle;
         public Combatant Owner => _system.Owner;
         public long Id { get; }
+        /// <summary>创建本次运行的战斗时刻；供表现读取前摇进度，不另建一份计时器。</summary>
+        public double StartedAt { get; }
         public SkillDefinition Definition => Spec.Definition;
         public CombatTarget Target { get; }
         public AttackSnapshot Attack { get; private set; }
@@ -30,6 +32,7 @@ namespace GamePlayArchitecture.Combat
         internal AbilityExecution(AbilitySystem system, AbilitySpec spec, AbilityRequest request, long id)
         {
             _system = system; Spec = spec; _request = request; Id = id;
+            StartedAt = system.Owner.World.Time;
             Target = spec.Definition.TargetPolicy == AbilityTargetPolicy.Self ? system.Owner.Target : request.Target;
         }
         internal void Start()

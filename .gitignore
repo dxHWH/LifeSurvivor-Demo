@@ -55,6 +55,8 @@ Thumbs.db
 # Local AI collaboration notes, plans and validation records
 /Docs/
 /Docs.meta
+/LifeSurvivor_Book.html
+/LifeSurvivor_Book.html.meta
 
 # AI art-generation records; artwork and animation data in Art stay tracked
 /Art/**/README.txt
@@ -65,10 +67,14 @@ Thumbs.db
 /Art/**/validation.json.meta
 /Art/**/unity-render-report.json
 /Art/**/unity-render-report.json.meta
+/Art/**/unity-import-report.json
+/Art/**/unity-import-report.json.meta
 /Assets/Art/**/asset_manifest.json
 /Assets/Art/**/asset_manifest.json.meta
-generation_prompt.txt
-generation_prompt.txt.meta
+*generation_prompt*.txt
+*generation_prompt*.txt.meta
+*generation_prompt*.json
+*generation_prompt*.json.meta
 
 # Local generation/preview tools (keep only the art resources)
 /Art/**/*.py
@@ -77,6 +83,8 @@ generation_prompt.txt.meta
 /Art/**/*.ps1.meta
 /Art/**/*.cs
 /Art/**/*.cs.meta
+/Art/**/*_template.txt
+/Art/**/*_template.txt.meta
 
 # Source bundles also contain AI prompts, documentation and generation tools.
 # Their unpacked art resources are tracked individually.

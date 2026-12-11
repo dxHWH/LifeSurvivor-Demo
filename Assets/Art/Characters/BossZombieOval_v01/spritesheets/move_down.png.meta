@@ -1,0 +1,898 @@
+fileFormatVersion: 2
+guid: 19ceef3c7f9f5b8bafaecc60daae8e6e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7279199861866618279
+    second: BossZombieOval_v01_move_down_000
+  - first:
+      213: 6701864086038076804
+    second: BossZombieOval_v01_move_down_001
+  - first:
+      213: 8787673040582438950
+    second: BossZombieOval_v01_move_down_002
+  - first:
+      213: 1676437121483548472
+    second: BossZombieOval_v01_move_down_003
+  - first:
+      213: 9112213785244913013
+    second: BossZombieOval_v01_move_down_004
+  - first:
+      213: 450332639205022319
+    second: BossZombieOval_v01_move_down_005
+  - first:
+      213: 7907611329416354791
+    second: BossZombieOval_v01_move_down_006
+  - first:
+      213: 9021034733523747381
+    second: BossZombieOval_v01_move_down_007
+  - first:
+      213: 633593528375779688
+    second: BossZombieOval_v01_move_down_008
+  - first:
+      213: 7301621490649925841
+    second: BossZombieOval_v01_move_down_009
+  - first:
+      213: 6316652423299958804
+    second: BossZombieOval_v01_move_down_010
+  - first:
+      213: 6111296896112114437
+    second: BossZombieOval_v01_move_down_011
+  - first:
+      213: 3147265213868988987
+    second: BossZombieOval_v01_move_down_012
+  - first:
+      213: 214747635220850391
+    second: BossZombieOval_v01_move_down_013
+  - first:
+      213: 7723736750654436133
+    second: BossZombieOval_v01_move_down_014
+  - first:
+      213: 5536488432445694468
+    second: BossZombieOval_v01_move_down_015
+  - first:
+      213: 2526151810803390332
+    second: BossZombieOval_v01_move_down_016
+  - first:
+      213: 8792998539468734934
+    second: BossZombieOval_v01_move_down_017
+  - first:
+      213: 8757829808229817476
+    second: BossZombieOval_v01_move_down_018
+  - first:
+      213: 2201176995812730672
+    second: BossZombieOval_v01_move_down_019
+  - first:
+      213: 4331383067076414636
+    second: BossZombieOval_v01_move_down_020
+  - first:
+      213: 31785680642580677
+    second: BossZombieOval_v01_move_down_021
+  - first:
+      213: 2795626938790027891
+    second: BossZombieOval_v01_move_down_022
+  - first:
+      213: 8069535765411145971
+    second: BossZombieOval_v01_move_down_023
+  - first:
+      213: 5719196219796548220
+    second: BossZombieOval_v01_move_down_024
+  - first:
+      213: 2883431976817441245
+    second: BossZombieOval_v01_move_down_025
+  - first:
+      213: 8594873397465535867
+    second: BossZombieOval_v01_move_down_026
+  - first:
+      213: 2226423168370906363
+    second: BossZombieOval_v01_move_down_027
+  - first:
+      213: 4647225087739889477
+    second: BossZombieOval_v01_move_down_028
+  - first:
+      213: 3596933640288623730
+    second: BossZombieOval_v01_move_down_029
+  - first:
+      213: 6414251993723743318
+    second: BossZombieOval_v01_move_down_030
+  - first:
+      213: 7401806620594370918
+    second: BossZombieOval_v01_move_down_031
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.16796875}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 171d3013a0905c1e8949fc5f8b0dc741
+      internalID: 7279199861866618279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_001
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b6abc97c4275d9289874a0b1adf4fd9
+      internalID: 6701864086038076804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_002
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da9668231bd65f7c9112ac2f99434846
+      internalID: 8787673040582438950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_003
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8891b4517d255d6584dd5e073923cf2e
+      internalID: 1676437121483548472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_004
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa261223079855178d03cd680ee8e34f
+      internalID: 9112213785244913013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_005
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85b95db3b41e5d508d1a290f3edb305c
+      internalID: 450332639205022319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_006
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86d2ce750ce053e4adeae3312b8c585b
+      internalID: 7907611329416354791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_007
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e70e249d6c0f5c9babbb28b73298966e
+      internalID: 9021034733523747381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_008
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08be20092b94529f8dc3161524d4b39e
+      internalID: 633593528375779688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_009
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e6f724f877153d1be7b5777de3166dc
+      internalID: 7301621490649925841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_010
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fa1e5bc58005c10a53e9e127f23f36b
+      internalID: 6316652423299958804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_011
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a0cc1cdd470566daeb1f615088b00a8
+      internalID: 6111296896112114437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_012
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51dc03204524556cb8656d3b996a64d6
+      internalID: 3147265213868988987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_013
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1017275c43c35bcfa281f3b601e55fdd
+      internalID: 214747635220850391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_014
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7a6a31cab335e579716a0aa4610fcb9
+      internalID: 7723736750654436133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_015
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36a0ebd60762570c848b59144923d68b
+      internalID: 5536488432445694468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_016
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b13242f6ea4d5808bc941bd8bd28bdb4
+      internalID: 2526151810803390332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_017
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f13828017c7f592dbcd229fcddd1bed6
+      internalID: 8792998539468734934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_018
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2a3f7620da25a36a78b10f67f225af2
+      internalID: 8757829808229817476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_019
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15f1fa6a4bfc5fa496c8cbad933237b8
+      internalID: 2201176995812730672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_020
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24a5fbc71f39586096ec40b6f92f7240
+      internalID: 4331383067076414636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_021
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d13110f2fac5ca995fe79b8a0c7001e
+      internalID: 31785680642580677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_022
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6394b42970559caac16fe3b4b4cedfb
+      internalID: 2795626938790027891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_023
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3fbe9b78e405a3494e18f2ba639fe15
+      internalID: 8069535765411145971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9cc9bc6476f5af7afa512101aa5bf0f
+      internalID: 5719196219796548220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_025
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa09389918f2584bba27ffe2c0dfb7be
+      internalID: 2883431976817441245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_026
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 367902100bcb5a03b4fa2cd75603dfb3
+      internalID: 8594873397465535867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_027
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 894f77ea878f5bb9ab4273c7bfe5767c
+      internalID: 2226423168370906363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_028
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce0a03bc10c75153935ab71d53d51561
+      internalID: 4647225087739889477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_029
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c86a86900235a3ab848947fbd3c6513
+      internalID: 3596933640288623730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_030
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba1d443b7c2e5180a7e09d0a04f364aa
+      internalID: 6414251993723743318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_move_down_031
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dd1a2045c355589ab2f1a796b616999
+      internalID: 7401806620594370918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 6b2dedf6af28552b957549f3b93e01be
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BossZombieOval_v01_move_down_000: 7279199861866618279
+      BossZombieOval_v01_move_down_001: 6701864086038076804
+      BossZombieOval_v01_move_down_002: 8787673040582438950
+      BossZombieOval_v01_move_down_003: 1676437121483548472
+      BossZombieOval_v01_move_down_004: 9112213785244913013
+      BossZombieOval_v01_move_down_005: 450332639205022319
+      BossZombieOval_v01_move_down_006: 7907611329416354791
+      BossZombieOval_v01_move_down_007: 9021034733523747381
+      BossZombieOval_v01_move_down_008: 633593528375779688
+      BossZombieOval_v01_move_down_009: 7301621490649925841
+      BossZombieOval_v01_move_down_010: 6316652423299958804
+      BossZombieOval_v01_move_down_011: 6111296896112114437
+      BossZombieOval_v01_move_down_012: 3147265213868988987
+      BossZombieOval_v01_move_down_013: 214747635220850391
+      BossZombieOval_v01_move_down_014: 7723736750654436133
+      BossZombieOval_v01_move_down_015: 5536488432445694468
+      BossZombieOval_v01_move_down_016: 2526151810803390332
+      BossZombieOval_v01_move_down_017: 8792998539468734934
+      BossZombieOval_v01_move_down_018: 8757829808229817476
+      BossZombieOval_v01_move_down_019: 2201176995812730672
+      BossZombieOval_v01_move_down_020: 4331383067076414636
+      BossZombieOval_v01_move_down_021: 31785680642580677
+      BossZombieOval_v01_move_down_022: 2795626938790027891
+      BossZombieOval_v01_move_down_023: 8069535765411145971
+      BossZombieOval_v01_move_down_024: 5719196219796548220
+      BossZombieOval_v01_move_down_025: 2883431976817441245
+      BossZombieOval_v01_move_down_026: 8594873397465535867
+      BossZombieOval_v01_move_down_027: 2226423168370906363
+      BossZombieOval_v01_move_down_028: 4647225087739889477
+      BossZombieOval_v01_move_down_029: 3596933640288623730
+      BossZombieOval_v01_move_down_030: 6414251993723743318
+      BossZombieOval_v01_move_down_031: 7401806620594370918
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

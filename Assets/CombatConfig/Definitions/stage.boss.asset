@@ -16,8 +16,9 @@ MonoBehaviour:
   Data:
     Source: 1
     Id: stage.boss
-    Interval: 8
+    Interval: 7
     CountMultiplier: 0.5
-    BaseCount: 12
+    BaseCount: 18
     NormalWeight: 2
     FastWeight: 1
+    RangedCount: 2

@@ -1,0 +1,141 @@
+{
+  "name": "LifeSurvivor mutated giant-arm oval boss zombie v01",
+  "enemy_role": "mutated_boss",
+  "movement_cycle_frames": 32,
+  "canvas_px": [
+    256,
+    256
+  ],
+  "fps": 20,
+  "frame_count": 32,
+  "frame_duration_ms": 50,
+  "loop": true,
+  "spritesheet_columns": 8,
+  "spritesheet_rows": 4,
+  "sprite_pivot_normalized_bottom_left": [
+    0.5,
+    0.16796875
+  ],
+  "preview_status": "Concept cutout animation, not a Unity rig or production animator.",
+  "directions": [
+    "down",
+    "right",
+    "up",
+    "left"
+  ],
+  "clips": [
+    {
+      "name": "idle",
+      "direction": "down",
+      "sheet": "spritesheets/idle.png",
+      "frame_count": 32,
+      "rows": 4,
+      "columns": 8,
+      "duration_ms": 1600,
+      "loop": true
+    },
+    {
+      "name": "attack",
+      "direction": "right",
+      "sheet": "spritesheets/attack.png",
+      "frame_count": 32,
+      "rows": 4,
+      "columns": 8,
+      "duration_ms": 1600,
+      "loop": false
+    },
+    {
+      "name": "move_up",
+      "direction": "up",
+      "sheet": "spritesheets/move_up.png",
+      "frame_count": 32,
+      "rows": 4,
+      "columns": 8,
+      "duration_ms": 1600,
+      "loop": true
+    },
+    {
+      "name": "move_down",
+      "direction": "down",
+      "sheet": "spritesheets/move_down.png",
+      "frame_count": 32,
+      "rows": 4,
+      "columns": 8,
+      "duration_ms": 1600,
+      "loop": true
+    },
+    {
+      "name": "move_left",
+      "direction": "left",
+      "sheet": "spritesheets/move_left.png",
+      "frame_count": 32,
+      "rows": 4,
+      "columns": 8,
+      "duration_ms": 1600,
+      "loop": true
+    },
+    {
+      "name": "move_right",
+      "direction": "right",
+      "sheet": "spritesheets/move_right.png",
+      "frame_count": 32,
+      "rows": 4,
+      "columns": 8,
+      "duration_ms": 1600,
+      "loop": true
+    },
+    {
+      "name": "slam",
+      "direction": "down",
+      "sheet": "spritesheets/slam.png",
+      "frame_count": 48,
+      "rows": 6,
+      "columns": 8,
+      "duration_ms": 2400,
+      "loop": false
+    }
+  ],
+  "layers": [
+    "body",
+    "far_arm",
+    "near_arm"
+  ],
+  "aligned_parts_pose": "configured rest pose; shoulder pivots unchanged",
+  "attack_cycle_frames": 32,
+  "attack_contact_sample_frames": [
+    14,
+    15,
+    16
+  ],
+  "relative_size_to_basic": 2.0,
+  "relative_size_to_elite": 1.3333333333333333,
+  "slam": {
+    "direction": "down",
+    "defense_type": "radial_close_range_counterattack",
+    "windup_frames": [
+      0,
+      23
+    ],
+    "downstroke_frames": [
+      24,
+      27
+    ],
+    "impact_frames": [
+      28,
+      31
+    ],
+    "recovery_frames": [
+      32,
+      47
+    ],
+    "windup_seconds": 1.2,
+    "downstroke_seconds": 0.2,
+    "impact_seconds": 0.2,
+    "recovery_seconds": 0.8,
+    "root_motion_baked": false,
+    "invulnerability_assumed": false,
+    "gameplay_implemented": false,
+    "area_effects_in_demo_only": true
+  },
+  "slam_demo_frames": 96
+}

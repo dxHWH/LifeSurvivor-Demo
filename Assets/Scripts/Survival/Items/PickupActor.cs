@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace LifeSurvivor
 {
-    public enum PickupKind { Experience, Gold }
+    public enum PickupKind { Experience, Gold, Supply }
 
     /// <summary>
     /// 一次可领取的池化掉落；只有图形，没有刚体、碰撞伤害或独立 Update。
@@ -19,6 +19,7 @@ namespace LifeSurvivor
         public Guid SessionId { get; private set; }
         public PickupKind Kind { get; private set; }
         public int Amount { get; private set; }
+        public SupplyPickup Supply { get; private set; }
 
         /// <summary>池的激活前配置委托调用；每次出生覆盖位置、归属和数量。</summary>
         internal void Initialize(DropSpawner owner, Guid sessionId, PickupKind kind, int amount, Vector3 position)
@@ -27,6 +28,13 @@ namespace LifeSurvivor
             _owner = owner; SessionId = sessionId; Kind = kind; Amount = amount;
             transform.position = position;
             owner.Register(this);
+        }
+
+        /// <summary>额外补给每份持独立票据；图标和 Prefab 固定绑定，效果从当前局 Catalog 读取。</summary>
+        internal void InitializeSupply(DropSpawner owner, SupplyPickup supply, Vector3 position)
+        {
+            Supply = supply ?? throw new ArgumentNullException(nameof(supply));
+            Initialize(owner, supply.SessionId, PickupKind.Supply, 1, position);
         }
 
         /// <summary>只能由所属管理器领取；先设置标记，之后的计数通知即使重入也不能再次领取。</summary>
@@ -42,6 +50,7 @@ namespace LifeSurvivor
             base.OnPoolAcquire();
             EnabledTickPhases = TickPhases.None;
             _owner = null; _claimed = false; SessionId = Guid.Empty; Amount = 0; Kind = default;
+            Supply = null;
             if (_renderer == null) _renderer = GetComponent<SpriteRenderer>();
             _renderer.enabled = true;
         }
@@ -49,6 +58,7 @@ namespace LifeSurvivor
         protected override void OnRetire()
         {
             _claimed = true;
+            Supply?.Retire();
             // 回收等待期间立即隐藏并退出活跃集合，不再参与本帧后续拾取。
             if (_renderer != null) _renderer.enabled = false;
             if (_owner != null) _owner.Unregister(this);
@@ -59,6 +69,7 @@ namespace LifeSurvivor
         protected override void OnPoolRelease()
         {
             _owner = null; SessionId = Guid.Empty; Amount = 0; Kind = default;
+            Supply = null;
             base.OnPoolRelease();
         }
     }

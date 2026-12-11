@@ -14,21 +14,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   editorNotes: 
   Data:
-    Id: demo.slow
-    Source: 1
     Lifetime: 1
+    Stacking: 0
     Duration: 3
+    DurationParameter: 
+    Charges: 0
+    ChargesParameter: 
     Periodic: 0
     Interval: 0
     Invulnerable: 0
+    GrantedTags: []
     Refresh: 0
     PeriodStart: 0
     PeriodRefresh: 0
     IntervalChange: 0
     Expiry: 0
     Modifiers:
-    - Stat: stat.MoveSpeed
+    - Stat: "stat.MoveSpeed"
       Operation: 1
       Scope: 0
       Value: -0.3
+      ValueSource: 0
+      Parameter: 
     Operations: []
+    Id: "demo.slow"
+    Source: 1

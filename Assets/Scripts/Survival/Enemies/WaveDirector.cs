@@ -21,7 +21,7 @@ namespace LifeSurvivor
         private readonly CombatCatalog _catalog;
         private readonly Random _random;
         private double _roundStart, _nextBatch, _nextRefill;
-        private bool _eliteRequested, _bossRequested, _later;
+        private bool _eliteRequested, _fastEliteRequested, _bossRequested, _later;
         public WaveDefinition Settings { get; }
         public Queue<Batch> Normal { get; } = new Queue<Batch>();
         public Queue<string> Bosses { get; } = new Queue<string>();
@@ -45,6 +45,8 @@ namespace LifeSurvivor
             RoundTime = Math.Max(0, now - _roundStart);
             if (!_eliteRequested && RoundTime >= Settings.EliteAt)
             { _eliteRequested = true; Bosses.Enqueue(Settings.EliteCharacter); }
+            if (!_fastEliteRequested && !string.IsNullOrEmpty(Settings.FastEliteCharacter) && RoundTime >= Settings.FastEliteAt)
+            { _fastEliteRequested = true; Bosses.Enqueue(Settings.FastEliteCharacter); }
             if (!_bossRequested && RoundTime >= Settings.BossAt)
             { _bossRequested = true; Bosses.Enqueue(Settings.BossCharacter); }
             while (_nextBatch <= now)
@@ -64,8 +66,11 @@ namespace LifeSurvivor
             int count = (int)Math.Floor(Math.Min(Settings.MaxBatch,
                 (long)stage.BaseCount + (long)(Round - 1) * Settings.BatchPerRound) * stage.CountMultiplier);
             int fast = (int)((long)count * stage.FastWeight / (stage.NormalWeight + stage.FastWeight));
+            int ranged = string.IsNullOrEmpty(Settings.RangedCharacter) ? 0 : Math.Min(stage.RangedCount, count - fast);
             var types = new string[count];
-            for (int i = 0; i < count; i++) types[i] = i < fast ? Settings.FastCharacter : Settings.NormalCharacter;
+            // 替换普通名额后仍按同一随机序列洗牌；跨阶段/跨轮积压保存这个已确定的种类数组。
+            for (int i = 0; i < count; i++) types[i] = i < fast ? Settings.FastCharacter :
+                i < fast + ranged ? Settings.RangedCharacter : Settings.NormalCharacter;
             for (int i = count - 1; i > 0; i--)
             { int j = _random.Next(i + 1); string swap = types[i]; types[i] = types[j]; types[j] = swap; }
             if (count == 0) return;
@@ -90,7 +95,7 @@ namespace LifeSurvivor
         {
             _roundStart = now; RoundTime = 0; _nextBatch = now;
             _nextRefill = now + Settings.RefillInterval;
-            _eliteRequested = _bossRequested = _later = BossPresent = RefillDue = false;
+            _eliteRequested = _fastEliteRequested = _bossRequested = _later = BossPresent = RefillDue = false;
         }
     }
 }

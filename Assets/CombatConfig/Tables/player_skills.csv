@@ -1,0 +1,2 @@
+Id,DodgeSkill,DodgeInvulnerabilityBuff,DodgeDistance,GrenadeSkill,GrenadeInitial,GrenadeCapacity,GrenadePoolCapacity,GrenadeRange,GrenadeFlightSeconds,GrenadeFuseSeconds,GrenadeBlastVisualSeconds
+player.skills,skill.playerDodge,buff.playerDodgeInvulnerability,2.1,skill.fragGrenade,3,5,8,7,.45,.35,.3

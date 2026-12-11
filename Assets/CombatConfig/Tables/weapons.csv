@@ -1,2 +1,8 @@
 Id,Skill
 weapon.starter,skill.starter
+weapon.spit,skill.poisonSpit
+weapon.ammo.fire,skill.ammo.fire
+weapon.ammo.electric,skill.ammo.electric
+weapon.ammo.frost,skill.ammo.frost
+weapon.ammo.armor,skill.ammo.armor
+weapon.ammo.explosive,skill.ammo.explosive

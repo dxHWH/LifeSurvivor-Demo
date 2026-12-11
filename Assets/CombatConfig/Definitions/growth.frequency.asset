@@ -14,11 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   editorNotes: 
   Data:
-    Id: growth.frequency
-    Source: 1
-    Buff: buff.growth.frequency
+    Buff: "buff.growth.frequency"
+    UnlockWeapon: 
+    RequiredWeapon: 
     HasLevelCap: 1
     LevelCap: 5
-    Policy: 1
+    Policy: 2
     BaseInterval: 0.6
     IntervalReductionPerLevel: 0.05
+    Id: "growth.frequency"
+    Source: 1

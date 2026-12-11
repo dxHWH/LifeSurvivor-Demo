@@ -1,2 +1,4 @@
 CooldownSeconds,Damage,Duration,Id,RecoverySeconds,Speed,TriggerRange,WarningSeconds,SpeedBuff
-4,30,0.5,dash.boss,0.7,12,6,0.8,buff.bossDashSpeed
+3.5,34,0.5,dash.boss,0.7,12,6,0.5,buff.bossDashSpeed
+3.5,34,0.5,dash.elite,0.7,12,6,0.8,buff.bossDashSpeed
+3,28,.4,dash.bladeElite,.6,14,6,.6,buff.bossDashSpeed

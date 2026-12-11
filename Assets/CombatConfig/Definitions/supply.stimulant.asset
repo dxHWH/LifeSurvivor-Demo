@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb737d81661a3b344af9b747dab4c4ed, type: 3}
+  m_Name: supply.stimulant
+  m_EditorClassIdentifier: 
+  editorNotes: 
+  Data:
+    Id: supply.stimulant
+    Source: 1
+    Title: 兴奋剂
+    Buff: buff.stimulant
+    RequiresMissingHealth: 0
+    Reward: 0
+    Amount: 0
+  Icon: {fileID: 21300000, guid: 7a78730c283a506883d156c0f2c82407, type: 3}

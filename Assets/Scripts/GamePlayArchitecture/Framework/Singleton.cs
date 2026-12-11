@@ -18,7 +18,7 @@ namespace GamePlayArchitecture
                 return ...;
             }
         }*/
-        // ??= 空合并运算符：看左边这家伙（_instance）是不是空的（null）。如果是空的，就把右边的东西（new T()）造出来塞给它；如果不是空的，就什么都不做，直接把它交出去。
+        // ??= 空合并运算符：看左边这（_instance）是不是空的（null）。如果是空的，就把右边的东西（new T()）造出来塞给它；如果不是空的，就什么都不做，直接把它交出去。
         // 等价于
         /*if (_instance == null)
         {
@@ -42,12 +42,12 @@ namespace GamePlayArchitecture
         // --- 处理场景预挂载单例的防重 ---
         protected virtual void Awake()
         {
-            // 1. 如果当前还没有实例，我就是唯一合法的实例，赶紧登记
+
             if (_instance == null)
             {
                 _instance = this as T;
             }
-            // 2. 如果已经有实例了，而且那个实例不是我！说明我是切场景时多出来的“幽灵”，立刻自杀！
+    
             else if (_instance != this)
             {
                 Destroy(gameObject);

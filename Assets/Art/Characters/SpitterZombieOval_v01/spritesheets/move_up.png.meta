@@ -1,0 +1,898 @@
+fileFormatVersion: 2
+guid: d41ba9060af95289879608bc6185029f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9050990571785204458
+    second: SpitterZombieOval_v01_move_up_000
+  - first:
+      213: 5040958370881335678
+    second: SpitterZombieOval_v01_move_up_001
+  - first:
+      213: 4391613620299899193
+    second: SpitterZombieOval_v01_move_up_002
+  - first:
+      213: 8384923526687660651
+    second: SpitterZombieOval_v01_move_up_003
+  - first:
+      213: 6375706364178379590
+    second: SpitterZombieOval_v01_move_up_004
+  - first:
+      213: 3611321050326378515
+    second: SpitterZombieOval_v01_move_up_005
+  - first:
+      213: 7224157761621197356
+    second: SpitterZombieOval_v01_move_up_006
+  - first:
+      213: 7009641907314984895
+    second: SpitterZombieOval_v01_move_up_007
+  - first:
+      213: 1304485542959407730
+    second: SpitterZombieOval_v01_move_up_008
+  - first:
+      213: 4209148624278078754
+    second: SpitterZombieOval_v01_move_up_009
+  - first:
+      213: 5020535139387889334
+    second: SpitterZombieOval_v01_move_up_010
+  - first:
+      213: 8741409621553328145
+    second: SpitterZombieOval_v01_move_up_011
+  - first:
+      213: 1001766990352146133
+    second: SpitterZombieOval_v01_move_up_012
+  - first:
+      213: 1824421735221388575
+    second: SpitterZombieOval_v01_move_up_013
+  - first:
+      213: 5306908454704875007
+    second: SpitterZombieOval_v01_move_up_014
+  - first:
+      213: 6070713884956331954
+    second: SpitterZombieOval_v01_move_up_015
+  - first:
+      213: 732124843661932276
+    second: SpitterZombieOval_v01_move_up_016
+  - first:
+      213: 8727255584995359510
+    second: SpitterZombieOval_v01_move_up_017
+  - first:
+      213: 2031978171832938078
+    second: SpitterZombieOval_v01_move_up_018
+  - first:
+      213: 7083173751585226460
+    second: SpitterZombieOval_v01_move_up_019
+  - first:
+      213: 4713474722615994600
+    second: SpitterZombieOval_v01_move_up_020
+  - first:
+      213: 2776446840160523509
+    second: SpitterZombieOval_v01_move_up_021
+  - first:
+      213: 3789917392660846914
+    second: SpitterZombieOval_v01_move_up_022
+  - first:
+      213: 4609318604089574312
+    second: SpitterZombieOval_v01_move_up_023
+  - first:
+      213: 1242554941654469193
+    second: SpitterZombieOval_v01_move_up_024
+  - first:
+      213: 1998330543853209430
+    second: SpitterZombieOval_v01_move_up_025
+  - first:
+      213: 7640385424860469126
+    second: SpitterZombieOval_v01_move_up_026
+  - first:
+      213: 4790344774456016128
+    second: SpitterZombieOval_v01_move_up_027
+  - first:
+      213: 5315892827134374103
+    second: SpitterZombieOval_v01_move_up_028
+  - first:
+      213: 4638137420642063814
+    second: SpitterZombieOval_v01_move_up_029
+  - first:
+      213: 6824469905631502529
+    second: SpitterZombieOval_v01_move_up_030
+  - first:
+      213: 3829187409886521436
+    second: SpitterZombieOval_v01_move_up_031
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.16796875}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac9621318f495db99e19ccd3bfca743b
+      internalID: 9050990571785204458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_001
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b5afdb614975f16ba58927aa0189988
+      internalID: 5040958370881335678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_002
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5357fd807be450d0ad9aa2db6c466a31
+      internalID: 4391613620299899193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_003
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f63fc1b10e35f4e967bdae17a6b7d74
+      internalID: 8384923526687660651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_004
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e48bd6b8d1b5006bfc54124906ca9f5
+      internalID: 6375706364178379590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_005
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b06446d8e835079869140aaf3cc8f3b
+      internalID: 3611321050326378515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_006
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14e8b2f66f915909817eaf4424f41257
+      internalID: 7224157761621197356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_007
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4c466744258537ea7087527e9c7645e
+      internalID: 7009641907314984895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_008
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b0fc3de06bf59cf92445a9d964ff475
+      internalID: 1304485542959407730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_009
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 988e0b26c41f5ddfb489b77da39eacc5
+      internalID: 4209148624278078754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_010
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beea62d46a2d5dbe9d58acfd6efc0927
+      internalID: 5020535139387889334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_011
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02876969846a587f9ae56cdc2eb3c721
+      internalID: 8741409621553328145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_012
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42c2d24e33d9581ca8447e28bc790727
+      internalID: 1001766990352146133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_013
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9be01cfeac16590c9709651c054b233f
+      internalID: 1824421735221388575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_014
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac57e0b9f2e85f8eaf6e507e36609f2b
+      internalID: 5306908454704875007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_015
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 174a892c4ee855f295223f347b5ac247
+      internalID: 6070713884956331954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_016
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd23c60fbdac51979dc7572380c13505
+      internalID: 732124843661932276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_017
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e7006176316509391dd2d9748aff898
+      internalID: 8727255584995359510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_018
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 095040b26a4a583ea9a49cc65e8da7d1
+      internalID: 2031978171832938078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_019
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2b213cd957258adaa5984feb4ab76db
+      internalID: 7083173751585226460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_020
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cc2d3842ea6549f848d29091b5f78f8
+      internalID: 4713474722615994600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_021
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1ad0a2df9c45daaa9e22afa5bb10143
+      internalID: 2776446840160523509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_022
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8739f73611e45c879d3e9e3689fe613d
+      internalID: 3789917392660846914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_023
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12bafd454a745c70b5709fc016026d40
+      internalID: 4609318604089574312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 262821dae64c55c99482983baa078c78
+      internalID: 1242554941654469193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_025
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58806350d21f5c8eb217009e9c3bd11d
+      internalID: 1998330543853209430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_026
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c29bacd99b0543c84012a817b90eef9
+      internalID: 7640385424860469126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_027
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85addba8bccc5195b0a0a32b8035a970
+      internalID: 4790344774456016128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_028
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29705dc3701150b99ccb1e1920a7e445
+      internalID: 5315892827134374103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_029
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8386968e746574ea7e61436c47bce6c
+      internalID: 4638137420642063814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_030
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a83506b699e51b1bd2cfaad5125cc72
+      internalID: 6824469905631502529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpitterZombieOval_v01_move_up_031
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 947af79b31795b7087d12ef98d10e312
+      internalID: 3829187409886521436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 922c0c8ebaef5c278e75b99fd43c9763
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      SpitterZombieOval_v01_move_up_000: 9050990571785204458
+      SpitterZombieOval_v01_move_up_001: 5040958370881335678
+      SpitterZombieOval_v01_move_up_002: 4391613620299899193
+      SpitterZombieOval_v01_move_up_003: 8384923526687660651
+      SpitterZombieOval_v01_move_up_004: 6375706364178379590
+      SpitterZombieOval_v01_move_up_005: 3611321050326378515
+      SpitterZombieOval_v01_move_up_006: 7224157761621197356
+      SpitterZombieOval_v01_move_up_007: 7009641907314984895
+      SpitterZombieOval_v01_move_up_008: 1304485542959407730
+      SpitterZombieOval_v01_move_up_009: 4209148624278078754
+      SpitterZombieOval_v01_move_up_010: 5020535139387889334
+      SpitterZombieOval_v01_move_up_011: 8741409621553328145
+      SpitterZombieOval_v01_move_up_012: 1001766990352146133
+      SpitterZombieOval_v01_move_up_013: 1824421735221388575
+      SpitterZombieOval_v01_move_up_014: 5306908454704875007
+      SpitterZombieOval_v01_move_up_015: 6070713884956331954
+      SpitterZombieOval_v01_move_up_016: 732124843661932276
+      SpitterZombieOval_v01_move_up_017: 8727255584995359510
+      SpitterZombieOval_v01_move_up_018: 2031978171832938078
+      SpitterZombieOval_v01_move_up_019: 7083173751585226460
+      SpitterZombieOval_v01_move_up_020: 4713474722615994600
+      SpitterZombieOval_v01_move_up_021: 2776446840160523509
+      SpitterZombieOval_v01_move_up_022: 3789917392660846914
+      SpitterZombieOval_v01_move_up_023: 4609318604089574312
+      SpitterZombieOval_v01_move_up_024: 1242554941654469193
+      SpitterZombieOval_v01_move_up_025: 1998330543853209430
+      SpitterZombieOval_v01_move_up_026: 7640385424860469126
+      SpitterZombieOval_v01_move_up_027: 4790344774456016128
+      SpitterZombieOval_v01_move_up_028: 5315892827134374103
+      SpitterZombieOval_v01_move_up_029: 4638137420642063814
+      SpitterZombieOval_v01_move_up_030: 6824469905631502529
+      SpitterZombieOval_v01_move_up_031: 3829187409886521436
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

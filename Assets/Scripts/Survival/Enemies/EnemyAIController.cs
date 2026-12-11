@@ -16,6 +16,7 @@ namespace LifeSurvivor
         private AGameState _gameState;
         // 世界单位。进入这个距离后提交零方向；它不是攻击距离，也不负责伤害判定。
         private float _stoppingDistance;
+        private bool _rangedHolding;
 
         /// <summary>当前追踪对象，便于其他玩法或诊断读取。</summary>
         public APawn Target => _target;
@@ -52,9 +53,28 @@ namespace LifeSurvivor
             // 只取 XY；比较平方距离避免为距离判断开平方。
             // 归一化后无论离目标多远都按 MoveSpeed 移动，不把距离当速度倍率。
             Vector2 direction = _target.transform.position - ControlledPawn.transform.position;
-            // Boss 只覆盖移动意图；仍通过同一 Controller、Pawn 和刚体执行器移动。
-            if (ControlledPawn is EnemyPawn enemy && enemy.Dash != null && enemy.Dash.TryGetMovement(_target, out Vector3 dashInput))
-            { SubmitMovementInput(dashInput); return; }
+            // 已开始的冲撞不能被砸地中断；空闲时近身优先砸地，其余时机仍可冲撞。
+            // 两种技能只覆盖移动意图，继续使用原 Controller、Pawn 和刚体链路。
+            if (ControlledPawn is EnemyPawn enemy)
+            {
+                if (enemy.Controlled) { SubmitMovementInput(Vector3.zero); return; }
+                if (enemy.Dash != null && enemy.Dash.Phase != BossDash.DashPhase.Chase && enemy.Dash.TryGetMovement(_target, out Vector3 activeDash))
+                { SubmitMovementInput(activeDash); return; }
+                if (enemy.Slam != null && enemy.Slam.TryGetMovement(_target, out Vector3 slamInput))
+                { SubmitMovementInput(slamInput); return; }
+                if (enemy.Dash != null && enemy.Dash.TryGetMovement(_target, out Vector3 dashInput))
+                { SubmitMovementInput(dashInput); return; }
+            }
+            if (ControlledPawn is EnemyPawn ranged && ranged.Combat != null && ranged.Combat.Weapon != null)
+            {
+                // 自动武器仍由 CombatSession 尝试释放。这里只决定移动，不能另发弹或另算攻击冷却。
+                var run = ranged.Combat.Abilities?.Find(ranged.Combat.Weapon.Ability)?.Active;
+                if (run != null && run.IsActive) { SubmitMovementInput(Vector3.zero); return; }
+                double holdDistance = _rangedHolding ? ranged.RangedResumeDistance : ranged.RangedStopDistance;
+                _rangedHolding = direction.sqrMagnitude <= holdDistance * holdDistance;
+                SubmitMovementInput(_rangedHolding ? Vector3.zero : (Vector3)direction.normalized);
+                return;
+            }
             SubmitMovementInput(direction.sqrMagnitude > _stoppingDistance * _stoppingDistance
                 ? (Vector3)direction.normalized : Vector3.zero);
         }
@@ -88,6 +108,7 @@ namespace LifeSurvivor
             _target = null;
             _gameState = null;
             _stoppingDistance = 0f;
+            _rangedHolding = false;
         }
     }
 }

@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e4f9322c86a51a6be6be46e5ab6294f, type: 3}
+  m_Name: skill.poisonSpit
+  m_EditorClassIdentifier: 
+  editorNotes: 直线毒液弹；单次命中伤害；实际扣血后附加迟缓，不造成持续伤害。
+  Data:
+    Id: skill.poisonSpit
+    Source: 1
+    Delivery: 0
+    TargetSelection: 0
+    FirstShot: 0
+    Cooldown: 0
+    EmptyField: 0
+    ZeroFrequency: 0
+    AttackCatchUp: 0
+    Pierce: 0
+    Fan: 0
+    FanAngleDegrees: 10
+    SourceExit: 0
+    ProjectileEnd: 0
+    Terrain: 0
+    HitOrder: 0
+    AreaSnapshot: 0
+    ProjectileRadius: 0.14
+    AreaRadius: 2
+    Entries:
+    - Id: damage
+      Order: 0
+      Trigger: 1
+      Target: 1
+      Buff: buff.projectileDamage
+      Condition: 0
+      DependsOn: 
+    - Id: slow
+      Order: 1
+      Trigger: 1
+      Target: 1
+      Buff: buff.poisonSlow
+      Condition: 1
+      DependsOn: damage
+    WindupSeconds: 0.6
+    RecoverySeconds: 1
+    ReleaseEvent: ""
+    EventTimeoutSeconds: 0
+    CooldownSeconds: 0
+    CanCancel: 1
+    TargetPolicy: 0
+    TagRules:
+    - Match: 0
+      Tag: "Ability.Attack"
+      Use: 0
+    - Match: 1
+      Tag: "State.Control"
+      Use: 2
+    - Match: 1
+      Tag: "State.Control"
+      Use: 5

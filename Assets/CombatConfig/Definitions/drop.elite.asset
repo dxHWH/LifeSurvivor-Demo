@@ -19,3 +19,7 @@ MonoBehaviour:
     Experience: 15
     Gold: 5
     GoldChance: 1
+    Supplies:
+    - Supply: supply.stimulant
+      Count: 1
+      Chance: 1

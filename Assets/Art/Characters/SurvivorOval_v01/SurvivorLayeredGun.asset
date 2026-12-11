@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b24849805b154b8857d55c247419ad4, type: 3}
+  m_Name: SurvivorLayeredGun
+  m_EditorClassIdentifier: 
+  Up:
+    Body: {fileID: 21300000, guid: a3e650fed89f5bd39824a3c699b71770, type: 3}
+    Arms: {fileID: 21300000, guid: e0fe69aedfd85b0a98bc8a134029a1b7, type: 3}
+    Muzzle: {x: 0.53748583, y: 0.70695153}
+    BarrelAxis: {x: 0.84, y: 0.54}
+    GripOffset: {x: 0, y: 0.25}
+  Down:
+    Body: {fileID: 21300000, guid: 739687add18b5a67a6e1bfab51445fac, type: 3}
+    Arms: {fileID: 21300000, guid: cb65baf69d2a5a6983e5d80b17acee26, type: 3}
+    Muzzle: {x: 0.37446733, y: 0.17478693}
+    BarrelAxis: {x: 0.84, y: -0.54}
+    GripOffset: {x: 0, y: 0}
+  Left:
+    Body: {fileID: 21300000, guid: c79d1a8e93b3573b84fafc9dfd5d8bb2, type: 3}
+    Arms: {fileID: 21300000, guid: 0c6cb00c987d5525bbf61d4e16e5a26b, type: 3}
+    Muzzle: {x: -0.46381392, y: 0.47961648}
+    BarrelAxis: {x: -1, y: 0}
+    GripOffset: {x: 0, y: 0}
+  Right:
+    Body: {fileID: 21300000, guid: 22e27de6f52251078a1822aaae219631, type: 3}
+    Arms: {fileID: 21300000, guid: 75e63103a5c0546caec9b49391300bc4, type: 3}
+    Muzzle: {x: 0.46276219, y: 0.48146967}
+    BarrelAxis: {x: 1, y: 0}
+    GripOffset: {x: 0, y: 0}
+  NaturalShotDuration: 0.28
+  IntervalFraction: 0.8
+  FlashFraction: 0.24
+  ArmsRecoil: 0.0453125
+  BodyRecoil: 0.0078125
+  MovementCycle: 0.4
+  MinimumAimHold: 0.3
+  MaximumArmAngle: 65
+  Joint: {x: 0, y: 0.3359375}

@@ -1,2 +1,2 @@
-BatchPerRound,BossAt,BossCharacter,BossStage,DamagePerRound,EliteAt,EliteCharacter,FastCharacter,FirstStage,HealthPerRound,Id,LaterStage,MaxAlive,MaxBatch,NormalCharacter,RefillBoss,RefillInterval,RefillNormal
-2,180,boss,stage.boss,0.1,60,elite,fastEnemy,stage.early,0.2,wave.survival,stage.later,200,20,enemy,1,0.5,2
+BatchPerRound,BossAt,BossCharacter,BossStage,DamagePerRound,EliteAt,EliteCharacter,FastCharacter,FirstStage,HealthPerRound,Id,LaterStage,MaxAlive,MaxBatch,NormalCharacter,RefillBoss,RefillInterval,RefillNormal,RangedCharacter,FastEliteCharacter,FastEliteAt
+3,150,boss,stage.boss,0.12,45,elite,fastEnemy,stage.early,0.25,wave.survival,stage.later,240,28,enemy,2,0.5,3,spitter,bladeElite,90

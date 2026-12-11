@@ -1,6 +1,8 @@
-BaseReduction,DropTable,Faction,HurtInvulnerabilityBuff,Id,InitialHealth,InitialHealthFraction,RoundScalingBuff
-0,drop.normal,enemy,,enemy,FullFinalMaximum,1,buff.roundScaling
-0,drop.normal,enemy,,fastEnemy,FullFinalMaximum,1,buff.roundScaling
-0,,player,buff.hurtInvulnerability,player,FullFinalMaximum,1,
-0,drop.elite,enemy,,elite,FullFinalMaximum,1,buff.roundScaling
-0,drop.boss,enemy,,boss,FullFinalMaximum,1,buff.roundScaling
+BaseReduction,DropTable,Faction,HurtInvulnerabilityBuff,Id,InitialHealth,InitialHealthFraction,RoundScalingBuff,ControlDurationScale
+0,drop.normal,enemy,,enemy,FullFinalMaximum,1,buff.roundScaling,1
+0,drop.normal,enemy,,fastEnemy,FullFinalMaximum,1,buff.roundScaling,1
+0,,player,buff.hurtInvulnerability,player,FullFinalMaximum,1,,1
+0,drop.elite,enemy,,elite,FullFinalMaximum,1,buff.roundScaling,0.5
+0,drop.boss,enemy,,boss,FullFinalMaximum,1,buff.roundScaling,0
+0,drop.normal,enemy,,spitter,FullFinalMaximum,1,buff.rangedRoundScaling,1
+0,drop.elite,enemy,,bladeElite,FullFinalMaximum,1,buff.roundScaling,0.5

@@ -12,12 +12,19 @@ namespace LifeSurvivor
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Rigidbody2D), typeof(Rigidbody2DPawnMovement))]
-    public sealed class EnemyPawn : APawn
+    public sealed class EnemyPawn : APawn, ICombatDisplacementReceiver
     {
         [SerializeField] private EnemyKind kind;
+        [Tooltip("仅带自动武器的远程敌人使用：进入最终射程的此比例后站定。")]
+        [SerializeField, Range(0.1f, 1)] private float rangedStopFraction = 0.85f;
+        [Tooltip("站定后，目标超过最终射程的此比例才重新追逐，避免在边界来回抖动。")]
+        [SerializeField, Range(0.1f, 1)] private float rangedResumeFraction = 0.95f;
         public EnemyKind Kind => kind;
+        public double RangedStopDistance => (_combat?.Weapon?.Range ?? 0) * Mathf.Clamp(rangedStopFraction, 0.1f, 1);
+        public double RangedResumeDistance => (_combat?.Weapon?.Range ?? 0) * Mathf.Clamp(rangedResumeFraction, Mathf.Clamp(rangedStopFraction, 0.1f, 1), 1);
         public CombatantBehaviour Combat => _combat;
         public BossDash Dash { get; private set; }
+        public BossSlam Slam { get; private set; }
         public event System.Action<EnemyPawn> Retired;
         // 首次使用时缓存组件；Prefab 根对象和子对象的 Collider 都需要在退出玩法时关闭。
         private Rigidbody2D _body;
@@ -35,6 +42,14 @@ namespace LifeSurvivor
         private System.Action<EnemyDeath> _deathReceiver;
         private string _dropTableId;
         private bool _deathReported;
+        private Combatant _controlOwner;
+        private bool _controlled;
+        private long _knockbackHandle;
+        private Vector2 _knockbackDirection;
+        private float _knockbackSpeed;
+        public bool Controlled => _controlled;
+        /// <summary>读取原击退 Buff 句柄；表现层据此区分强制位移，不另存状态或计时。</summary>
+        public bool IsKnockedBack => _knockbackHandle != 0;
 
         /// <summary>移动仍经 APawn，只追加本次生命有效和战斗未暂停的限制。</summary>
         public override bool CanMove => base.CanMove && _combat != null && _combat.Target.IsAlive && _combat.Session != null && _combat.Session.CanFight;
@@ -64,9 +79,54 @@ namespace LifeSurvivor
                 _contact.Initialize(session);
                 Dash = GetComponent<BossDash>();
                 Dash?.Initialize(created, _contact, 1 + (round - 1) * damagePerRound);
+                Slam = GetComponent<BossSlam>();
+                Slam?.Initialize(created, _contact);
             });
             _dropTableId = session.Runtime.Catalog.Get<CharacterDefinition>(_combat.CharacterAsset.Data.Id).DropTable;
             _deathReceiver = deathReceiver;
+            BindControl();
+        }
+        private void BindControl()
+        {
+            UnbindControl();
+            _controlOwner = _combat.Runtime;
+            _controlOwner.Tags.Changed += RefreshControl;
+            _controlOwner.Buffs.Changed += OnControlBuffChanged;
+            RefreshControl();
+        }
+        private void OnControlBuffChanged(BuffChange change) => RefreshControl();
+        private void RefreshControl()
+        {
+            bool controlled = _controlOwner != null && _controlOwner.IsAlive && _controlOwner.Tags.Has("State.Control");
+            if (_knockbackHandle != 0 && (_controlOwner == null || !_controlOwner.Buffs.Contains(_knockbackHandle)))
+            { _knockbackHandle = 0; _knockbackDirection = Vector2.zero; _knockbackSpeed = 0; StopSimulation(); }
+            bool entered = controlled && !_controlled;
+            _controlled = controlled;
+            if (entered) { StopSimulation(); Dash?.InterruptControl(); }
+        }
+        private void UnbindControl()
+        {
+            if (_controlOwner != null)
+            { _controlOwner.Tags.Changed -= RefreshControl; _controlOwner.Buffs.Changed -= OnControlBuffChanged; }
+            _controlOwner = null; _controlled = false; _knockbackHandle = 0; _knockbackDirection = Vector2.zero; _knockbackSpeed = 0;
+        }
+        public void BeginKnockback(long buffHandle, Vector2 direction, float speed)
+        {
+            if (_controlOwner == null || !_controlOwner.IsAlive || !_controlOwner.Buffs.Contains(buffHandle)) return;
+            _knockbackHandle = buffHandle; _knockbackDirection = direction; _knockbackSpeed = speed;
+        }
+        public override void FixedTick(float deltaTime)
+        {
+            if (!_controlled) { base.FixedTick(deltaTime); return; }
+            // 控制只替换本次物理移动意图；期限仍由 Buff 管理，不直接移动 Transform 或另开计时器。
+            float speed = Movement.MoveSpeed;
+            try
+            {
+                Movement.MoveSpeed = _knockbackHandle != 0 ? _knockbackSpeed : 0;
+                SetMovementInput(_knockbackHandle != 0 ? (Vector3)_knockbackDirection : Vector3.zero);
+                base.FixedTick(deltaTime);
+            }
+            finally { Movement.MoveSpeed = speed; }
         }
         private void OnCombatDeath(DamageResult result)
         {
@@ -100,8 +160,10 @@ namespace LifeSurvivor
             // APawn 的基类钩子清除旧输入和刚体速度，并恢复移动组件的初始启用状态。
             base.OnPoolAcquire();
             _deathReported = false; _deathReceiver = null; _dropTableId = null;
+            UnbindControl();
             _combat?.Close(); _contact?.Stop();
             Dash?.Stop();
+            Slam?.Stop();
             Movement.MoveSpeed = _initialSpeed;
             transform.localScale = _initialScale;
             transform.rotation = _initialRotation;
@@ -127,12 +189,14 @@ namespace LifeSurvivor
         /// <summary>立即退出玩法的钩子；此时对象可能尚未隐藏，不能继续参与物理或控制。</summary>
         protected override void OnRetire()
         {
+            UnbindControl();
             CacheDefaults();
             // 真正归还要等 World 的延迟队列。先关闭碰撞和模拟，避免这段间隔继续挡住其他对象。
             foreach (Collider2D collider in _colliders)
                 if (collider != null) collider.enabled = false;
             _body.simulated = false;
             Dash?.Stop();
+            Slam?.Stop();
             Retired?.Invoke(this); Retired = null;
             _deathReceiver = null; _dropTableId = null;
             if (_combat != null) _combat.Died -= OnCombatDeath;

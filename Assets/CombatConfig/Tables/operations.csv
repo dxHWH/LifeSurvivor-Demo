@@ -1,5 +1,10 @@
-Owner,Action,AttackCoefficient,CanCrit,Fixed,MaximumHealthFraction
-buff.contactDamage,Damage,1,false,0,0
-buff.levelHeal,Heal,0,false,0,0.1
-buff.projectileDamage,Damage,1,true,0,0
-demo.dot,Damage,0.2,false,0,0
+Owner,Action,AttackCoefficient,CanCrit,Fixed,MaximumHealthFraction,FixedParameter,CoefficientParameter
+buff.contactDamage,Damage,1,false,0,0,,
+buff.levelHeal,Heal,0,false,0,0.1,,
+buff.projectileDamage,Damage,1,true,0,0,,
+demo.dot,Damage,0.2,false,0,0,,
+buff.supplyHeal,Heal,0,false,20,0,,
+buff.fragGrenadeDamage,Damage,0,false,60,0,,
+buff.ammoBurn,Damage,0,false,4,0,Damage,
+buff.ammoLightning,Damage,0.6,false,0,0,,Coefficient
+buff.ammoBlast,Damage,1,false,0,0,,Coefficient

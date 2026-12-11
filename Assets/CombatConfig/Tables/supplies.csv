@@ -1,0 +1,4 @@
+Buff,RequiresMissingHealth,Title,Id,Reward,Amount
+buff.supplyHeal,true,急救包,supply.medkit,Buff,0
+buff.stimulant,false,兴奋剂,supply.stimulant,Buff,0
+,false,破片手雷,supply.fragGrenade,FragGrenade,1

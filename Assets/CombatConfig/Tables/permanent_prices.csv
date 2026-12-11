@@ -1,0 +1,16 @@
+Owner,Gold,Level
+offer.permanentDamage,10,1
+offer.permanentDamage,20,2
+offer.permanentDamage,35,3
+offer.permanentDamage,55,4
+offer.permanentDamage,80,5
+offer.permanentHealth,10,1
+offer.permanentHealth,20,2
+offer.permanentHealth,35,3
+offer.permanentHealth,55,4
+offer.permanentHealth,80,5
+offer.permanentPickup,10,1
+offer.permanentPickup,20,2
+offer.permanentPickup,35,3
+offer.permanentPickup,55,4
+offer.permanentPickup,80,5

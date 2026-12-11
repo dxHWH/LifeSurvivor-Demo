@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using GamePlayArchitecture.Combat;
 using UnityEngine;
+using EventBus = GamePlayArchitecture.EventSystem;
 
 namespace LifeSurvivor
 {
@@ -17,7 +18,18 @@ namespace LifeSurvivor
         private readonly Dictionary<string, int> _levels = new Dictionary<string, int>(StringComparer.Ordinal);
         private readonly HashSet<long> _completedChoices = new HashSet<long>();
         private CombatantBehaviour _player;
+        private EventBus _bus;
+        private long _revision;
+        public string SelectedWeapon { get; private set; }
         public IReadOnlyDictionary<string, int> RunLevels => _levels;
+        public IReadOnlyDictionary<string, int> PermanentLevels => _permanent;
+
+        private void OnEnable()
+        {
+            _bus = EventBus.Instance;
+            if (_player != null && _player.Target.IsAlive) NotifyGrowth();
+        }
+        private void OnDisable() { _bus = null; }
 
         /// <summary>加载存档后、开局前调用；只接收配置列出的永久项目，非法等级立即报错。</summary>
         public void SetPermanentLevels(IReadOnlyDictionary<string, int> levels)
@@ -35,7 +47,8 @@ namespace LifeSurvivor
         public void StartRun(CombatantBehaviour player, CombatSessionBehaviour session)
         {
             ValidateSettings();
-            _levels.Clear(); _completedChoices.Clear(); _player = player;
+            _levels.Clear(); _completedChoices.Clear(); SelectedWeapon = null; _player = player;
+            ++_revision;
             player.Initialize(session, entity =>
             {
                 foreach (var asset in settings.Permanent)
@@ -46,7 +59,7 @@ namespace LifeSurvivor
         public CombatGrowthAsset[] AvailableUpgrades()
         {
             ValidateSettings();
-            return settings.RunUpgrades.Where(x => !x.Data.HasLevelCap || GetLevel(x.Data.Id) < x.Data.LevelCap).ToArray();
+            return settings.RunUpgrades.Where(x => RunGrowthRules.CanChoose(x.Data, GetLevel(x.Data.Id), SelectedWeapon)).ToArray();
         }
         public int GetLevel(string id) => _levels.TryGetValue(id, out int level) ? level : 0;
 
@@ -60,12 +73,28 @@ namespace LifeSurvivor
             var asset = settings.RunUpgrades.SingleOrDefault(x => x.Data.Id == growthId);
             if (asset == null) throw new ArgumentException("Unknown run upgrade: " + growthId);
             int next = checked(GetLevel(growthId) + 1);
-            if (asset.Data.HasLevelCap && next > asset.Data.LevelCap) return false;
+            if (!RunGrowthRules.CanChoose(asset.Data, next - 1, SelectedWeapon)) return false;
             // 先登记票据，治疗通知中的重入不能再次完成同一级。
             _completedChoices.Add(choiceId);
-            _player.Runtime.Buffs.ApplyGrowth(growthId, next, _player.Runtime.Capture(_player.Weapon.Instance), _player.Weapon.Instance);
+            var owner = _player.Runtime;
+            if (!string.IsNullOrEmpty(asset.Data.UnlockWeapon))
+            {
+                // 先锁定再进入换武器和 Buff 通知；旧候选及通知重入都不能选出第二种弹药。
+                SelectedWeapon = asset.Data.UnlockWeapon;
+                if (!_player.EquipWeapon(SelectedWeapon) || !IsCurrentRun(owner)) return false;
+                // 原换武器入口保留冷却进度；重建已获通用成长，永久贡献仍由原容器持有。
+                foreach (var acquired in _levels.ToArray())
+                {
+                    if (!IsCurrentRun(owner) || _player.Weapon == null) return false;
+                    owner.Buffs.ApplyGrowth(acquired.Key, acquired.Value, owner.Capture(_player.Weapon.Instance), _player.Weapon.Instance);
+                }
+            }
+            if (!IsCurrentRun(owner) || _player.Weapon == null) return false;
+            if (!owner.Buffs.ApplyGrowth(growthId, next, owner.Capture(_player.Weapon.Instance), _player.Weapon.Instance).Applied) return false;
+            if (!IsCurrentRun(owner)) return false;
             _levels[growthId] = next;
-            _player.Runtime.Buffs.Apply(settings.LevelHeal.Data.Id, _player.Runtime.Capture(), new EffectExecution(), "level:" + choiceId);
+            NotifyGrowth();
+            owner.Buffs.Apply(settings.LevelHeal.Data.Id, owner.Capture(), new EffectExecution(), "level:" + choiceId);
             // 外部通知异常不撤回票据：已经执行的强化/治疗不能靠再次点击重复提交。
             return true;
         }
@@ -75,12 +104,19 @@ namespace LifeSurvivor
         {
             if (_player == null || !_player.Target.IsAlive || _completedChoices.Contains(choiceId) || AvailableUpgrades().Length != 0) return false;
             _completedChoices.Add(choiceId);
+            NotifyGrowth();
             _player.Runtime.Buffs.Apply(settings.LevelHeal.Data.Id, _player.Runtime.Capture(), new EffectExecution(), "level:" + choiceId);
             return true;
         }
 
         /// <summary>结束后释放玩家和旧选择票据；永久等级保留给下一局重建。</summary>
-        public void StopRun() { _player = null; _completedChoices.Clear(); _levels.Clear(); }
+        public void StopRun() { _player = null; _completedChoices.Clear(); _levels.Clear(); SelectedWeapon = null; ++_revision; }
+        private bool IsCurrentRun(Combatant owner) => _player != null && ReferenceEquals(_player.Runtime, owner) && owner.IsAlive;
+        private void NotifyGrowth()
+        {
+            if (_player == null || !_player.Target.IsAlive) return;
+            _bus?.Trigger(new RunGrowthCommitted(this, _player.Runtime, ++_revision));
+        }
         private void ValidateSettings()
         {
             if (settings == null || settings.LevelHeal == null || settings.Permanent == null || settings.RunUpgrades == null ||

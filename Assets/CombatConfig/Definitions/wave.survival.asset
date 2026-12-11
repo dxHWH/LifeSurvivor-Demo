@@ -23,13 +23,16 @@ MonoBehaviour:
     FastCharacter: fastEnemy
     EliteCharacter: elite
     BossCharacter: boss
-    EliteAt: 60
-    BossAt: 180
+    EliteAt: 45
+    BossAt: 150
     RefillInterval: 0.5
-    HealthPerRound: 0.2
-    DamagePerRound: 0.1
-    MaxAlive: 200
-    RefillNormal: 2
-    RefillBoss: 1
-    BatchPerRound: 2
-    MaxBatch: 20
+    HealthPerRound: 0.25
+    DamagePerRound: 0.12
+    MaxAlive: 240
+    RefillNormal: 3
+    RefillBoss: 2
+    BatchPerRound: 3
+    MaxBatch: 28
+    RangedCharacter: spitter
+    FastEliteCharacter: bladeElite
+    FastEliteAt: 90

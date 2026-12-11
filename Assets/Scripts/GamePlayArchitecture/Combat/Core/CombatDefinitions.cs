@@ -10,6 +10,8 @@ namespace GamePlayArchitecture.Combat
     public enum ModifierValueSource { Configured, Parameter }
     public enum ModifierScope { Character, AllWeapons, WeaponInstance }
     public enum BuffLifetime { Instant, Timed, UntilRemoved }
+    // PerSource 保留原来源隔离；UniquePerTarget 令同一目标上的同定义只刷新一份，仍记录真实施加者。
+    public enum BuffStackingPolicy { PerSource, UniquePerTarget }
     public enum BuffAction { Damage, Heal }
     public enum RefreshPolicy { ReplaceWholeContribution }
     public enum PeriodStartPolicy { WaitFullInterval }
@@ -40,7 +42,7 @@ namespace GamePlayArchitecture.Combat
     public enum TerrainPolicy { Ignore }
     public enum HitOrderPolicy { DistanceThenIdentity }
     public enum AreaSnapshotPolicy { OnRelease }
-    public enum GrowthPolicy { Linear, IntervalToFrequency }
+    public enum GrowthPolicy { Linear, IntervalToFrequency, IntervalToFrequencyPercent }
 
     /// <summary>SO 和 CSV 共用的定义数据。运行时在创建 Catalog 时深拷贝，不向资产回写状态。</summary>
     [Serializable]
@@ -166,6 +168,9 @@ namespace GamePlayArchitecture.Combat
         public double AttackCoefficient;
         public double MaximumHealthFraction;
         public bool CanCrit;
+        // 可选数值槽只覆盖幅度；伤害类型、暴击和结算算法仍由配置约束。
+        public string FixedParameter;
+        public string CoefficientParameter;
         public BuffOperation Copy() => (BuffOperation)MemberwiseClone();
     }
 
@@ -173,7 +178,12 @@ namespace GamePlayArchitecture.Combat
     public sealed class BuffDefinition : Definition
     {
         public BuffLifetime Lifetime;
+        public BuffStackingPolicy Stacking;
         public double Duration;
+        public string DurationParameter;
+        // 次数状态属于原 Buff 实例，0 表示不是按次数消耗的效果。
+        public int Charges;
+        public string ChargesParameter;
         public bool Periodic;
         public double Interval;
         public bool Invulnerable;
@@ -267,6 +277,8 @@ namespace GamePlayArchitecture.Combat
     public sealed class GrowthDefinition : Definition
     {
         public string Buff;
+        public string UnlockWeapon;
+        public string RequiredWeapon;
         public bool HasLevelCap;
         public int LevelCap;
         public GrowthPolicy Policy;

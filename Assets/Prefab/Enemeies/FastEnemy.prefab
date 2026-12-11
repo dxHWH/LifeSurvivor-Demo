@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &100100000
+--- !u!1001 &100100100
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -30,7 +30,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 920000010, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
       propertyPath: tint.r
-      value: 0.75
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 920000010, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
       propertyPath: tint.g
@@ -38,8 +38,40 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 920000010, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
       propertyPath: tint.b
-      value: 0.9
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 920000010, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
+      propertyPath: animations
+      value: 
+      objectReference: {fileID: 11400000, guid: 574cb0fc340e539fac36bd0c4595a7f0, type: 2}
+    - target: {fileID: 920000010, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
+      propertyPath: tint.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 920000003, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 7957448538080123065, guid: 4439a3c0323159148d7e40155dda18c1, type: 3}
+    - target: {fileID: 920000003, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 920000003, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 920000003, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 920000003, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 920000010, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
+      propertyPath: attacks
+      value: 
+      objectReference: {fileID: 11400000, guid: b04331b35b6448eba35869b2163cc968, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -48,7 +80,7 @@ PrefabInstance:
 --- !u!114 &100100002 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5025141840271659916, guid: 82a3ce5d8a649684ba0cda5e8d764e0e, type: 3}
-  m_PrefabInstance: {fileID: 100100000}
+  m_PrefabInstance: {fileID: 100100100}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1

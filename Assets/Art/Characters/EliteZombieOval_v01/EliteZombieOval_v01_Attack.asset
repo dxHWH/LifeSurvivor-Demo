@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c6e9f8460be4e1885ad466ff4894138, type: 3}
+  m_Name: EliteZombieOval_v01 Attack Visual
+  m_EditorClassIdentifier: 
+  ContactSeconds: 0.32
+  RightContactFrames:
+  - {fileID: 6177202952026056564, guid: 8362033746a256ccbc5f9bad2d02e3e4, type: 3}
+  - {fileID: 226862962461267798, guid: 8362033746a256ccbc5f9bad2d02e3e4, type: 3}
+  - {fileID: 3038949097133959501, guid: 8362033746a256ccbc5f9bad2d02e3e4, type: 3}
+  - {fileID: 2641879734994084463, guid: 8362033746a256ccbc5f9bad2d02e3e4, type: 3}
+  - {fileID: 4686469775560436967, guid: 8362033746a256ccbc5f9bad2d02e3e4, type: 3}
+  - {fileID: 5549904347374396076, guid: 8362033746a256ccbc5f9bad2d02e3e4, type: 3}
+  - {fileID: 4681334632233788425, guid: 8362033746a256ccbc5f9bad2d02e3e4, type: 3}
+  - {fileID: 5114866875873471887, guid: 8362033746a256ccbc5f9bad2d02e3e4, type: 3}
+  - {fileID: 3743541237940614448, guid: 8362033746a256ccbc5f9bad2d02e3e4, type: 3}
+  - {fileID: 1867623510661225378, guid: 8362033746a256ccbc5f9bad2d02e3e4, type: 3}
+  - {fileID: 6136516644180526415, guid: 8362033746a256ccbc5f9bad2d02e3e4, type: 3}
+  - {fileID: 807559743296106767, guid: 8362033746a256ccbc5f9bad2d02e3e4, type: 3}
+  - {fileID: 2573627522980010263, guid: 8362033746a256ccbc5f9bad2d02e3e4, type: 3}
+  - {fileID: 2382984805114779465, guid: 8362033746a256ccbc5f9bad2d02e3e4, type: 3}
+  - {fileID: 8330225087507158083, guid: 8362033746a256ccbc5f9bad2d02e3e4, type: 3}
+  - {fileID: 8362173520388724682, guid: 8362033746a256ccbc5f9bad2d02e3e4, type: 3}
+  Up:
+    Body: {fileID: 21300000, guid: faeabb0af50b558d9c4a92a38c5a0127, type: 3}
+    NearArm: {fileID: 21300000, guid: dfc8f2372f0455129199066ed6e9ab29, type: 3}
+    FarArm: {fileID: 21300000, guid: 604d0cb1c54a552da32dad349048882c, type: 3}
+    NearShoulder: {x: 0.3046875, y: 0.6015625}
+    FarShoulder: {x: -0.3046875, y: 0.6015625}
+    NearRestAngle: 30
+    FarRestAngle: -30
+    NearStrikeAngle: -24
+    FarStrikeAngle: 18
+  Down:
+    Body: {fileID: 21300000, guid: e29e6def885a5874a619442afe561238, type: 3}
+    NearArm: {fileID: 21300000, guid: d2fff6f57087576ebf0331f04547ee7b, type: 3}
+    FarArm: {fileID: 21300000, guid: 0e885fb738bb5592a66eee34b5726056, type: 3}
+    NearShoulder: {x: -0.328125, y: 0.609375}
+    FarShoulder: {x: 0.328125, y: 0.609375}
+    NearRestAngle: -8
+    FarRestAngle: 8
+    NearStrikeAngle: -30
+    FarStrikeAngle: 22
+  Left:
+    Body: {fileID: 21300000, guid: dcbaef0f2b2e5e6da3f8ebbef57a5903, type: 3}
+    NearArm: {fileID: 21300000, guid: 269efd37fbe354718c6e081aedb0fe27, type: 3}
+    FarArm: {fileID: 21300000, guid: a828db9ae20b5780b7848892d1ec942d, type: 3}
+    NearShoulder: {x: 0.2578125, y: 0.6015625}
+    FarShoulder: {x: -0.1953125, y: 0.6484375}
+    NearRestAngle: 6
+    FarRestAngle: -6
+    NearStrikeAngle: -22
+    FarStrikeAngle: 8
+  Right:
+    Body: {fileID: 21300000, guid: 205c5a21f6d0515a8e5d833d5491bb2e, type: 3}
+    NearArm: {fileID: 21300000, guid: 83724f5971f5587892b4d901df27612c, type: 3}
+    FarArm: {fileID: 21300000, guid: 2509e0ec9a6355c9b6107b7fcf25b2d5, type: 3}
+    NearShoulder: {x: -0.2578125, y: 0.6015625}
+    FarShoulder: {x: 0.1953125, y: 0.6484375}
+    NearRestAngle: -6
+    FarRestAngle: 6
+    NearStrikeAngle: 22
+    FarStrikeAngle: -8
+  ContactReach: 0.078125
+  ContactLean: 7
+  ArmReach: 0.078125
+  ArmStretch: 0.12
+  ShadowScale: {x: 1.1875, y: 1}

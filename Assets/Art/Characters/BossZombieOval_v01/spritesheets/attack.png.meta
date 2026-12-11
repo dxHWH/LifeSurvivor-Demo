@@ -1,0 +1,898 @@
+fileFormatVersion: 2
+guid: 0b431381c2105e41a183211d35aa7604
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 536187089204065771
+    second: BossZombieOval_v01_attack_000
+  - first:
+      213: 3855610957769201650
+    second: BossZombieOval_v01_attack_001
+  - first:
+      213: 2042216964473369206
+    second: BossZombieOval_v01_attack_002
+  - first:
+      213: 2467456061650298439
+    second: BossZombieOval_v01_attack_003
+  - first:
+      213: 4458608714475525633
+    second: BossZombieOval_v01_attack_004
+  - first:
+      213: 72919652966728304
+    second: BossZombieOval_v01_attack_005
+  - first:
+      213: 3574789009566493983
+    second: BossZombieOval_v01_attack_006
+  - first:
+      213: 3079909114970910562
+    second: BossZombieOval_v01_attack_007
+  - first:
+      213: 7118698045055260672
+    second: BossZombieOval_v01_attack_008
+  - first:
+      213: 1297366679369898688
+    second: BossZombieOval_v01_attack_009
+  - first:
+      213: 7108758538552560383
+    second: BossZombieOval_v01_attack_010
+  - first:
+      213: 8052037540525856761
+    second: BossZombieOval_v01_attack_011
+  - first:
+      213: 6736854015743511056
+    second: BossZombieOval_v01_attack_012
+  - first:
+      213: 4327910214439681570
+    second: BossZombieOval_v01_attack_013
+  - first:
+      213: 1072085829318395465
+    second: BossZombieOval_v01_attack_014
+  - first:
+      213: 4566934031545801815
+    second: BossZombieOval_v01_attack_015
+  - first:
+      213: 6219695671308457496
+    second: BossZombieOval_v01_attack_016
+  - first:
+      213: 3302744771554835149
+    second: BossZombieOval_v01_attack_017
+  - first:
+      213: 2036543873402344964
+    second: BossZombieOval_v01_attack_018
+  - first:
+      213: 4888065484803247000
+    second: BossZombieOval_v01_attack_019
+  - first:
+      213: 8902714044427895060
+    second: BossZombieOval_v01_attack_020
+  - first:
+      213: 533702647684052139
+    second: BossZombieOval_v01_attack_021
+  - first:
+      213: 2095520933226639330
+    second: BossZombieOval_v01_attack_022
+  - first:
+      213: 5683683931122997281
+    second: BossZombieOval_v01_attack_023
+  - first:
+      213: 973923593351218450
+    second: BossZombieOval_v01_attack_024
+  - first:
+      213: 3353882790913450493
+    second: BossZombieOval_v01_attack_025
+  - first:
+      213: 494249152622621543
+    second: BossZombieOval_v01_attack_026
+  - first:
+      213: 733642294099116908
+    second: BossZombieOval_v01_attack_027
+  - first:
+      213: 1690640582774084961
+    second: BossZombieOval_v01_attack_028
+  - first:
+      213: 7868360150765981408
+    second: BossZombieOval_v01_attack_029
+  - first:
+      213: 3696419540981672219
+    second: BossZombieOval_v01_attack_030
+  - first:
+      213: 5628521908450736916
+    second: BossZombieOval_v01_attack_031
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.16796875}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1da199d0f4cc5e08b522f31aa838d158
+      internalID: 536187089204065771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_001
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 192b0d04151b5e98bea08bf86ced8908
+      internalID: 3855610957769201650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_002
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb5aaf95ad7d5ba0b441a0a469764e77
+      internalID: 2042216964473369206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_003
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cda270691a856f8b73d528f9935078a
+      internalID: 2467456061650298439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_004
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8636bb7933a5ea0a2aea03b5e069771
+      internalID: 4458608714475525633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_005
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba497834a15b57ce85400bc32b8ac309
+      internalID: 72919652966728304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_006
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92d45394b0cf521294dd911206723699
+      internalID: 3574789009566493983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_007
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 625c2e27202852b89c17ac5bf719ee61
+      internalID: 3079909114970910562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_008
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fe094fd0b4250b981ebbde7f8fe6fa2
+      internalID: 7118698045055260672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_009
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d647fc6db43b5e43a3b709acbfb54357
+      internalID: 1297366679369898688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_010
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9964dedb6761548f8c8234d6c1a0f33b
+      internalID: 7108758538552560383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_011
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b353ac1d69e5e31b607b5002d849564
+      internalID: 8052037540525856761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_012
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b27d824e9b6954988253f845592365ff
+      internalID: 6736854015743511056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_013
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c294934a2465dfb95300431b61ae8a0
+      internalID: 4327910214439681570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_014
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e3d1999a54054968304111998985ae3
+      internalID: 1072085829318395465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_015
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f380b4e26aa951f4944047dc015fb798
+      internalID: 4566934031545801815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_016
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d24d486598a95442aca9f18687bc1c91
+      internalID: 6219695671308457496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_017
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efef853794e357bd987646e27208324c
+      internalID: 3302744771554835149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_018
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b0c131dd2fe5a62a8e7d437f6c49736
+      internalID: 2036543873402344964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_019
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbb836c1b0a9520cbc5bab74b79ee01a
+      internalID: 4888065484803247000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_020
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2636cd92795f50b9b86ec48fae6d71da
+      internalID: 8902714044427895060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_021
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3487080889ff5582a41bb6878e7f82a3
+      internalID: 533702647684052139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_022
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bc3d679a7f55055b27708ef3986770b
+      internalID: 2095520933226639330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_023
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 998feb3a4b6b5877a6128dc85948ee42
+      internalID: 5683683931122997281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7273329467b59dea8cdc888cb98ea3d
+      internalID: 973923593351218450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_025
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec134461f7f550f5808d21040078fa5b
+      internalID: 3353882790913450493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_026
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8864b0f4f665213839e2027bb6b9bde
+      internalID: 494249152622621543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_027
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e934c1f3cd825d8381a8a72ec2f04cfb
+      internalID: 733642294099116908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_028
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c0f251513a5531aab0d4b279b83a923
+      internalID: 1690640582774084961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_029
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fecf91aaf4f5cbcb456a1d198b34742
+      internalID: 7868360150765981408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_030
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec562a61d67f5a29b0baca7d18d59ff3
+      internalID: 3696419540981672219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossZombieOval_v01_attack_031
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3993647cc8c8511bbc141115ee0becc6
+      internalID: 5628521908450736916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: df5ac9a51c09519eb86535af8ee00c16
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BossZombieOval_v01_attack_000: 536187089204065771
+      BossZombieOval_v01_attack_001: 3855610957769201650
+      BossZombieOval_v01_attack_002: 2042216964473369206
+      BossZombieOval_v01_attack_003: 2467456061650298439
+      BossZombieOval_v01_attack_004: 4458608714475525633
+      BossZombieOval_v01_attack_005: 72919652966728304
+      BossZombieOval_v01_attack_006: 3574789009566493983
+      BossZombieOval_v01_attack_007: 3079909114970910562
+      BossZombieOval_v01_attack_008: 7118698045055260672
+      BossZombieOval_v01_attack_009: 1297366679369898688
+      BossZombieOval_v01_attack_010: 7108758538552560383
+      BossZombieOval_v01_attack_011: 8052037540525856761
+      BossZombieOval_v01_attack_012: 6736854015743511056
+      BossZombieOval_v01_attack_013: 4327910214439681570
+      BossZombieOval_v01_attack_014: 1072085829318395465
+      BossZombieOval_v01_attack_015: 4566934031545801815
+      BossZombieOval_v01_attack_016: 6219695671308457496
+      BossZombieOval_v01_attack_017: 3302744771554835149
+      BossZombieOval_v01_attack_018: 2036543873402344964
+      BossZombieOval_v01_attack_019: 4888065484803247000
+      BossZombieOval_v01_attack_020: 8902714044427895060
+      BossZombieOval_v01_attack_021: 533702647684052139
+      BossZombieOval_v01_attack_022: 2095520933226639330
+      BossZombieOval_v01_attack_023: 5683683931122997281
+      BossZombieOval_v01_attack_024: 973923593351218450
+      BossZombieOval_v01_attack_025: 3353882790913450493
+      BossZombieOval_v01_attack_026: 494249152622621543
+      BossZombieOval_v01_attack_027: 733642294099116908
+      BossZombieOval_v01_attack_028: 1690640582774084961
+      BossZombieOval_v01_attack_029: 7868360150765981408
+      BossZombieOval_v01_attack_030: 3696419540981672219
+      BossZombieOval_v01_attack_031: 5628521908450736916
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

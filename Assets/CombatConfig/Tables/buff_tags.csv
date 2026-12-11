@@ -1,2 +1,13 @@
 Owner,Tag
 demo.stun,State.Control.Stunned
+buff.ammoBurn,State.Element.Burning
+buff.ammoArc,State.Element.Arc
+buff.ammoStun,State.Control.Stunned
+buff.ammoSlow,State.Element.Slow
+buff.ammoFreeze,State.Control.Frozen
+buff.ammoKnockback,State.Control.Knockback
+buff.growth.ammo.fire,State.Ammo.Fire
+buff.growth.ammo.electric,State.Ammo.Electric
+buff.growth.ammo.frost,State.Ammo.Frost
+buff.growth.ammo.armor,State.Ammo.Armor
+buff.growth.ammo.explosive,State.Ammo.Explosive

@@ -19,3 +19,10 @@ MonoBehaviour:
     Experience: 1
     Gold: 1
     GoldChance: 0.25
+    Supplies:
+    - Supply: supply.medkit
+      Count: 1
+      Chance: 0.05
+    - Supply: supply.fragGrenade
+      Count: 1
+      Chance: 0.02

@@ -16,8 +16,9 @@ MonoBehaviour:
   Data:
     Source: 1
     Id: stage.early
-    Interval: 10
+    Interval: 9
     CountMultiplier: 1
-    BaseCount: 8
+    BaseCount: 14
     NormalWeight: 3
     FastWeight: 1
+    RangedCount: 1

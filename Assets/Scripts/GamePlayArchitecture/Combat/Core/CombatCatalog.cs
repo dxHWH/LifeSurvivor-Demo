@@ -121,6 +121,10 @@ namespace GamePlayArchitecture.Combat
                 }
                 else if (item is BuffDefinition buff)
                 {
+                    need(item.Id, "Charges", buff.Charges >= 0 && (buff.Lifetime != BuffLifetime.Instant || (buff.Charges == 0 && string.IsNullOrEmpty(buff.ChargesParameter))), "instant Buff cannot hold charges");
+                    need(item.Id, "DurationParameter", string.IsNullOrEmpty(buff.DurationParameter) || buff.Lifetime == BuffLifetime.Timed, "duration parameter requires timed Buff");
+                    need(item.Id, "Stacking", buff.Stacking != BuffStackingPolicy.UniquePerTarget ||
+                        buff.Modifiers.All(x => x.Scope != ModifierScope.WeaponInstance), "target-unique Buff cannot own weapon-instance modifiers");
                     need(item.Id, "Duration", buff.Duration >= 0 && (buff.Lifetime != BuffLifetime.Timed || buff.Duration > 0), "timed Buff requires positive duration");
                     need(item.Id, "Interval", buff.Interval >= 0 && (!buff.Periodic || buff.Interval > 0), "periodic Buff requires positive interval");
                     need(item.Id, "Periodic", !buff.Periodic || buff.Lifetime != BuffLifetime.Instant, "instant Buff cannot be periodic");
@@ -181,6 +185,9 @@ namespace GamePlayArchitecture.Combat
                 }
                 else if (item is GrowthDefinition growth)
                 {
+                    need(item.Id, "UnlockWeapon", string.IsNullOrEmpty(growth.UnlockWeapon) ||
+                        (exists(growth.UnlockWeapon, typeof(WeaponDefinition)) && growth.HasLevelCap && growth.LevelCap == 1 && string.IsNullOrEmpty(growth.RequiredWeapon)), "weapon unlock requires one level and no prerequisite");
+                    need(item.Id, "RequiredWeapon", string.IsNullOrEmpty(growth.RequiredWeapon) || exists(growth.RequiredWeapon, typeof(WeaponDefinition)), "unknown prerequisite weapon");
                     bool valid = exists(growth.Buff, typeof(BuffDefinition));
                     need(item.Id, "Buff", valid, "unknown Buff");
                     need(item.Id, "LevelCap", growth.LevelCap >= 0 && (!growth.HasLevelCap || growth.LevelCap > 0), "invalid level cap");
@@ -188,11 +195,14 @@ namespace GamePlayArchitecture.Combat
                     {
                         var growthBuff = (BuffDefinition)byId[growth.Buff];
                         need(item.Id, "Buff", growthBuff.Modifiers.All(x => x.ValueSource == ModifierValueSource.Configured), "growth uses configured per-level magnitudes");
-                        need(item.Id, "Buff", growthBuff.Lifetime == BuffLifetime.UntilRemoved && !growthBuff.Periodic && growthBuff.Operations.Length == 0 && !growthBuff.Invulnerable && growthBuff.Modifiers.Length > 0, "growth requires a persistent attribute Buff");
-                        if (growth.Policy == GrowthPolicy.IntervalToFrequency)
+                        need(item.Id, "Buff", growthBuff.Lifetime == BuffLifetime.UntilRemoved && !growthBuff.Periodic && growthBuff.Operations.Length == 0 && !growthBuff.Invulnerable &&
+                            (growthBuff.Modifiers.Length > 0 || (!string.IsNullOrEmpty(growth.UnlockWeapon) && growthBuff.GrantedTags.Length > 0)), "growth requires a persistent attribute Buff or weapon-unlock tag");
+                        if (growth.Policy != GrowthPolicy.Linear)
                         {
                             need(item.Id, "BaseInterval", growth.HasLevelCap && growth.IntervalReductionPerLevel >= 0 && growth.BaseInterval - growth.LevelCap * growth.IntervalReductionPerLevel > 0, "all configured intervals must stay positive");
-                            need(item.Id, "Buff", growthBuff.Modifiers.Length == 1 && growthBuff.Modifiers[0].Operation == ModifierOperation.Flat && exists(growthBuff.Modifiers[0].Stat, typeof(StatDefinition)) && ((StatDefinition)byId[growthBuff.Modifiers[0].Stat]).Role == StatRole.AttackFrequency, "interval growth requires one flat frequency modifier");
+                            need(item.Id, "Buff", growthBuff.Modifiers.Length == 1 && growthBuff.Modifiers[0].Operation ==
+                                (growth.Policy == GrowthPolicy.IntervalToFrequencyPercent ? ModifierOperation.Percent : ModifierOperation.Flat) &&
+                                exists(growthBuff.Modifiers[0].Stat, typeof(StatDefinition)) && ((StatDefinition)byId[growthBuff.Modifiers[0].Stat]).Role == StatRole.AttackFrequency, "interval growth modifier does not match its policy");
                         }
                     }
                 }

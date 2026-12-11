@@ -7,3 +7,16 @@ GAS 风格能力样例标签，可按项目配置扩充,Event.Release
 GAS 风格能力样例标签，可按项目配置扩充,State
 GAS 风格能力样例标签，可按项目配置扩充,State.Control
 GAS 风格能力样例标签，可按项目配置扩充,State.Control.Stunned
+玩家移动能力,Ability.Movement
+局内弹药状态,State.Ammo
+局内弹药状态,State.Element
+局内弹药状态,State.Control.Frozen
+局内弹药状态,State.Control.Knockback
+局内弹药状态,State.Element.Burning
+局内弹药状态,State.Element.Arc
+局内弹药状态,State.Element.Slow
+局内弹药状态,State.Ammo.Fire
+局内弹药状态,State.Ammo.Electric
+局内弹药状态,State.Ammo.Frost
+局内弹药状态,State.Ammo.Armor
+局内弹药状态,State.Ammo.Explosive

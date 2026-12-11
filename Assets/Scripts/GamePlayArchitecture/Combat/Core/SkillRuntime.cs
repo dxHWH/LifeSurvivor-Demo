@@ -35,6 +35,9 @@ namespace GamePlayArchitecture.Combat
         private readonly HashSet<CombatIdentity> _hit = new HashSet<CombatIdentity>();
         private readonly EffectExecution _execution = new EffectExecution();
         private readonly long _weapon;
+        private readonly IAmmunitionGeometry _geometry;
+        private int _hitCount;
+        public AmmunitionShot Ammunition { get; }
         public AttackSnapshot Attack { get; }
         public double Speed { get; }
         public double Range { get; }
@@ -44,13 +47,16 @@ namespace GamePlayArchitecture.Combat
         public bool Ended { get; private set; }
         public bool CanAdvance => !Ended && _world.CanFight && (_skill.SourceExit != SourceExitPolicy.CancelProjectile || _source.IsAlive);
 
-        public ProjectileDelivery(Combatant source, long weapon, SkillDefinition skill, AttackSnapshot? snapshot = null)
+        public ProjectileDelivery(Combatant source, long weapon, SkillDefinition skill, AttackSnapshot? snapshot = null, IAmmunitionGeometry geometry = null)
         {
             _world = source.World; _source = source.Target; _weapon = weapon; _skill = skill;
+            _geometry = geometry;
+            Ammunition = AmmunitionShot.Capture(source, weapon, skill);
             Attack = snapshot ?? source.Capture(weapon);
             Speed = source.Stats.Get(StatRole.ProjectileSpeed, weapon);
             Range = source.Stats.Get(StatRole.Range, weapon);
-            RemainingTargets = checked(1 + Count(source.Stats.Get(StatRole.ExtraPierce, weapon)));
+            // 特殊弹药默认首触回收，穿甲弹由 UnlimitedPierce 保留名额；命中仍按出生身份去重。
+            RemainingTargets = Ammunition != null ? 1 : checked(1 + Count(source.Stats.Get(StatRole.ExtraPierce, weapon)));
         }
 
         /// <summary>先登记目标并消耗名额再执行效果，重入和多碰撞体也只能结算一次。</summary>
@@ -58,9 +64,14 @@ namespace GamePlayArchitecture.Combat
         {
             if (!CanAdvance || !target.IsAlive || target.Entity.World != _world ||
                 !_world.Catalog.Rules.IsHostile(Attack.Faction, target.Entity.Faction) || !_hit.Add(target.Identity)) return false;
-            --RemainingTargets;
+            if (Ammunition == null || !Ammunition.UnlimitedPierce) --RemainingTargets;
+            int hitIndex = _hitCount++;
             if (RemainingTargets == 0) Ended = true; // 在回调之前关闭入口，避免最后一个名额被重入击穿。
-            try { SkillExecutor.Execute(_skill, SkillTrigger.Hit, _source, target, Attack, _execution, _weapon); }
+            try
+            {
+                if (Ammunition != null) Ammunition.Hit(_source, target, _skill, Attack, _execution, _weapon, hitIndex, _geometry);
+                else SkillExecutor.Execute(_skill, SkillTrigger.Hit, _source, target, Attack, _execution, _weapon);
+            }
             finally { if (RemainingTargets == 0) Ended = true; }
             return true;
         }
@@ -97,12 +108,20 @@ namespace GamePlayArchitecture.Combat
             if (!source.IsAlive || !source.World.CanFight) return 0;
             AttackSnapshot attack = snapshot ?? source.Capture(weapon);
             var execution = effects ?? new EffectExecution();
+            return VisitTargets(source.World, attack, targets, target =>
+                SkillExecutor.Execute(skill, SkillTrigger.Hit, source.Target, target, attack, execution, weapon));
+        }
+        /// <summary>普通范围技能与命中爆炸共享目标快照、阵营、会话、暂停和单次身份去重。</summary>
+        public static int VisitTargets(CombatWorld world, AttackSnapshot attack, IEnumerable<CombatTarget> targets, Action<CombatTarget> apply)
+        {
+            if (!world.CanFight) return 0;
             var seen = new HashSet<CombatIdentity>();
             int count = 0;
-            foreach (var target in targets)
+            foreach (var target in targets.ToArray())
             {
-                if (!target.IsAlive || target.Entity.World != source.World || !seen.Add(target.Identity) || !source.World.Catalog.Rules.IsHostile(attack.Faction, target.Entity.Faction)) continue;
-                SkillExecutor.Execute(skill, SkillTrigger.Hit, source.Target, target, attack, execution, weapon);
+                if (!world.CanFight) break;
+                if (!target.IsAlive || target.Entity.World != world || !seen.Add(target.Identity) || !world.Catalog.Rules.IsHostile(attack.Faction, target.Entity.Faction)) continue;
+                apply(target);
                 ++count;
             }
             return count;
@@ -121,6 +140,7 @@ namespace GamePlayArchitecture.Combat
         private double _startedAt, _frequency;
         private TimerHandle _cooldown = TimerHandle.Invalid;
         public long Instance { get; }
+        public string DefinitionId { get; }
         public SkillDefinition Skill { get; }
         public AbilityHandle Ability { get; }
         public bool Ready => Progress >= 1;
@@ -133,6 +153,7 @@ namespace GamePlayArchitecture.Combat
         {
             _owner = owner;
             var config = owner.World.Catalog.Get<WeaponDefinition>(definition);
+            DefinitionId = config.Id;
             Skill = owner.World.Catalog.Get<SkillDefinition>(config.Skill);
             Instance = owner.Stats.AddWeapon(config.Stats);
             _startedAt = owner.World.Time;
@@ -169,6 +190,8 @@ namespace GamePlayArchitecture.Combat
                 _progress = 1; _startedAt = timers.Time;
             }, usesBudget: false, group: long.MaxValue, item: Instance);
         }
+        /// <summary>替换武器继承原冷却完成比例，不能通过换弹种获得免费追加射击。</summary>
+        public void RestoreProgress(double progress) => StartCooldown(Numbers.Clamp(progress, 0, 1));
 
         /// <param name="select">按玩法坐标选择最近有效目标；无目标时返回 default。</param>
         /// <param name="release">原子提交整组投递；容量不足应返回 false，并保持就绪。</param>

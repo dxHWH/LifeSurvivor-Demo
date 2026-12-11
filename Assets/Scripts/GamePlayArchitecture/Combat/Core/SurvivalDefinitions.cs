@@ -8,17 +8,23 @@ namespace GamePlayArchitecture.Combat
     {
         public string FirstStage, LaterStage, BossStage;
         public string NormalCharacter, FastCharacter, EliteCharacter, BossCharacter;
+        // 可选远程类型；阶段从原普通怪名额中替换，不增加批量或高速怪数量。
+        public string RangedCharacter;
+        // 可选快速精英：每轮独立时间点请求一次，与普通精英共用优先队列。
+        public string FastEliteCharacter;
+        public double FastEliteAt;
         public double EliteAt, BossAt, RefillInterval, HealthPerRound, DamagePerRound;
         public int MaxAlive, RefillNormal, RefillBoss, BatchPerRound, MaxBatch;
         public override Definition Copy() => (WaveDefinition)MemberwiseClone();
     }
 
-    /// <summary>先计算轮次批量并封顶，再乘阶段比例；高速数量向下取整，剩余为普通怪。</summary>
+    /// <summary>先计算批量与高速数量，再从普通名额中取 RangedCount 个远程请求；入队后类型不变。</summary>
     [Serializable]
     public sealed class WaveStageDefinition : Definition
     {
         public double Interval, CountMultiplier;
         public int BaseCount, NormalWeight, FastWeight;
+        public int RangedCount;
         public override Definition Copy() => (WaveStageDefinition)MemberwiseClone();
     }
 
