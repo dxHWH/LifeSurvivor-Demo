@@ -26,10 +26,18 @@ namespace GamePlayArchitecture
             get => _actionReference;
             set
             {
-                if (_destroyed || _actionReference == value) return;
+                if (_destroyed || _actionReference == value)
+                {
+                    return;
+                }
+
                 ReleaseDefaultAction();
                 _actionReference = value;
-                if (_actionReference == null && isActiveAndEnabled) EnsureDefaultAction();
+                if (_actionReference == null && isActiveAndEnabled)
+                {
+                    EnsureDefaultAction();
+                }
+
                 InputInvalidated?.Invoke();
             }
         }
@@ -39,7 +47,11 @@ namespace GamePlayArchitecture
         {
             get
             {
-                if (_destroyed) return null;
+                if (_destroyed)
+                {
+                    return null;
+                }
+
                 if (_actionReference != null)
                 {
                     // 也覆盖运行时通过 Inspector 切换引用的情况。
@@ -62,7 +74,11 @@ namespace GamePlayArchitecture
         /// <summary>首次需要默认输入时创建一次；之后复用 Action，避免每帧创建输入资源。</summary>
         private InputAction EnsureDefaultAction()
         {
-            if (_defaultAction != null) return _defaultAction;
+            if (_defaultAction != null)
+            {
+                return _defaultAction;
+            }
+
             _defaultAction = new InputAction("Move", InputActionType.Value, expectedControlType: "Vector2");
             // 键盘把四个方向合成 Vector2，手柄直接读取 leftStick；两者输出同一类移动意图。
             _defaultAction.AddCompositeBinding("2DVector")
@@ -75,14 +91,25 @@ namespace GamePlayArchitecture
                 .With("Right", "<Keyboard>/d")
                 .With("Right", "<Keyboard>/rightArrow");
             _defaultAction.AddBinding("<Gamepad>/leftStick");
-            if (isActiveAndEnabled) _defaultAction.Enable();
+            if (isActiveAndEnabled)
+            {
+                _defaultAction.Enable();
+            }
+
             return _defaultAction;
         }
 
         private void OnEnable()
         {
-            if (_destroyed) return;
-            if (_actionReference == null) EnsureDefaultAction().Enable();
+            if (_destroyed)
+            {
+                return;
+            }
+
+            if (_actionReference == null)
+            {
+                EnsureDefaultAction().Enable();
+            }
         }
 
         private void OnDisable()
@@ -104,7 +131,11 @@ namespace GamePlayArchitecture
         /// <summary>仅释放本组件创建的 Action；外部 PlayerInput 或 ActionMap 的所有权保持不变。</summary>
         private void ReleaseDefaultAction()
         {
-            if (_defaultAction == null) return;
+            if (_defaultAction == null)
+            {
+                return;
+            }
+
             _defaultAction.Disable();
             _defaultAction.Dispose();
             _defaultAction = null;

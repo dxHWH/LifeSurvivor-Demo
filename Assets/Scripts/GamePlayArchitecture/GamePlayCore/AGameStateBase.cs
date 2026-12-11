@@ -5,14 +5,16 @@ using UnityEngine;
 namespace GamePlayArchitecture
 {
     /// <summary>
-    /// ×îÇáÁ¿¼¶µÄÓÎÏ·×´Ì¬»ùÀà£¬Ö»¹Ü»ù´¡Êı¾İ
+    /// æœ€è½»é‡çº§çš„æ¸¸æˆçŠ¶æ€åŸºç±»ï¼Œåªç®¡åŸºç¡€æ•°æ®
     /// </summary>
     public class AGameStateBase : AActor
     {
-        // ÓÎÏ·×ÔÆô¶¯ÒÔÀ´µÄÔËĞĞÊ±¼ä£¨¹©È«¾Ö·ÃÎÊ£©
-        public float ServerWorldTimeSeconds { get; protected set; }
-
-
+        // æ¸¸æˆè‡ªå¯åŠ¨ä»¥æ¥çš„è¿è¡Œæ—¶é—´ï¼ˆä¾›å…¨å±€è®¿é—®ï¼‰
+        public float ServerWorldTimeSeconds
+        {
+            get;
+            protected set;
+        }
 
         public override void Tick(float deltaTime)
         {

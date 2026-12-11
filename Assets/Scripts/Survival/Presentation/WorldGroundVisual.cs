@@ -11,14 +11,22 @@ namespace LifeSurvivor
     {
         [SerializeField, Tooltip("正式场景绑定 Main Camera；背景读取跟随结束后的最终镜头范围。")]
         private Camera viewCamera;
-        [SerializeField] private SpriteRenderer ground;
-        [SerializeField, Min(0)] private float groundPadding = 2;
+        [SerializeField]
+        private SpriteRenderer ground;
+        [SerializeField, Min(0)]
+        private float groundPadding = 2;
         [SerializeField, Tooltip("预先保存在 Prefab 中的显示槽位，移动时复用，不追加生成对象。")]
         private SpriteRenderer[] detailSlots;
-        [SerializeField] private Sprite[] detailSprites;
-        [SerializeField, Min(1)] private float detailSpacing = 6;
-        [SerializeField] private int decorationSeed = 241209;
-        private int _minX, _maxX, _minY, _maxY;
+        [SerializeField]
+        private Sprite[] detailSprites;
+        [SerializeField, Min(1)]
+        private float detailSpacing = 6;
+        [SerializeField]
+        private int decorationSeed = 241209;
+        private int _minX;
+        private int _maxX;
+        private int _minY;
+        private int _maxY;
         private bool _layoutDirty = true;
 
         private void OnEnable()
@@ -28,18 +36,38 @@ namespace LifeSurvivor
             Camera.onPreCull += BeforeCull;
             Refresh();
         }
+
         private void OnDisable() => Camera.onPreCull -= BeforeCull;
+
         private void OnValidate() => _layoutDirty = true;
+
         private void BeforeCull(Camera camera)
-        { if (camera == viewCamera) Refresh(); }
+        {
+            if (camera == viewCamera)
+            {
+                Refresh();
+            }
+        }
 
         private void Refresh()
         {
-            if (viewCamera == null || ground == null || ground.sprite == null || !viewCamera.orthographic) return;
+            if (viewCamera == null || ground == null || ground.sprite == null || !viewCamera.orthographic)
+            {
+                return;
+            }
+
             float forwardZ = viewCamera.transform.forward.z;
-            if (Mathf.Abs(forwardZ) < 0.9999f) return; // 与现有玩法相同：正对 XY，允许绕 Z 旋转。
+            if (Mathf.Abs(forwardZ) < 0.9999f)
+            {
+                return; // 与现有玩法相同：正对 XY，允许绕 Z 旋转。
+            }
+
             float depth = (ground.transform.position.z - viewCamera.transform.position.z) / forwardZ;
-            if (depth <= viewCamera.nearClipPlane || depth >= viewCamera.farClipPlane) return;
+            if (depth <= viewCamera.nearClipPlane || depth >= viewCamera.farClipPlane)
+            {
+                return;
+            }
+
             Vector2 a = viewCamera.ViewportToWorldPoint(new Vector3(0, 0, depth));
             Vector2 b = viewCamera.ViewportToWorldPoint(new Vector3(1, 0, depth));
             Vector2 c = viewCamera.ViewportToWorldPoint(new Vector3(0, 1, depth));
@@ -53,10 +81,18 @@ namespace LifeSurvivor
         private void FitGround(Vector2 min, Vector2 max)
         {
             Vector2 scale = ground.transform.lossyScale;
-            if (scale.x <= 0 || scale.y <= 0) return;
+            if (scale.x <= 0 || scale.y <= 0)
+            {
+                return;
+            }
+
             Vector2 tile = ground.sprite.rect.size / ground.sprite.pixelsPerUnit;
             Vector2 worldTile = Vector2.Scale(tile, scale);
-            if (worldTile.x <= 0 || worldTile.y <= 0) return;
+            if (worldTile.x <= 0 || worldTile.y <= 0)
+            {
+                return;
+            }
+
             float padding = Mathf.Max(0, groundPadding);
             int left = Mathf.FloorToInt((min.x - padding) / worldTile.x);
             int right = Mathf.CeilToInt((max.x + padding) / worldTile.x);
@@ -68,25 +104,56 @@ namespace LifeSurvivor
             // 左下角始终在世界原点的整数格上；移动或改变窗口大小时，纹理仍落在同一世界位置。
             ground.drawMode = SpriteDrawMode.Tiled;
             ground.tileMode = SpriteTileMode.Continuous;
-            if (ground.size != size) ground.size = size;
-            if (ground.transform.position != center) ground.transform.position = center;
+            if (ground.size != size)
+            {
+                ground.size = size;
+            }
+
+            if (ground.transform.position != center)
+            {
+                ground.transform.position = center;
+            }
+
             ground.sortingOrder = -32000;
         }
 
         private void PlaceDetails(Vector2 min, Vector2 max)
         {
-            if (detailSlots == null || detailSlots.Length == 0) return;
+            if (detailSlots == null || detailSlots.Length == 0)
+            {
+                return;
+            }
+
             if (detailSprites == null || detailSprites.Length == 0)
             {
-                foreach (var slot in detailSlots) if (slot != null) slot.enabled = false;
+                foreach (var slot in detailSlots)
+                {
+                    if (slot != null)
+                    {
+                        slot.enabled = false;
+                    }
+                }
+
                 return;
             }
             float spacing = Mathf.Max(1, detailSpacing);
             // 装饰有透明画布与地面 Pivot，提前覆盖屏外三单位，跨格时在画外换槽位。
-            int left = Mathf.FloorToInt((min.x - 3) / spacing), right = Mathf.FloorToInt((max.x + 3) / spacing);
-            int bottom = Mathf.FloorToInt((min.y - 3) / spacing), top = Mathf.FloorToInt((max.y + 3) / spacing);
-            if (!_layoutDirty && left == _minX && right == _maxX && bottom == _minY && top == _maxY) return;
-            _layoutDirty = false; _minX = left; _maxX = right; _minY = bottom; _maxY = top;
+            int left = Mathf.FloorToInt((min.x - 3) / spacing);
+
+            int right = Mathf.FloorToInt((max.x + 3) / spacing);
+            int bottom = Mathf.FloorToInt((min.y - 3) / spacing);
+
+            int top = Mathf.FloorToInt((max.y + 3) / spacing);
+            if (!_layoutDirty && left == _minX && right == _maxX && bottom == _minY && top == _maxY)
+            {
+                return;
+            }
+
+            _layoutDirty = false;
+            _minX = left;
+            _maxX = right;
+            _minY = bottom;
+            _maxY = top;
             int centerX = Mathf.FloorToInt((min.x + max.x) * 0.5f / spacing);
             int centerY = Mathf.FloorToInt((min.y + max.y) * 0.5f / spacing);
             int radius = Mathf.Max(Mathf.Max(centerX - left, right - centerX), Mathf.Max(centerY - bottom, top - centerY));
@@ -106,18 +173,34 @@ namespace LifeSurvivor
                     PutDetail(centerX + ring, y, spacing, ref used);
                 }
             }
-            for (int i = used; i < detailSlots.Length; i++) if (detailSlots[i] != null) detailSlots[i].enabled = false;
+            for (int i = used; i < detailSlots.Length; i++)
+            {
+                if (detailSlots[i] != null)
+                {
+                    detailSlots[i].enabled = false;
+                }
+            }
         }
 
         private void PutDetail(int x, int y, float spacing, ref int used)
         {
-            if (used >= detailSlots.Length || x < _minX || x > _maxX || y < _minY || y > _maxY) return;
+            if (used >= detailSlots.Length || x < _minX || x > _maxX || y < _minY || y > _maxY)
+            {
+                return;
+            }
+
             var slot = detailSlots[used++];
-            if (slot == null) return;
+            if (slot == null)
+            {
+                return;
+            }
+
             uint hash = CellHash(x, y);
             slot.sprite = detailSprites[(hash >> 24) % (uint)detailSprites.Length];
             slot.enabled = slot.sprite != null;
-            float offsetX = (hash & 1023) / 1023f, offsetY = ((hash >> 10) & 1023) / 1023f;
+            float offsetX = (hash & 1023) / 1023f;
+
+            float offsetY = ((hash >> 10) & 1023) / 1023f;
             // 偏移留在格子内部，图案由格子坐标确定；不随时间、玩家出生或全局 Random 改变。
             slot.transform.position = new Vector3((x + 0.25f + offsetX * 0.5f) * spacing,
                 (y + 0.25f + offsetY * 0.5f) * spacing, ground.transform.position.z);
@@ -133,8 +216,11 @@ namespace LifeSurvivor
             unchecked
             {
                 uint value = (uint)x * 0x8da6b343u ^ (uint)y * 0xd8163841u ^ (uint)decorationSeed;
-                value ^= value >> 16; value *= 0x7feb352du; value ^= value >> 15;
-                value *= 0x846ca68bu; return value ^ (value >> 16);
+                value ^= value >> 16;
+                value *= 0x7feb352du;
+                value ^= value >> 15;
+                value *= 0x846ca68bu;
+                return value ^ (value >> 16);
             }
         }
     }

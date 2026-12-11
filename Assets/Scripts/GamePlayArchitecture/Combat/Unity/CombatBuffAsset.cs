@@ -6,7 +6,9 @@ namespace GamePlayArchitecture.Combat
     public sealed class CombatBuffAsset : CombatDefinitionAsset
     {
         public BuffDefinition Data = new BuffDefinition();
+
         public override Definition Definition => Data;
+
         public override void SetDefinition(Definition value) => Data = (BuffDefinition)value.Copy();
     }
 }

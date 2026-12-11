@@ -7,7 +7,9 @@ namespace GamePlayArchitecture.Combat
     public sealed class CombatBossDashAsset : CombatDefinitionAsset
     {
         public BossDashDefinition Data = new BossDashDefinition();
+
         public override Definition Definition => Data;
+
         public override void SetDefinition(Definition value) => Data = (BossDashDefinition)value.Copy();
     }
 }

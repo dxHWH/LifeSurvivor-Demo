@@ -2,7 +2,11 @@ using UnityEngine;
 
 namespace GamePlayArchitecture
 {
-    public enum MovementPlane { XZ, XY }
+    public enum MovementPlane
+    {
+        XZ,
+        XY
+    }
 
     /// <summary>
     /// 三维刚体的平面移动，仅在 World.FixedTick 执行。
@@ -12,7 +16,8 @@ namespace GamePlayArchitecture
     [RequireComponent(typeof(Rigidbody))]
     public sealed class RigidbodyPawnMovement : PawnMovement
     {
-        [SerializeField] private MovementPlane _plane = MovementPlane.XZ;
+        [SerializeField]
+        private MovementPlane _plane = MovementPlane.XZ;
         private Rigidbody _body;
 
         public MovementPlane Plane
@@ -20,15 +25,22 @@ namespace GamePlayArchitecture
             get => _plane;
             set
             {
-                if (_plane == value) return;
+                if (_plane == value)
+                {
+                    return;
+                }
+
                 StopMovement();
                 _plane = value;
             }
         }
 
         public override TickPhases RequiredTickPhase => TickPhases.Fixed;
+
         private Rigidbody Body => _body != null ? _body : (_body = GetComponent<Rigidbody>());
+
         protected override bool CanDrive => Body != null;
+
         protected override void InitializeBackend() => _body = GetComponent<Rigidbody>();
 
         protected override Vector3 ProjectInput(Vector3 input)
@@ -46,14 +58,25 @@ namespace GamePlayArchitecture
             }
             // 零输入停止受控平面，仍允许重力等在未受控轴上起作用。
             Vector3 previous = Body.velocity;
-            if (_plane == MovementPlane.XZ) velocity.y = previous.y;
-            else velocity.z = previous.z;
+            if (_plane == MovementPlane.XZ)
+            {
+                velocity.y = previous.y;
+            }
+            else
+            {
+                velocity.z = previous.z;
+            }
+
             Body.velocity = velocity;
         }
 
         protected override void StopBackend()
         {
-            if (Body == null) return;
+            if (Body == null)
+            {
+                return;
+            }
+
             if (Body.isKinematic)
             {
                 // MovePosition 等到物理步才执行；用当前位置覆盖排队目标，避免解绑后多走一步。

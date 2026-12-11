@@ -7,12 +7,18 @@ namespace GamePlayArchitecture.Combat
     [Serializable]
     public sealed class PermanentOfferDefinition : Definition
     {
-        public string Growth, Title;
+        public string Growth;
+        public string Title;
         public PermanentPrice[] Prices = Array.Empty<PermanentPrice>();
+
         public override Definition Copy()
         {
             var copy = (PermanentOfferDefinition)MemberwiseClone();
-            copy.Prices = Prices.Select(x => new PermanentPrice { Level = x.Level, Gold = x.Gold }).ToArray();
+            copy.Prices = Prices.Select(x => new PermanentPrice
+            {
+                Level = x.Level,
+                Gold = x.Gold
+            }).ToArray();
             return copy;
         }
     }
@@ -20,6 +26,7 @@ namespace GamePlayArchitecture.Combat
     [Serializable]
     public sealed class PermanentPrice
     {
-        public int Level, Gold;
+        public int Level;
+        public int Gold;
     }
 }

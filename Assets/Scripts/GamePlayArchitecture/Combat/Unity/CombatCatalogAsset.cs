@@ -9,9 +9,14 @@ namespace GamePlayArchitecture.Combat
     public sealed class CombatCatalogAsset : ScriptableObject
     {
         public CombatDefinitionAsset[] Definitions = Array.Empty<CombatDefinitionAsset>();
+
         public CombatCatalog CreateRuntimeCatalog()
         {
-            if (Definitions == null || Definitions.Any(x => x == null)) throw new InvalidOperationException("Catalog contains missing assets.");
+            if (Definitions == null || Definitions.Any(x => x == null))
+            {
+                throw new InvalidOperationException("Catalog contains missing assets.");
+            }
+
             return new CombatCatalog(Definitions.Select(x => x.Definition));
         }
     }

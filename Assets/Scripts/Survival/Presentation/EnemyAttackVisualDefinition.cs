@@ -6,12 +6,20 @@ namespace LifeSurvivor
     [Serializable]
     public sealed class EnemyAttackDirection
     {
-        public Sprite Body, NearArm, FarArm;
+        public Sprite Body;
+        public Sprite NearArm;
+        public Sprite FarArm;
         [Tooltip("部件原图的肩点，换算为地面 Pivot 局部坐标。")]
-        public Vector2 NearShoulder, FarShoulder;
-        public float NearRestAngle, FarRestAngle;
+        public Vector2 NearShoulder;
+        [Tooltip("部件原图的肩点，换算为地面 Pivot 局部坐标。")]
+        public Vector2 FarShoulder;
+        public float NearRestAngle;
+        public float FarRestAngle;
         [Tooltip("相对休息姿态的出手角度，只旋转显示部件。")]
-        public float NearStrikeAngle, FarStrikeAngle;
+        public float NearStrikeAngle;
+        [Tooltip("相对休息姿态的出手角度，只旋转显示部件。")]
+        public float FarStrikeAngle;
+
         public bool IsComplete => Body != null && NearArm != null && FarArm != null;
     }
 
@@ -22,9 +30,13 @@ namespace LifeSurvivor
     [CreateAssetMenu(menuName = "LifeSurvivor/Enemy Attack Visual")]
     public sealed class EnemyAttackVisualDefinition : ScriptableObject
     {
-        [Min(0.01f)] public float ContactSeconds = 0.26f;
+        [Min(0.01f)]
+        public float ContactSeconds = 0.26f;
         public Sprite[] RightContactFrames;
-        public EnemyAttackDirection Up, Down, Left, Right;
+        public EnemyAttackDirection Up;
+        public EnemyAttackDirection Down;
+        public EnemyAttackDirection Left;
+        public EnemyAttackDirection Right;
         public float ContactReach = 0.055f;
         public float ContactLean = 6;
         public float ArmReach = 0.025f;
@@ -34,7 +46,16 @@ namespace LifeSurvivor
         public EnemyAttackDirection Facing(int direction)
         {
             switch (direction)
-            { case 1: return Up; case 3: return Left; case 4: return Right; default: return Down; }
+            {
+                case 1:
+                    return Up;
+                case 3:
+                    return Left;
+                case 4:
+                    return Right;
+                default:
+                    return Down;
+            }
         }
     }
 }

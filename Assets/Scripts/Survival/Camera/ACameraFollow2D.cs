@@ -10,7 +10,7 @@ namespace LifeSurvivor
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Camera))]
-    public sealed class CameraFollow2D : AActor
+    public sealed class ACameraFollow2D : AActor
     {
         // 通常拖入 Player 的 Transform；不直接读取 Rigidbody2D.position 作为跟随位置。
         [SerializeField, Tooltip("The player's Transform. Rigidbody2D interpolation is respected.")]
@@ -22,7 +22,8 @@ namespace LifeSurvivor
         [SerializeField, Min(0f), Tooltip("Smoothing time in seconds. Zero follows immediately.")]
         private float smoothTime = 0.12f;
         // 首次 BeginPlay 时立即对准目标，避免开局从场景中保存的旧位置慢慢移过来。
-        [SerializeField] private bool snapOnStart = true;
+        [SerializeField]
+        private bool snapOnStart = true;
 
         // SmoothDamp 的跨帧状态；切换目标或暂停时清零，避免沿用之前的追赶趋势。
         private Vector2 _velocity;
@@ -54,7 +55,10 @@ namespace LifeSurvivor
         public override void BeginPlay()
         {
             base.BeginPlay();
-            if (snapOnStart) SnapToTarget();
+            if (snapOnStart)
+            {
+                SnapToTarget();
+            }
         }
 
         /// <summary>在本帧其他常规更新之后追赶目标；时间为零时保持当前镜头位置。</summary>
@@ -102,14 +106,21 @@ namespace LifeSurvivor
             target = newTarget;
             _previousTarget = newTarget;
             _velocity = Vector2.zero;
-            if (snap) SnapToTarget();
+            if (snap)
+            {
+                SnapToTarget();
+            }
         }
 
         /// <summary>立即对准目标加偏移，不等待 LateTick；显式调用时不受暂停时间步长限制。</summary>
         public void SnapToTarget()
         {
             _velocity = Vector2.zero;
-            if (!CanFollow) return;
+            if (!CanFollow)
+            {
+                return;
+            }
+
             Vector2 position = (Vector2)target.position + offset;
             transform.position = new Vector3(position.x, position.y, _depth);
         }

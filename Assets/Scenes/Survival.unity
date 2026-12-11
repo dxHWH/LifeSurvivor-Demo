@@ -132,6 +132,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
+  - component: {fileID: 994200010}
   - component: {fileID: 980000011}
   - component: {fileID: 920000010}
   - component: {fileID: 23023501}
@@ -547,7 +548,6 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 994200010}
   - component: {fileID: 975510021}
   - component: {fileID: 980000010}
   - component: {fileID: 2109587699}
@@ -14304,7 +14304,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2109587697}
+  m_GameObject: {fileID: 23023495}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cfff9f1bd5da5e6997fc45961e89f78f, type: 3}

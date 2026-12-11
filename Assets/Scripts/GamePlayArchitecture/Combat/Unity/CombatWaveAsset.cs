@@ -7,7 +7,9 @@ namespace GamePlayArchitecture.Combat
     public sealed class CombatWaveAsset : CombatDefinitionAsset
     {
         public WaveDefinition Data = new WaveDefinition();
+
         public override Definition Definition => Data;
+
         public override void SetDefinition(Definition value) => Data = (WaveDefinition)value.Copy();
     }
 }

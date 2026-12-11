@@ -13,11 +13,22 @@ namespace GamePlayArchitecture.Combat
             var results = new Dictionary<string, BuffResult>(StringComparer.Ordinal);
             foreach (var entry in skill.Entries.OrderBy(x => x.Order))
             {
-                if (entry.Trigger != trigger) continue;
+                if (entry.Trigger != trigger)
+                {
+                    continue;
+                }
+
                 CombatTarget target = entry.Target == SkillTarget.Source ? source : hit;
-                if (!target.IsAlive) continue;
+                if (!target.IsAlive)
+                {
+                    continue;
+                }
+
                 if (entry.Condition == SkillCondition.PreviousDamageDealt &&
-                    (!results.TryGetValue(entry.DependsOn, out var previous) || previous.HealthLoss <= 0)) continue;
+                                    (!results.TryGetValue(entry.DependsOn, out var previous) || previous.HealthLoss <= 0))
+                {
+                    continue;
+                }
                 // 来源武器实例只对施加在自身的专属增益有意义。敌方持续状态按角色来源身份刷新。
                 results[entry.Id] = target.Entity.Buffs.Apply(entry.Buff, attack, execution,
                     skill.Id + "/" + entry.Id, skill.Id, entry.Target == SkillTarget.Source ? weapon : 0);
@@ -37,19 +48,55 @@ namespace GamePlayArchitecture.Combat
         private readonly long _weapon;
         private readonly IAmmunitionGeometry _geometry;
         private int _hitCount;
-        public AmmunitionShot Ammunition { get; }
-        public AttackSnapshot Attack { get; }
-        public double Speed { get; }
-        public double Range { get; }
+
+        public AmmunitionShot Ammunition
+        {
+            get;
+        }
+
+        public AttackSnapshot Attack
+        {
+            get;
+        }
+
+        public double Speed
+        {
+            get;
+        }
+
+        public double Range
+        {
+            get;
+        }
+
         public double Radius => _skill.ProjectileRadius;
-        public double Distance { get; private set; }
-        public int RemainingTargets { get; private set; }
-        public bool Ended { get; private set; }
+
+        public double Distance
+        {
+            get;
+            private set;
+        }
+
+        public int RemainingTargets
+        {
+            get;
+            private set;
+        }
+
+        public bool Ended
+        {
+            get;
+            private set;
+        }
+
         public bool CanAdvance => !Ended && _world.CanFight && (_skill.SourceExit != SourceExitPolicy.CancelProjectile || _source.IsAlive);
 
         public ProjectileDelivery(Combatant source, long weapon, SkillDefinition skill, AttackSnapshot? snapshot = null, IAmmunitionGeometry geometry = null)
         {
-            _world = source.World; _source = source.Target; _weapon = weapon; _skill = skill;
+            _world = source.World;
+            _source = source.Target;
+            _weapon = weapon;
+            _skill = skill;
             _geometry = geometry;
             Ammunition = AmmunitionShot.Capture(source, weapon, skill);
             Attack = snapshot ?? source.Capture(weapon);
@@ -63,38 +110,92 @@ namespace GamePlayArchitecture.Combat
         public bool TryHit(CombatTarget target)
         {
             if (!CanAdvance || !target.IsAlive || target.Entity.World != _world ||
-                !_world.Catalog.Rules.IsHostile(Attack.Faction, target.Entity.Faction) || !_hit.Add(target.Identity)) return false;
-            if (Ammunition == null || !Ammunition.UnlimitedPierce) --RemainingTargets;
+                !_world.Catalog.Rules.IsHostile(Attack.Faction, target.Entity.Faction) || !_hit.Add(target.Identity))
+            {
+                return false;
+            }
+
+            if (Ammunition == null || !Ammunition.UnlimitedPierce)
+            {
+                --RemainingTargets;
+            }
+
             int hitIndex = _hitCount++;
-            if (RemainingTargets == 0) Ended = true; // 在回调之前关闭入口，避免最后一个名额被重入击穿。
+            if (RemainingTargets == 0)
+            {
+                Ended = true; // 在回调之前关闭入口，避免最后一个名额被重入击穿。
+            }
+
             try
             {
-                if (Ammunition != null) Ammunition.Hit(_source, target, _skill, Attack, _execution, _weapon, hitIndex, _geometry);
-                else SkillExecutor.Execute(_skill, SkillTrigger.Hit, _source, target, Attack, _execution, _weapon);
+                if (Ammunition != null)
+                {
+                    Ammunition.Hit(_source, target, _skill, Attack, _execution, _weapon, hitIndex, _geometry);
+                }
+                else
+                {
+                    SkillExecutor.Execute(_skill, SkillTrigger.Hit, _source, target, Attack, _execution, _weapon);
+                }
             }
-            finally { if (RemainingTargets == 0) Ended = true; }
+            finally
+            {
+                if (RemainingTargets == 0)
+                {
+                    Ended = true;
+                }
+            }
             return true;
         }
+
         /// <summary>飞行前取允许的步长，先扫掠命中，再提交距离。到达射程边界的目标仍能处理。</summary>
         public double StepDistance(double deltaTime)
         {
             Numbers.RequireFinite(deltaTime, nameof(deltaTime));
-            if (deltaTime < 0) throw new ArgumentOutOfRangeException(nameof(deltaTime));
-            if (_world.Ended || (_skill.SourceExit == SourceExitPolicy.CancelProjectile && !_source.IsAlive)) Ended = true;
+            if (deltaTime < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(deltaTime));
+            }
+
+            if (_world.Ended || (_skill.SourceExit == SourceExitPolicy.CancelProjectile && !_source.IsAlive))
+            {
+                Ended = true;
+            }
+
             return CanAdvance ? Math.Min(Range - Distance, Speed * deltaTime) : 0;
         }
+
         public void CommitDistance(double distance)
         {
             Numbers.RequireFinite(distance, nameof(distance));
-            if (distance < 0 || distance > Range - Distance) throw new ArgumentOutOfRangeException(nameof(distance));
-            if (!_world.CanFight) return;
+            if (distance < 0 || distance > Range - Distance)
+            {
+                throw new ArgumentOutOfRangeException(nameof(distance));
+            }
+
+            if (!_world.CanFight)
+            {
+                return;
+            }
+
             Distance += distance;
-            if (Distance >= Range) Ended = true;
+            if (Distance >= Range)
+            {
+                Ended = true;
+            }
         }
-        public void Cancel() { Ended = true; }
+
+        public void Cancel()
+        {
+            Ended = true;
+        }
+
         internal static int Count(double value)
         {
-            if (value < 0 || value > int.MaxValue - 1 || Math.Floor(value) != value) throw new InvalidOperationException("Final count cannot be represented safely.");
+            if (value < 0 || value > int.MaxValue - 1 || Math.Floor(value) != value)
+            {
+                throw new InvalidOperationException("Final count cannot be represented safely.");
+            }
+
             return (int)value;
         }
     }
@@ -105,22 +206,39 @@ namespace GamePlayArchitecture.Combat
         public static int Apply(Combatant source, long weapon, SkillDefinition skill, IEnumerable<CombatTarget> targets,
             AttackSnapshot? snapshot = null, EffectExecution effects = null)
         {
-            if (!source.IsAlive || !source.World.CanFight) return 0;
+            if (!source.IsAlive || !source.World.CanFight)
+            {
+                return 0;
+            }
+
             AttackSnapshot attack = snapshot ?? source.Capture(weapon);
             var execution = effects ?? new EffectExecution();
             return VisitTargets(source.World, attack, targets, target =>
                 SkillExecutor.Execute(skill, SkillTrigger.Hit, source.Target, target, attack, execution, weapon));
         }
+
         /// <summary>普通范围技能与命中爆炸共享目标快照、阵营、会话、暂停和单次身份去重。</summary>
         public static int VisitTargets(CombatWorld world, AttackSnapshot attack, IEnumerable<CombatTarget> targets, Action<CombatTarget> apply)
         {
-            if (!world.CanFight) return 0;
+            if (!world.CanFight)
+            {
+                return 0;
+            }
+
             var seen = new HashSet<CombatIdentity>();
             int count = 0;
             foreach (var target in targets.ToArray())
             {
-                if (!world.CanFight) break;
-                if (!target.IsAlive || target.Entity.World != world || !seen.Add(target.Identity) || !world.Catalog.Rules.IsHostile(attack.Faction, target.Entity.Faction)) continue;
+                if (!world.CanFight)
+                {
+                    break;
+                }
+
+                if (!target.IsAlive || target.Entity.World != world || !seen.Add(target.Identity) || !world.Catalog.Rules.IsHostile(attack.Faction, target.Entity.Faction))
+                {
+                    continue;
+                }
+
                 apply(target);
                 ++count;
             }
@@ -137,16 +255,38 @@ namespace GamePlayArchitecture.Combat
         private readonly Combatant _owner;
         private bool _disposed;
         private double _progress = 1;
-        private double _startedAt, _frequency;
+        private double _startedAt;
+        private double _frequency;
         private TimerHandle _cooldown = TimerHandle.Invalid;
-        public long Instance { get; }
-        public string DefinitionId { get; }
-        public SkillDefinition Skill { get; }
-        public AbilityHandle Ability { get; }
+
+        public long Instance
+        {
+            get;
+        }
+
+        public string DefinitionId
+        {
+            get;
+        }
+
+        public SkillDefinition Skill
+        {
+            get;
+        }
+
+        public AbilityHandle Ability
+        {
+            get;
+        }
+
         public bool Ready => Progress >= 1;
+
         public double Progress => Math.Min(1, _progress + (_owner.World.Time - _startedAt) * _frequency);
+
         public double Frequency => _owner.Stats.Get(StatRole.AttackFrequency, Instance);
+
         public double Remaining => Ready ? 0 : Frequency > 0 ? (1 - Progress) / Frequency : double.PositiveInfinity;
+
         public double Range => _owner.Stats.Get(StatRole.Range, Instance);
 
         public AutoWeapon(Combatant owner, string definition)
@@ -164,15 +304,24 @@ namespace GamePlayArchitecture.Combat
 
         private void OnStatsChanged()
         {
-            if (_disposed) return;
+            if (_disposed)
+            {
+                return;
+            }
+
             if (!_owner.IsAlive || !_owner.Stats.HasWeapon(Instance))
             {
                 _owner.World.Timers.StopTimer(_cooldown);
                 _cooldown = TimerHandle.Invalid;
-                _progress = Progress; _startedAt = _owner.World.Time; _frequency = 0;
+                _progress = Progress;
+                _startedAt = _owner.World.Time;
+                _frequency = 0;
                 return;
             }
-            if (_frequency != Frequency) StartCooldown(Progress);
+            if (_frequency != Frequency)
+            {
+                StartCooldown(Progress);
+            }
         }
 
         /// <summary>进度是业务状态，时间与到期回调属于 TimerSystem；任何一次属性替换只重排一次截止点。</summary>
@@ -181,15 +330,22 @@ namespace GamePlayArchitecture.Combat
             var timers = _owner.World.Timers;
             timers.StopTimer(_cooldown);
             _cooldown = TimerHandle.Invalid;
-            _progress = progress; _startedAt = timers.Time; _frequency = Frequency;
-            if (progress >= 1 || _frequency <= 0) return;
+            _progress = progress;
+            _startedAt = timers.Time;
+            _frequency = Frequency;
+            if (progress >= 1 || _frequency <= 0)
+            {
+                return;
+            }
             // 就绪通知不消耗周期伤害的补跳预算，也不在通知内自动攻击；一帧仍最多释放一组。
             _cooldown = timers.ScheduleAt(timers.Time + (1 - progress) / _frequency, () =>
-            {
-                _cooldown = TimerHandle.Invalid;
-                _progress = 1; _startedAt = timers.Time;
-            }, usesBudget: false, group: long.MaxValue, item: Instance);
+{
+    _cooldown = TimerHandle.Invalid;
+    _progress = 1;
+    _startedAt = timers.Time;
+}, usesBudget: false, group: long.MaxValue, item: Instance);
         }
+
         /// <summary>替换武器继承原冷却完成比例，不能通过换弹种获得免费追加射击。</summary>
         public void RestoreProgress(double progress) => StartCooldown(Numbers.Clamp(progress, 0, 1));
 
@@ -201,46 +357,86 @@ namespace GamePlayArchitecture.Combat
         /// <summary>带运行上下文的投递入口，Unity 使用它把同一次提交的攻击快照传给整组弹体。</summary>
         public bool UpdateAbility(Func<CombatTarget> select, Func<AbilityExecution, double[], bool> release)
         {
-            if (Check() != AbilityFailure.None || !_owner.IsAlive || !_owner.World.CanFight) return false;
-            if (_owner.Abilities.Find(Ability)?.Active != null) return false;
+            if (Check() != AbilityFailure.None || !_owner.IsAlive || !_owner.World.CanFight)
+            {
+                return false;
+            }
+
+            if (_owner.Abilities.Find(Ability)?.Active != null)
+            {
+                return false;
+            }
+
             CombatTarget target = select();
             var request = new AbilityRequest(target, run =>
-            {
-                // 等待阶段结束时读取最终弹数和方向。快照由执行实例在实际提交时捕获。
-                int count = ProjectileDelivery.Count(_owner.Stats.Get(StatRole.ProjectileCount, Instance));
-                double[] angles = FanAngles(count, Skill.FanAngleDegrees, run.Spec.NextFanLeft);
-                if (!release(run, angles)) return false;
-                if ((count & 1) == 0) run.Spec.NextFanLeft = !run.Spec.NextFanLeft;
-                return true;
-            });
+{
+    // 等待阶段结束时读取最终弹数和方向。快照由执行实例在实际提交时捕获。
+    int count = ProjectileDelivery.Count(_owner.Stats.Get(StatRole.ProjectileCount, Instance));
+    double[] angles = FanAngles(count, Skill.FanAngleDegrees, run.Spec.NextFanLeft);
+    if (!release(run, angles))
+    {
+        return false;
+    }
+
+    if ((count & 1) == 0)
+    {
+        run.Spec.NextFanLeft = !run.Spec.NextFanLeft;
+    }
+
+    return true;
+});
             return _owner.Abilities.TryActivate(Ability, request).Accepted;
         }
 
         /// <summary>任何入口（包括直接请求授予句柄）都必须通过同一份武器冷却门控。</summary>
         public AbilityFailure Check()
         {
-            if (_disposed || !_owner.Stats.HasWeapon(Instance)) return AbilityFailure.InvalidWeapon;
-            if (Frequency <= 0) return AbilityFailure.ZeroFrequency;
+            if (_disposed || !_owner.Stats.HasWeapon(Instance))
+            {
+                return AbilityFailure.InvalidWeapon;
+            }
+
+            if (Frequency <= 0)
+            {
+                return AbilityFailure.ZeroFrequency;
+            }
+
             return Ready ? AbilityFailure.None : AbilityFailure.Cooldown;
         }
+
         void IAbilityActivationGate.Commit()
         {
-            if (!_disposed && _owner.IsAlive) StartCooldown(0);
+            if (!_disposed && _owner.IsAlive)
+            {
+                StartCooldown(0);
+            }
         }
 
         /// <summary>主弹始终为零度。额外方向按左右成对展开，偶数发额外一侧随成功释放交替。</summary>
         public static double[] FanAngles(int count, double stepDegrees, bool extraLeft)
         {
-            if (count < 1) throw new ArgumentOutOfRangeException(nameof(count));
+            if (count < 1)
+            {
+                throw new ArgumentOutOfRangeException(nameof(count));
+            }
+
             var result = new double[count];
             int sign = extraLeft ? 1 : -1;
             for (int i = 1; i < count; ++i)
+            {
                 result[i] = ((i + 1) / 2) * stepDegrees * ((i & 1) == 1 ? sign : -sign);
+            }
+
             return result;
         }
+
         public void Dispose()
         {
-            if (_disposed) return;
+            if (_disposed)
+            {
+                return;
+            }
+
             _disposed = true;
             _owner.Abilities.Revoke(Ability);
             _owner.Stats.Changed -= OnStatsChanged;

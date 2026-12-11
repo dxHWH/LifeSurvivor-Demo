@@ -7,7 +7,9 @@ namespace GamePlayArchitecture.Combat
     public sealed class CombatRunLevelAsset : CombatDefinitionAsset
     {
         public RunLevelDefinition Data = new RunLevelDefinition();
+
         public override Definition Definition => Data;
+
         public override void SetDefinition(Definition value) => Data = (RunLevelDefinition)value.Copy();
     }
 }

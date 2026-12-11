@@ -28,15 +28,28 @@ public class RingBufferTest : MonoBehaviour
         bool ok2 = buffer.TryEnqueue(2);
 
         // 2. 检查数量
-        if (buffer.Count != 2) return Fail("Count 应该是 2");
+        if (buffer.Count != 2)
+        {
+            return Fail("Count 应该是 2");
+        }
 
         // 3. 出队
         int val;
-        if (!buffer.TryDequeue(out val) || val != 1) return Fail("第一次出队应该是 1");
-        if (!buffer.TryDequeue(out val) || val != 2) return Fail("第二次出队应该是 2");
+        if (!buffer.TryDequeue(out val) || val != 1)
+        {
+            return Fail("第一次出队应该是 1");
+        }
+
+        if (!buffer.TryDequeue(out val) || val != 2)
+        {
+            return Fail("第二次出队应该是 2");
+        }
 
         // 4. 再次出队应该失败
-        if (buffer.TryDequeue(out val)) return Fail("队列空了，TryDequeue 应该返回 false");
+        if (buffer.TryDequeue(out val))
+        {
+            return Fail("队列空了，TryDequeue 应该返回 false");
+        }
 
         return true;
     }
@@ -48,7 +61,10 @@ public class RingBufferTest : MonoBehaviour
         buffer.TryEnqueue(20);
 
         // 此时满了，再加应该失败
-        if (buffer.TryEnqueue(30)) return Fail("队列满了，TryEnqueue 应该返回 false");
+        if (buffer.TryEnqueue(30))
+        {
+            return Fail("队列满了，TryEnqueue 应该返回 false");
+        }
 
         return true;
     }
@@ -69,15 +85,25 @@ public class RingBufferTest : MonoBehaviour
 
         // 再加一个: [4, 2, 3] (Tail 回绕到 0)
         // 如果你的取模逻辑写错了，这里会出错
-        if (!buffer.TryEnqueue(4)) return Fail("回绕入队失败");
+        if (!buffer.TryEnqueue(4))
+        {
+            return Fail("回绕入队失败");
+        }
 
         // 验证顺序: 2 -> 3 -> 4
-        int v1, v2, v3;
+        int v1;
+
+        int v2;
+
+        int v3;
         buffer.TryDequeue(out v1);
         buffer.TryDequeue(out v2);
         buffer.TryDequeue(out v3);
 
-        if (v1 != 2 || v2 != 3 || v3 != 4) return Fail($"顺序错误: 期望 2,3,4 实际 {v1},{v2},{v3}");
+        if (v1 != 2 || v2 != 3 || v3 != 4)
+        {
+            return Fail($"顺序错误: 期望 2,3,4 实际 {v1},{v2},{v3}");
+        }
 
         return true;
     }
@@ -89,12 +115,22 @@ public class RingBufferTest : MonoBehaviour
 
         int val;
         // Peek 不应该移除元素
-        if (!buffer.TryPeek(out val) || val != 99) return Fail("Peek 失败或值错误");
-        if (buffer.Count != 1) return Fail("Peek 后 Count 数量变了");
+        if (!buffer.TryPeek(out val) || val != 99)
+        {
+            return Fail("Peek 失败或值错误");
+        }
+
+        if (buffer.Count != 1)
+        {
+            return Fail("Peek 后 Count 数量变了");
+        }
 
         // 之后 Dequeue 应该还能拿出来
         buffer.TryDequeue(out val);
-        if (val != 99) return Fail("Peek 后的 Dequeue 值错误");
+        if (val != 99)
+        {
+            return Fail("Peek 后的 Dequeue 值错误");
+        }
 
         return true;
     }
@@ -107,8 +143,15 @@ public class RingBufferTest : MonoBehaviour
         int val;
         buffer.TryDequeue(out val);
 
-        if (buffer.Count != 0) return Fail("Count 没归零");
-        if (buffer.TryDequeue(out val)) return Fail("应该取不出东西了");
+        if (buffer.Count != 0)
+        {
+            return Fail("Count 没归零");
+        }
+
+        if (buffer.TryDequeue(out val))
+        {
+            return Fail("应该取不出东西了");
+        }
 
         return true;
     }

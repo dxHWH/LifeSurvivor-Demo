@@ -29,10 +29,15 @@ namespace GamePlayArchitecture
 
         // 标准判等重写，保证 Dictionary key 的性能
         public bool Equals(TimerHandle other) => Index == other.Index && Generation == other.Generation && Owner == other.Owner;
+
         public override bool Equals(object obj) => obj is TimerHandle other && Equals(other);
+
         public override int GetHashCode() => HashCode.Combine(Index, Generation, Owner); // 极速哈希
+
         public static bool operator ==(TimerHandle left, TimerHandle right) => left.Equals(right);
+
         public static bool operator !=(TimerHandle left, TimerHandle right) => !left.Equals(right);
+
         public override string ToString() => $"TimerHandle(Owner:{Owner}, Idx:{Index}, Gen:{Generation})";
     }
 
@@ -62,9 +67,12 @@ namespace GamePlayArchitecture
 
         // 标识符 (存 Hash 而不是 string，优化内存和 GC)
         // 手动计时域登记的单次事件；帧 Tick 不推进这些事件。
-        internal bool isScheduled, usesBudget;
+        internal bool isScheduled;
+        internal bool usesBudget;
         internal double due;
-        internal long orderGroup, orderItem, sequence;
+        internal long orderGroup;
+        internal long orderItem;
+        internal long sequence;
 
         public int timerId;         // 如果为 0，表示匿名计时器
     }
@@ -79,16 +87,23 @@ namespace GamePlayArchitecture
         private static long _nextOwner;
         private readonly long _owner = Interlocked.Increment(ref _nextOwner);
         private readonly Action<Exception> _reportException;
+
         public TimerScheduler(Action<Exception> reportException = null)
         {
             _reportException = reportException;
             AllocateCapacity(128);
         }
+
         private void ReportException(Exception error)
         {
-            if (_reportException == null) throw error;
+            if (_reportException == null)
+            {
+                throw error;
+            }
+
             _reportException(error);
         }
+
         // --------------------------------------------------------------------------------------
 
         // ===========================
@@ -142,7 +157,6 @@ namespace GamePlayArchitecture
             _generations.Capacity = capacity;
         }
 
-
         // ===================================================================================
         // 公共 API (增删查)
         // ===================================================================================
@@ -173,7 +187,11 @@ namespace GamePlayArchitecture
                 // 如果同名计时器已存在，执行覆盖策略（停止旧的，启动新的）
                 if (_idToHandle.TryGetValue(timerId, out TimerHandle oldHandle))
                 {
-                    if (IsHandleValid(oldHandle)) StopTimer(oldHandle);
+                    if (IsHandleValid(oldHandle))
+                    {
+                        StopTimer(oldHandle);
+                    }
+
                     _idToHandle.Remove(timerId); // 移除旧记录
                 }
             }
@@ -223,8 +241,14 @@ namespace GamePlayArchitecture
             _handleToIndex[handleIndex] = realIndex;
 
             // 确保反向映射数组够长
-            if (realIndex >= _indexToHandle.Count) _indexToHandle.Add(handleIndex);
-            else _indexToHandle[realIndex] = handleIndex;
+            if (realIndex >= _indexToHandle.Count)
+            {
+                _indexToHandle.Add(handleIndex);
+            }
+            else
+            {
+                _indexToHandle[realIndex] = handleIndex;
+            }
 
             // 7. 注册 ID 映射
             if (timerId != 0)
@@ -240,7 +264,11 @@ namespace GamePlayArchitecture
         /// </summary>
         public void StopTimer(string timerName)
         {
-            if (string.IsNullOrEmpty(timerName)) return;
+            if (string.IsNullOrEmpty(timerName))
+            {
+                return;
+            }
+
             int id = timerName.GetHashCode();
 
             if (_idToHandle.TryGetValue(id, out TimerHandle handle))
@@ -254,7 +282,10 @@ namespace GamePlayArchitecture
         /// </summary>
         public void StopTimer(TimerHandle handle)
         {
-            if (!IsHandleValid(handle)) return;
+            if (!IsHandleValid(handle))
+            {
+                return;
+            }
 
             int handleIndex = handle.Index;
             int realIndex = _handleToIndex[handleIndex];
@@ -303,7 +334,10 @@ namespace GamePlayArchitecture
         public void SetPaused(string timerName, bool isPaused)
         {
             // 1. 判空
-            if (string.IsNullOrEmpty(timerName)) return;
+            if (string.IsNullOrEmpty(timerName))
+            {
+                return;
+            }
 
             // 2. 转 Hash
             int id = timerName.GetHashCode();
@@ -321,7 +355,11 @@ namespace GamePlayArchitecture
         /// </summary>
         public void SetPaused(TimerHandle handle, bool isPaused)
         {
-            if (!IsHandleValid(handle)) return;
+            if (!IsHandleValid(handle))
+            {
+                return;
+            }
+
             int realIndex = _handleToIndex[handle.Index];
 
             // 结构体修改需要取出来再赋值回去
@@ -335,7 +373,11 @@ namespace GamePlayArchitecture
         /// </summary>
         public float GetTimeRemaining(string timerName)
         {
-            if (string.IsNullOrEmpty(timerName)) return 0f;
+            if (string.IsNullOrEmpty(timerName))
+            {
+                return 0f;
+            }
+
             int id = timerName.GetHashCode();
 
             // 2. 查字典
@@ -352,7 +394,11 @@ namespace GamePlayArchitecture
         /// </summary>
         public float GetTimeRemaining(TimerHandle handle)
         {
-            if (!IsHandleValid(handle)) return 0f;
+            if (!IsHandleValid(handle))
+            {
+                return 0f;
+            }
+
             int realIndex = _handleToIndex[handle.Index];
             ref TimerData data = ref _timers[realIndex];
             return Math.Max(0f, data.duration - data.timeElapsed);
@@ -364,7 +410,10 @@ namespace GamePlayArchitecture
         public bool IsHandleValid(TimerHandle handle)
         {
             // 1. 索引范围检查
-            if (handle.Owner != _owner || handle.Index < 0 || handle.Index >= _generations.Count || _handleToIndex[handle.Index] < 0) return false;
+            if (handle.Owner != _owner || handle.Index < 0 || handle.Index >= _generations.Count || _handleToIndex[handle.Index] < 0)
+            {
+                return false;
+            }
             // 2. 代数校验 (核心安全机制)
             return _generations[handle.Index] == handle.Generation;
         }
@@ -374,7 +423,11 @@ namespace GamePlayArchitecture
         /// </summary>
         public TimerHandle GetHandleByName(string timerName)
         {
-            if (string.IsNullOrEmpty(timerName)) return TimerHandle.Invalid;
+            if (string.IsNullOrEmpty(timerName))
+            {
+                return TimerHandle.Invalid;
+            }
+
             int id = timerName.GetHashCode();
             if (_idToHandle.TryGetValue(id, out TimerHandle handle))
             {
@@ -396,7 +449,10 @@ namespace GamePlayArchitecture
                 // 不产生副本，修改 timer 变量就是修改数组内存
                 ref TimerData timer = ref _timers[i];
 
-                if (timer.isPaused || timer.isScheduled) continue;
+                if (timer.isPaused || timer.isScheduled)
+                {
+                    continue;
+                }
 
                 float dt = timer.isUnScaled ? unscaledDeltaTime : scaledDeltaTime;
 
@@ -440,7 +496,6 @@ namespace GamePlayArchitecture
                             // 或者 timer.intervalElapsed = 0; (看你是否需要保持严格的节奏相位)
                             // 这里建议减去，这样能保持节奏感，只是丢掉了中间的次数
                             timer.intervalElapsed -= timer.interval;
-
                         }
                     }
                     // 【防爆设计】: 累积时间依然大大超过间隔（严重掉帧）
@@ -476,14 +531,23 @@ namespace GamePlayArchitecture
 
                 // 安全检查：如果追赶了 5 次，在第 1 次回调里用户把它停了，
                 // 第 2,3,4,5 次循环走到这里时，IsHandleValid 会返回 false，直接 continue。完美！
-                if (!IsHandleValid(handle)) continue;
+                if (!IsHandleValid(handle))
+                {
+                    continue;
+                }
 
                 int realIndex = _handleToIndex[handle.Index];
                 ref TimerData data = ref _timers[realIndex];
 
-                try { data.onTrigger?.Invoke(); } catch (Exception e) { ReportException(e); }
+                try
+                {
+                    data.onTrigger?.Invoke();
+                }
+                catch (Exception e)
+                {
+                    ReportException(e);
+                }
             }
-
 
             // 批量处理过期/回调
             // 放在循环外处理，安全且逻辑清晰
@@ -492,7 +556,10 @@ namespace GamePlayArchitecture
                 TimerHandle handle = _expiredTimersCache[i];
 
                 // 二次校验：防止在同一个 Tick 中，前一个回调把后一个计时器给停了
-                if (!IsHandleValid(handle)) continue;
+                if (!IsHandleValid(handle))
+                {
+                    continue;
+                }
 
                 int realIndex = _handleToIndex[handle.Index];
                 var data = _timers[realIndex];

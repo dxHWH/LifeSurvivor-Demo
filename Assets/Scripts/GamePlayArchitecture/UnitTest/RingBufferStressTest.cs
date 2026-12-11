@@ -26,36 +26,36 @@ public class RingBufferStressTest : MonoBehaviour
 
         // 开启生产者线程
         Task producer = Task.Run(() =>
+{
+    for (int i = 0; i < totalItemsToProcess; i++)
+    {
+        // 自旋重试直到入队成功
+        while (!buffer.TryEnqueue(1))
         {
-            for (int i = 0; i < totalItemsToProcess; i++)
-            {
-                // 自旋重试直到入队成功
-                while (!buffer.TryEnqueue(1))
-                {
-                    Thread.Sleep(0); // 让出时间片，避免死锁
-                }
-                Interlocked.Increment(ref producedCount);
-            }
-        });
+            Thread.Sleep(0); // 让出时间片，避免死锁
+        }
+        Interlocked.Increment(ref producedCount);
+    }
+});
 
         // 开启消费者线程
         Task consumer = Task.Run(() =>
+{
+    int itemsConsumed = 0;
+    while (itemsConsumed < totalItemsToProcess)
+    {
+        int val;
+        if (buffer.TryDequeue(out val))
         {
-            int itemsConsumed = 0;
-            while (itemsConsumed < totalItemsToProcess)
-            {
-                int val;
-                if (buffer.TryDequeue(out val))
-                {
-                    itemsConsumed++;
-                    Interlocked.Increment(ref consumedCount);
-                }
-                else
-                {
-                    Thread.Sleep(0);
-                }
-            }
-        });
+            itemsConsumed++;
+            Interlocked.Increment(ref consumedCount);
+        }
+        else
+        {
+            Thread.Sleep(0);
+        }
+    }
+});
 
         // 等待两个线程完成
         Task.WaitAll(producer, consumer);

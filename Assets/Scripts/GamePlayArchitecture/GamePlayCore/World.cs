@@ -34,8 +34,17 @@ namespace GamePlayArchitecture
         private bool _isShuttingDown;
 
         /// <summary>当前唯一的权威 GameMode，负责创建和注册本局状态。</summary>
-        public AGameModeBase AuthorityGameMode { get; private set; }
-        public AGameState GameState { get; set; }
+        public AGameModeBase AuthorityGameMode
+        {
+            get;
+            private set;
+        }
+
+        public AGameState GameState
+        {
+            get;
+            set;
+        }
 
         protected override void Awake()
         {
@@ -86,7 +95,9 @@ namespace GamePlayArchitecture
                 }
             }
             if (writeIndex < _actors.Count)
+            {
                 _actors.RemoveRange(writeIndex, _actors.Count - writeIndex);
+            }
 
             // BeginPlay 可能创建更多 Actor；只处理进入本阶段前已有的队列长度，新增的留到下个阶段。
             int pendingCount = _pendingActors.Count;
@@ -95,7 +106,11 @@ namespace GamePlayArchitecture
                 var registration = _pendingActors.Dequeue();
                 if (!IsCurrent(registration))
                 {
-                    if (registration.Actor == null) _registrations.Remove(registration.Actor);
+                    if (registration.Actor == null)
+                    {
+                        _registrations.Remove(registration.Actor);
+                    }
+
                     continue;
                 }
                 var actor = registration.Actor;
@@ -115,8 +130,14 @@ namespace GamePlayArchitecture
                     actor.IsTickEnabled = false;
                     Debug.LogException(exception, actor);
                     // 初始化失败的 Actor 不可安全复用；停止调度并交给退出流程清理。
-                    try { actor.Despawn(); }
-                    catch (Exception cleanupError) { Debug.LogException(cleanupError, actor); }
+                    try
+                    {
+                        actor.Despawn();
+                    }
+                    catch (Exception cleanupError)
+                    {
+                        Debug.LogException(cleanupError, actor);
+                    }
                 }
             }
         }
@@ -124,24 +145,40 @@ namespace GamePlayArchitecture
         /// <summary>按本阶段掩码调用已初始化且有效的 Actor；每次调用前重新检查成员资格和状态。</summary>
         private void Dispatch(TickPhases phase, float deltaTime)
         {
-            if (_isShuttingDown) return;
+            if (_isShuttingDown)
+            {
+                return;
+            }
+
             FlushRegistrations();
             for (int i = 0; i < _actors.Count; ++i)
             {
                 var registration = _actors[i];
-                if (!IsCurrent(registration)) continue;
+                if (!IsCurrent(registration))
+                {
+                    continue;
+                }
+
                 var actor = registration.Actor;
                 if (!actor.HasBegunPlay || actor.HasFailedBeginPlay || !actor.isActiveAndEnabled || actor.IsRetiring ||
                     !actor.IsTickEnabled || (actor.EnabledTickPhases & phase) == 0)
+                {
                     continue;
+                }
 
                 try
                 {
                     switch (phase)
                     {
-                        case TickPhases.Update: actor.Tick(deltaTime); break;
-                        case TickPhases.Fixed: actor.FixedTick(deltaTime); break;
-                        case TickPhases.Late: actor.LateTick(deltaTime); break;
+                        case TickPhases.Update:
+                            actor.Tick(deltaTime);
+                            break;
+                        case TickPhases.Fixed:
+                            actor.FixedTick(deltaTime);
+                            break;
+                        case TickPhases.Late:
+                            actor.LateTick(deltaTime);
+                            break;
                     }
                 }
                 catch (Exception exception)
@@ -175,19 +212,37 @@ namespace GamePlayArchitecture
         /// </summary>
         public static void Defer(Action action)
         {
-            if (action == null) throw new ArgumentNullException(nameof(action));
+            if (action == null)
+            {
+                throw new ArgumentNullException(nameof(action));
+            }
             // 场景销毁由拥有者直接 Dispose 池；不能仅为了保留旧场景的回调而创建一个新 World。
-            if (!HasInstance) return;
+            if (!HasInstance)
+            {
+                return;
+            }
+
             var world = Instance;
-            if (world != null && !world._isShuttingDown) world._deferred.Enqueue(action);
+            if (world != null && !world._isShuttingDown)
+            {
+                world._deferred.Enqueue(action);
+            }
         }
 
         /// <summary>记录激活对象并发放新注册代次；实际 BeginPlay 和加入遍历列表留到下个阶段。</summary>
         public static void RegisterAActor(AActor actor)
         {
-            if (actor == null || !actor.isActiveAndEnabled || actor.IsRetiring) return;
+            if (actor == null || !actor.isActiveAndEnabled || actor.IsRetiring)
+            {
+                return;
+            }
+
             var world = Instance;
-            if (world == null || world._isShuttingDown || world._registrations.ContainsKey(actor)) return;
+            if (world == null || world._isShuttingDown || world._registrations.ContainsKey(actor))
+            {
+                return;
+            }
+
             ulong generation = ++world._nextGeneration;
             world._registrations.Add(actor, generation);
             world._pendingActors.Enqueue(new Registration(actor, generation));
@@ -197,17 +252,31 @@ namespace GamePlayArchitecture
         public static void UnregisterAActor(AActor actor)
         {
             // 停用、销毁或卸载场景时不能创建替代 World。
-            if (ReferenceEquals(actor, null) || !HasInstance) return;
+            if (ReferenceEquals(actor, null) || !HasInstance)
+            {
+                return;
+            }
             // 先注销成员资格，再清理持续物理状态，防止停止回调重入时又调度到旧注册。
-            if (Instance._registrations.Remove(actor) && actor != null) actor.StopSimulation();
+            if (Instance._registrations.Remove(actor) && actor != null)
+            {
+                actor.StopSimulation();
+            }
         }
 
         /// <summary>登记本局唯一 GameMode；已有另一个有效 GameMode 时拒绝覆盖。</summary>
         public static void RegisterGameMode(AGameModeBase gameMode)
         {
-            if (gameMode == null) return;
+            if (gameMode == null)
+            {
+                return;
+            }
+
             var world = Instance;
-            if (world == null || world._isShuttingDown) return;
+            if (world == null || world._isShuttingDown)
+            {
+                return;
+            }
+
             if (world.AuthorityGameMode != null && world.AuthorityGameMode != gameMode)
             {
                 Log.E("[World] Multiple GameModes registered; keeping the existing authority.");
@@ -220,7 +289,11 @@ namespace GamePlayArchitecture
         /// <summary>只有当前权威 GameMode 能替换 GameState，避免多个模式争用本局状态。</summary>
         public void RegisterGameState(AGameMode authority, AGameState newGameState)
         {
-            if (newGameState == null) return;
+            if (newGameState == null)
+            {
+                return;
+            }
+
             if (authority == null || authority != AuthorityGameMode)
             {
                 Log.E("[World] Rejected GameState registration from a non-authoritative GameMode.");
@@ -228,14 +301,20 @@ namespace GamePlayArchitecture
                 return;
             }
             if (GameState != null && GameState != newGameState)
+            {
                 Destroy(GameState.gameObject);
+            }
+
             GameState = newGameState;
             Log.N($"[World] Registered GameState: {newGameState.GetType().Name}");
         }
 
         public void UnRegisterGameState(AGameState oldGameState)
         {
-            if (GameState == oldGameState) GameState = null;
+            if (GameState == oldGameState)
+            {
+                GameState = null;
+            }
         }
 
         /// <summary>销毁时终止调度并丢弃注册和延迟队列；池的实体资源仍由各自拥有者释放。</summary>

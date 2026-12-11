@@ -6,7 +6,9 @@ namespace GamePlayArchitecture.Combat
     public sealed class CombatGrowthAsset : CombatDefinitionAsset
     {
         public GrowthDefinition Data = new GrowthDefinition();
+
         public override Definition Definition => Data;
+
         public override void SetDefinition(Definition value) => Data = (GrowthDefinition)value.Copy();
     }
 }

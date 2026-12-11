@@ -6,7 +6,9 @@ namespace GamePlayArchitecture.Combat
     public sealed class CombatWeaponAsset : CombatDefinitionAsset
     {
         public WeaponDefinition Data = new WeaponDefinition();
+
         public override Definition Definition => Data;
+
         public override void SetDefinition(Definition value) => Data = (WeaponDefinition)value.Copy();
     }
 }

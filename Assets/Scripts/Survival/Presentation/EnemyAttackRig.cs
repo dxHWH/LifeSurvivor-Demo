@@ -9,22 +9,51 @@ namespace LifeSurvivor
     [DisallowMultipleComponent]
     public sealed class EnemyAttackRig : MonoBehaviour
     {
-        [SerializeField] private SpriteRenderer bodyDisplay, nearArmDisplay, farArmDisplay;
-        [SerializeField] private MeshRenderer groundShadow;
+        [SerializeField]
+        private SpriteRenderer bodyDisplay;
+        [SerializeField]
+        private SpriteRenderer nearArmDisplay;
+        [SerializeField]
+        private SpriteRenderer farArmDisplay;
+        [SerializeField]
+        private MeshRenderer groundShadow;
         // 原制作脚本的整体旋转中心 (128,170)，按 PPU128、地面像素 (128,213) 换算。
         private static readonly Vector2 BodyPivot = new Vector2(0, 43f / 128);
+
         public bool Ready => bodyDisplay != null && nearArmDisplay != null && farArmDisplay != null && groundShadow != null;
+
         private bool _visible;
 
         public void Hide()
         {
             // 大部分怪处于移动状态；已隐藏时不重复写入所有 Transform。
-            if (!_visible) return;
-            if (bodyDisplay != null) { bodyDisplay.enabled = false; ResetPart(bodyDisplay.transform); }
-            if (nearArmDisplay != null) { nearArmDisplay.enabled = false; ResetPart(nearArmDisplay.transform); }
-            if (farArmDisplay != null) { farArmDisplay.enabled = false; ResetPart(farArmDisplay.transform); }
-            if (groundShadow != null) { groundShadow.enabled = false; ResetPart(groundShadow.transform); }
-            ResetPart(transform); _visible = false;
+            if (!_visible)
+            {
+                return;
+            }
+
+            if (bodyDisplay != null)
+            {
+                bodyDisplay.enabled = false;
+                ResetPart(bodyDisplay.transform);
+            }
+            if (nearArmDisplay != null)
+            {
+                nearArmDisplay.enabled = false;
+                ResetPart(nearArmDisplay.transform);
+            }
+            if (farArmDisplay != null)
+            {
+                farArmDisplay.enabled = false;
+                ResetPart(farArmDisplay.transform);
+            }
+            if (groundShadow != null)
+            {
+                groundShadow.enabled = false;
+                ResetPart(groundShadow.transform);
+            }
+            ResetPart(transform);
+            _visible = false;
         }
 
         /// <summary>站定时沿原朝向呼吸。复用已有部件，不把零速度解释成朝下，也不冻结攻击末帧。</summary>
@@ -58,6 +87,7 @@ namespace LifeSurvivor
                 -forward.x * 3.2f * strength, 1 - 0.012f * strength, 1 + 0.010f * strength,
                 0, 0, 0, 0, tint, -twitch, twitch * 1.6f);
         }
+
         /// <summary>口部随当前显示姿态变化，仍不改变根碰撞体或逻辑弹道。</summary>
         public Vector3 MouthPosition(Vector2 groundLocalMouth) => transform.TransformPoint(groundLocalMouth - BodyPivot);
 
@@ -67,18 +97,26 @@ namespace LifeSurvivor
             float progress = state.Progress(now);
             float ease = progress * progress * (3 - 2 * progress);
             Vector2 forward = state.Direction.sqrMagnitude > 0 ? state.Direction.normalized : Axis(facing);
-            float lean, brace, squeeze;
+            float lean;
+
+            float brace;
+
+            float squeeze;
             Vector2 offset;
             if (state.Phase == BossDash.DashPhase.Warning)
             {
-                lean = -6 * ease; brace = -0.45f * ease; squeeze = -0.035f * ease;
+                lean = -6 * ease;
+                brace = -0.45f * ease;
+                squeeze = -0.035f * ease;
                 offset = -forward * (0.035f * ease) + Vector2.down * (0.015f * ease);
             }
             else
             {
                 // 冲刺前倾抱臂；收招沿同一方向还原。这里的幅度均为美术参数，不是移动速度或距离。
                 float strength = state.Phase == BossDash.DashPhase.Dash ? 1 : 1 - ease;
-                lean = 19 * strength; brace = 0.6f * strength; squeeze = 0.02f * strength;
+                lean = 19 * strength;
+                brace = 0.6f * strength;
+                squeeze = 0.02f * strength;
                 offset = forward * (0.045f * strength);
             }
             offset -= forward * (0.018f * impact);
@@ -91,14 +129,21 @@ namespace LifeSurvivor
             float nearSway = 0, float farSway = 0)
         {
             var parts = definition.Facing(facing);
-            if (!Ready || parts == null || !parts.IsComplete) return false;
+            if (!Ready || parts == null || !parts.IsComplete)
+            {
+                return false;
+            }
+
             _visible = true;
             transform.localPosition = BodyPivot + offset;
             transform.localRotation = Quaternion.Euler(0, 0, lean);
             transform.localScale = new Vector3(width, height, 1);
-            bodyDisplay.sprite = parts.Body; bodyDisplay.color = tint; bodyDisplay.enabled = true;
+            bodyDisplay.sprite = parts.Body;
+            bodyDisplay.color = tint;
+            bodyDisplay.enabled = true;
             bodyDisplay.transform.localPosition = -BodyPivot;
-            bodyDisplay.transform.localRotation = Quaternion.identity; bodyDisplay.transform.localScale = Vector3.one;
+            bodyDisplay.transform.localRotation = Quaternion.identity;
+            bodyDisplay.transform.localScale = Vector3.one;
             // 正面双臂在身体前，背面在身体后，侧面一前一后；SortingGroup 让整只怪一起按地面排序。
             bodyDisplay.sortingOrder = facing == 1 ? 2 : facing == 2 ? 0 : 1;
             nearArmDisplay.sortingOrder = facing == 1 ? 1 : 2;
@@ -110,7 +155,8 @@ namespace LifeSurvivor
             Arm(farArmDisplay, parts.FarArm, parts.FarShoulder, parts.FarRestAngle + parts.FarStrikeAngle * farStrike + farSway,
                 forward * (reach * 0.65f), scale, tint);
             // 阴影是已有固定网格，留在地面，不跟随身体倾斜或收缩。
-            groundShadow.enabled = true; groundShadow.sortingOrder = -1;
+            groundShadow.enabled = true;
+            groundShadow.sortingOrder = -1;
             groundShadow.transform.localScale = new Vector3(definition.ShadowScale.x, definition.ShadowScale.y, 1);
             return true;
         }
@@ -118,15 +164,35 @@ namespace LifeSurvivor
         private static void Arm(SpriteRenderer renderer, Sprite sprite, Vector2 shoulder, float degrees, Vector2 offset, Vector3 scale, Color tint)
         {
             Quaternion rotation = Quaternion.Euler(0, 0, degrees);
-            renderer.sprite = sprite; renderer.color = tint; renderer.enabled = true;
+            renderer.sprite = sprite;
+            renderer.color = tint;
+            renderer.enabled = true;
             // Sprite 自身仍用地面 Pivot；补偿旋转/缩放，让肩点留在身体上的原位置。
             renderer.transform.localPosition = (Vector3)(shoulder - BodyPivot + offset) - rotation * Vector3.Scale(shoulder, scale);
-            renderer.transform.localRotation = rotation; renderer.transform.localScale = scale;
+            renderer.transform.localRotation = rotation;
+            renderer.transform.localScale = scale;
         }
 
         private static void ResetPart(Transform part)
-        { part.localPosition = Vector3.zero; part.localRotation = Quaternion.identity; part.localScale = Vector3.one; }
+        {
+            part.localPosition = Vector3.zero;
+            part.localRotation = Quaternion.identity;
+            part.localScale = Vector3.one;
+        }
+
         private static Vector2 Axis(int direction)
-        { switch (direction) { case 1: return Vector2.up; case 3: return Vector2.left; case 4: return Vector2.right; default: return Vector2.down; } }
+        {
+            switch (direction)
+            {
+                case 1:
+                    return Vector2.up;
+                case 3:
+                    return Vector2.left;
+                case 4:
+                    return Vector2.right;
+                default:
+                    return Vector2.down;
+            }
+        }
     }
 }

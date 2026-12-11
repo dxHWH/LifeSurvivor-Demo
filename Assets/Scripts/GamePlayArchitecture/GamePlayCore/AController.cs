@@ -9,7 +9,12 @@ namespace GamePlayArchitecture
     public class AController : AActor
     {
         /// <summary>当前控制的身体；只能通过 Possess / UnPossess 转移控制权。</summary>
-        public APawn ControlledPawn { get; private set; }
+        public APawn ControlledPawn
+        {
+            get;
+            private set;
+        }
+
         // 防止控制权变更回调中又发起新的变更，导致双方引用被交错覆盖。
         private bool _changingPossession;
 
@@ -20,7 +25,11 @@ namespace GamePlayArchitecture
         public bool SubmitMovementInput(Vector3 worldDirection)
         {
             var pawn = ControlledPawn;
-            if (pawn == null || pawn.Controller != this) return false;
+            if (pawn == null || pawn.Controller != this)
+            {
+                return false;
+            }
+
             if (!CanSubmitMovement)
             {
                 pawn.StopSimulation();
@@ -37,17 +46,26 @@ namespace GamePlayArchitecture
         {
             if (_changingPossession || IsRetiring || !isActiveAndEnabled ||
                 pawnToPossess == null || !pawnToPossess.CanBePossessed ||
-                ControlledPawn == pawnToPossess) return;
+                ControlledPawn == pawnToPossess)
+            {
+                return;
+            }
 
             _changingPossession = true;
             try
             {
                 UnPossess();
-                if (pawnToPossess.Controller != null) pawnToPossess.Controller.UnPossess();
+                if (pawnToPossess.Controller != null)
+                {
+                    pawnToPossess.Controller.UnPossess();
+                }
 
                 // 解绑回调可能把任意一方归还对象池，因此通知返回后必须重新验证状态。
                 if (IsRetiring || !isActiveAndEnabled || pawnToPossess == null ||
-                    !pawnToPossess.CanBePossessed || pawnToPossess.Controller != null) return;
+                    !pawnToPossess.CanBePossessed || pawnToPossess.Controller != null)
+                {
+                    return;
+                }
 
                 // 先同时写好双方引用，再停止旧运动并发出通知，回调读到的关系才是一致的。
                 ControlledPawn = pawnToPossess;
@@ -55,7 +73,9 @@ namespace GamePlayArchitecture
                 pawnToPossess.StopSimulation();
                 pawnToPossess.NotifyPossessed(this);
                 if (ControlledPawn == pawnToPossess && pawnToPossess.Controller == this)
+                {
                     OnPossess(pawnToPossess);
+                }
             }
             finally
             {
@@ -67,14 +87,21 @@ namespace GamePlayArchitecture
         public void UnPossess()
         {
             APawn previousPawn = ControlledPawn;
-            if (previousPawn == null) return;
+            if (previousPawn == null)
+            {
+                return;
+            }
 
             bool wasChanging = _changingPossession;
             _changingPossession = true;
-            // 通知之前就把关系解除，避免 EnemyPawn 与 EnemyAIController 的成对回收相互递归解绑。
+            // 通知之前就把关系解除，避免 AEnemyPawn 与 AEnemyAIController 的成对回收相互递归解绑。
             ControlledPawn = null;
             bool ownedPawn = previousPawn.Controller == this;
-            if (ownedPawn) previousPawn.BindController(null);
+            if (ownedPawn)
+            {
+                previousPawn.BindController(null);
+            }
+
             try
             {
                 if (ownedPawn)
@@ -86,8 +113,14 @@ namespace GamePlayArchitecture
             finally
             {
                 // 即使 Pawn 的通知抛异常，也要通知控制器并恢复重入标记。
-                try { OnUnPossess(previousPawn); }
-                finally { _changingPossession = wasChanging; }
+                try
+                {
+                    OnUnPossess(previousPawn);
+                }
+                finally
+                {
+                    _changingPossession = wasChanging;
+                }
             }
         }
 
@@ -117,7 +150,12 @@ namespace GamePlayArchitecture
             base.OnDestroy();
         }
 
-        protected virtual void OnPossess(APawn pawn) { }
-        protected virtual void OnUnPossess(APawn pawn) { }
+        protected virtual void OnPossess(APawn pawn)
+        {
+        }
+
+        protected virtual void OnUnPossess(APawn pawn)
+        {
+        }
     }
 }

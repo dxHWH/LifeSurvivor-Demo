@@ -6,7 +6,9 @@ namespace GamePlayArchitecture.Combat
     public sealed class CombatSkillAsset : CombatDefinitionAsset
     {
         public SkillDefinition Data = new SkillDefinition();
+
         public override Definition Definition => Data;
+
         public override void SetDefinition(Definition value) => Data = (SkillDefinition)value.Copy();
     }
 }

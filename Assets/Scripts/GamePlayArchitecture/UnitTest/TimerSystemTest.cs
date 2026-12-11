@@ -73,21 +73,29 @@ public class TimerSystemTest : MonoBehaviour
     {
         TimerHandle handle = TimerSystem.Instance.CreateTimer(
             duration: 10f,
-            onComplete: () => { }
+            onComplete: () =>
+{
+}
         );
 
         // 新创建的句柄应该有效
         if (!TimerSystem.Instance.IsHandleValid(handle))
+        {
             return Fail("新创建的句柄应该有效");
+        }
 
         // 停止后句柄应该失效
         TimerSystem.Instance.StopTimer(handle);
         if (TimerSystem.Instance.IsHandleValid(handle))
+        {
             return Fail("停止后句柄应该失效");
+        }
 
         // Invalid 句柄应该始终无效
         if (TimerSystem.Instance.IsHandleValid(TimerHandle.Invalid))
+        {
             return Fail("TimerHandle.Invalid 应该始终无效");
+        }
 
         return true;
     }
@@ -110,16 +118,22 @@ public class TimerSystemTest : MonoBehaviour
         TimerHandle handle2 = TimerSystem.Instance.GetHandleByName(timerName);
 
         if (handle2 == TimerHandle.Invalid)
+        {
             return Fail("通过名字找不到句柄");
+        }
 
         if (handle1 != handle2)
+        {
             return Fail("通过名字获取的句柄与原始句柄不一致");
+        }
 
         // 通过名字停止
         TimerSystem.Instance.StopTimer(timerName);
 
         if (TimerSystem.Instance.IsHandleValid(handle1))
+        {
             return Fail("通过名字停止后，原句柄应该失效");
+        }
 
         return true;
     }
@@ -144,7 +158,12 @@ public class TimerSystemTest : MonoBehaviour
     /// </summary>
     bool Test_SwapAndPop()
     {
-        bool[] callbacks = { false, false, false };
+        bool[] callbacks =
+        {
+            false,
+            false,
+            false
+        };
         TimerHandle[] handles = new TimerHandle[3];
 
         // 创建 3 个计时器（使用长时间避免在测试期间触发）
@@ -162,14 +181,20 @@ public class TimerSystemTest : MonoBehaviour
 
         // 剩余两个计时器应该仍然有效
         if (!TimerSystem.Instance.IsHandleValid(handles[0]))
+        {
             return Fail("Timer[0] 应该仍然有效");
+        }
 
         if (!TimerSystem.Instance.IsHandleValid(handles[2]))
+        {
             return Fail("Timer[2] 应该仍然有效");
+        }
 
         // 被停止的应该失效
         if (TimerSystem.Instance.IsHandleValid(handles[1]))
+        {
             return Fail("Timer[1] 应该已失效");
+        }
 
         return true;
     }
@@ -183,7 +208,9 @@ public class TimerSystemTest : MonoBehaviour
 
         TimerHandle handle1 = TimerSystem.Instance.CreateTimer(
             duration: 10f,
-            onComplete: () => { },
+            onComplete: () =>
+{
+},
             timerName: timerName
         );
 
@@ -195,7 +222,9 @@ public class TimerSystemTest : MonoBehaviour
         // 重新创建同名计时器
         TimerHandle handle2 = TimerSystem.Instance.CreateTimer(
             duration: 10f,
-            onComplete: () => { },
+            onComplete: () =>
+{
+},
             timerName: timerName
         );
 
@@ -203,11 +232,15 @@ public class TimerSystemTest : MonoBehaviour
 
         // 代数应该增加
         if (gen2 != gen1 + 1)
+        {
             return Fail($"代数应该自增: {gen1} -> {gen2}");
+        }
 
         // 旧句柄应该失效
         if (TimerSystem.Instance.IsHandleValid(handle1))
+        {
             return Fail("旧代数的句柄应该失效");
+        }
 
         return true;
     }
@@ -219,7 +252,9 @@ public class TimerSystemTest : MonoBehaviour
     {
         TimerHandle handle1 = TimerSystem.Instance.CreateTimer(
             duration: 10f,
-            onComplete: () => { }
+            onComplete: () =>
+{
+}
         );
 
         int idx1 = handle1.Index;
@@ -230,17 +265,23 @@ public class TimerSystemTest : MonoBehaviour
         // 再创建一个，应该复用索引
         TimerHandle handle2 = TimerSystem.Instance.CreateTimer(
             duration: 10f,
-            onComplete: () => { }
+            onComplete: () =>
+{
+}
         );
 
         int idx2 = handle2.Index;
 
         if (idx1 != idx2)
+        {
             return Fail($"索引应该被复用: {idx1} != {idx2}");
+        }
 
         // 但代数应该不同
         if (handle1.Generation == handle2.Generation)
+        {
             return Fail("复用索引时代数应该不同");
+        }
 
         return true;
     }
@@ -262,7 +303,9 @@ public class TimerSystemTest : MonoBehaviour
         float time = TimerSystem.Instance.GetTimeRemaining(invalid);
 
         if (time != 0f)
+        {
             return Fail("无效句柄的剩余时间应该返回 0");
+        }
 
         // 空名字操作也应该安全
         TimerSystem.Instance.StopTimer("");
@@ -349,7 +392,10 @@ public class TimerSystemTest : MonoBehaviour
         while (elapsed < timeout)
         {
             if (condition())
+            {
                 yield break; // 成功
+            }
+
             yield return null;
             elapsed += Time.deltaTime;
         }
@@ -375,7 +421,9 @@ public class TimerSystemTest : MonoBehaviour
         );
 
         if (handle == TimerHandle.Invalid)
+        {
             throw new System.Exception("创建计时器失败");
+        }
 
         yield return new WaitUntil(() => callbackFired);
         yield return new WaitForSeconds(0.05f); // 额外等待确认
@@ -400,7 +448,9 @@ public class TimerSystemTest : MonoBehaviour
 
         // 确认没有触发
         if (callbackFired)
+        {
             throw new System.Exception("暂停期间回调触发了");
+        }
 
         // 恢复
         TimerSystem.Instance.SetPaused(handle, false);
@@ -423,7 +473,9 @@ public class TimerSystemTest : MonoBehaviour
         yield return new WaitForSeconds(0.15f);
 
         if (callbackFired)
+        {
             throw new System.Exception("停止后回调仍然触发了");
+        }
     }
 
     /// <summary>
@@ -471,13 +523,17 @@ public class TimerSystemTest : MonoBehaviour
         );
 
         if (TimerSystem.Instance.IsHandleValid(handle1))
+        {
             throw new System.Exception("被覆盖的句柄应该失效");
+        }
 
         yield return new WaitUntil(() => secondCallback);
         yield return new WaitForSeconds(0.1f);
 
         if (firstCallback)
+        {
             throw new System.Exception("第一个回调不应该触发");
+        }
     }
 
     /// <summary>
@@ -510,10 +566,10 @@ public class TimerSystemTest : MonoBehaviour
         TimerHandle handle = TimerSystem.Instance.CreateTimer(
             duration: 0.05f,
             onComplete: () =>
-            {
-                callbackFired = true;
-                TimerSystem.Instance.StopTimer(timerName);
-            },
+{
+    callbackFired = true;
+    TimerSystem.Instance.StopTimer(timerName);
+},
             timerName: timerName
         );
 
@@ -529,18 +585,24 @@ public class TimerSystemTest : MonoBehaviour
         float duration = 0.5f;
         TimerHandle handle = TimerSystem.Instance.CreateTimer(
             duration: duration,
-            onComplete: () => { }
+            onComplete: () =>
+{
+}
         );
 
         float remaining1 = TimerSystem.Instance.GetTimeRemaining(handle);
         if (remaining1 < 0.4f || remaining1 > duration)
+        {
             throw new System.Exception($"初始剩余时间错误: {remaining1}");
+        }
 
         yield return new WaitForSeconds(0.2f);
 
         float remaining2 = TimerSystem.Instance.GetTimeRemaining(handle);
         if (remaining2 >= remaining1)
+        {
             throw new System.Exception("剩余时间应该减少");
+        }
     }
 
     /// <summary>
@@ -586,7 +648,9 @@ public class TimerSystemTest : MonoBehaviour
             duration: 0.5f,
             interval: 0.1f,
             onTrigger: () => triggerCount++,
-            onComplete: () => { },
+            onComplete: () =>
+{
+},
             timerName: "IntervalTimer_Basic"
         );
 
@@ -595,11 +659,15 @@ public class TimerSystemTest : MonoBehaviour
 
         // 验证触发次数合理（应该在1-5次之间）
         if (triggerCount < 1 || triggerCount > 5)
+        {
             throw new System.Exception($"间隔回调次数异常: {triggerCount}");
+        }
 
         // 验证句柄仍然有效（因为总时长还没到）
         if (!TimerSystem.Instance.IsHandleValid(handle))
+        {
             throw new System.Exception("间隔回调触发后句柄应该仍然有效");
+        }
 
         TimerSystem.Instance.StopTimer(handle);
     }
@@ -625,7 +693,9 @@ public class TimerSystemTest : MonoBehaviour
 
         // 验证间隔回调触发了多次（约5次）
         if (triggerCount < 3 || triggerCount > 6)
+        {
             throw new System.Exception($"间隔回调次数应该约为5次，实际: {triggerCount}");
+        }
     }
 
     /// <summary>
@@ -641,7 +711,9 @@ public class TimerSystemTest : MonoBehaviour
             duration: 1f,
             interval: 0.05f,
             onTrigger: () => triggerCount++,
-            onComplete: () => { },
+            onComplete: () =>
+{
+},
             timerName: "ChaseMode_Timer"
         );
 
@@ -650,7 +722,9 @@ public class TimerSystemTest : MonoBehaviour
 
         // 验证间隔回调正常工作
         if (triggerCount < 1)
+        {
             throw new System.Exception($"间隔回调应该触发，实际: {triggerCount}");
+        }
 
         TimerSystem.Instance.StopTimer(handle);
     }
@@ -677,7 +751,9 @@ public class TimerSystemTest : MonoBehaviour
         // 非追逐模式下，触发次数应该有限（每帧最多一次）
         // 0.2秒内帧数有限，所以触发次数应该有限
         if (triggerCount > 20)
+        {
             throw new System.Exception($"非追逐模式下触发次数过多: {triggerCount}");
+        }
     }
 
     /// <summary>
@@ -702,7 +778,9 @@ public class TimerSystemTest : MonoBehaviour
 
         // 验证完成回调也触发了多次
         if (completeCount < 1)
+        {
             throw new System.Exception("循环模式下完成回调应该触发");
+        }
 
         TimerSystem.Instance.StopTimer(handle);
     }
@@ -720,14 +798,14 @@ public class TimerSystemTest : MonoBehaviour
             duration: 1f,
             interval: 0.05f,
             onTrigger: () =>
-            {
-                triggerCount++;
-                // 在第3次间隔回调时停止计时器
-                if (triggerCount >= 3)
-                {
-                    TimerSystem.Instance.StopTimer(handle);
-                }
-            },
+{
+    triggerCount++;
+    // 在第3次间隔回调时停止计时器
+    if (triggerCount >= 3)
+    {
+        TimerSystem.Instance.StopTimer(handle);
+    }
+},
             onComplete: () => completed = true,
             timerName: "StopInInterval_Timer"
         );
@@ -737,15 +815,21 @@ public class TimerSystemTest : MonoBehaviour
 
         // 验证间隔回调触发后停止了
         if (triggerCount > 5)
+        {
             throw new System.Exception($"间隔回调应该在触发3次后停止，实际触发: {triggerCount}");
+        }
 
         // 验证句柄已经失效
         if (TimerSystem.Instance.IsHandleValid(handle))
+        {
             throw new System.Exception("在间隔回调中停止后句柄应该失效");
+        }
 
         // 验证完成回调没有触发（因为提前停止了）
         if (completed)
+        {
             throw new System.Exception("提前停止时完成回调不应该触发");
+        }
     }
 
     /// <summary>
@@ -762,10 +846,10 @@ public class TimerSystemTest : MonoBehaviour
             interval: 0.1f,
             onTrigger: () => triggerCount++,
             onComplete: () =>
-            {
-                completeCount++;
-                finalTriggerCount = triggerCount;
-            },
+{
+    completeCount++;
+    finalTriggerCount = triggerCount;
+},
             timerName: "IntervalWithComplete_Timer"
         );
 
@@ -773,11 +857,14 @@ public class TimerSystemTest : MonoBehaviour
 
         // 验证间隔回调触发了（2-3次）
         if (finalTriggerCount < 2 || finalTriggerCount > 4)
+        {
             throw new System.Exception($"间隔回调次数应该在2-4次之间，实际: {finalTriggerCount}");
+        }
 
         // 验证完成回调触发了一次
         if (completeCount != 1)
+        {
             throw new System.Exception($"完成回调应该触发1次，实际: {completeCount}");
+        }
     }
-
 }

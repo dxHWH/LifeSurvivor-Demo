@@ -1,7 +1,6 @@
 using GamePlayArchitecture;
 using UnityEngine;
 
-
 class EventA : AbstractEventArgs
 {
     public int num1;
@@ -10,13 +9,18 @@ class EventA : AbstractEventArgs
 
 class EventB : AbstractEventArgs
 {
-    public EventB(string str) { this.info = str; }
+    public EventB(string str)
+    {
+        this.info = str;
+    }
+
     public string info;
 }
 
 public class EventSystemTest : MonoBehaviour
 {
     float t = 0;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -30,7 +34,7 @@ public class EventSystemTest : MonoBehaviour
     void Update()
     {
         t = t + Time.deltaTime;
-        this.transform.position =new Vector3(0,0,0) + new Vector3(1, 1, 1) * Mathf.Sin(t);
+        this.transform.position = new Vector3(0, 0, 0) + new Vector3(1, 1, 1) * Mathf.Sin(t);
     }
 
     void callback(EventA e)

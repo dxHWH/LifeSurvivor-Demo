@@ -6,15 +6,29 @@ namespace GamePlayArchitecture.Combat
     [Serializable]
     public sealed class WaveDefinition : Definition
     {
-        public string FirstStage, LaterStage, BossStage;
-        public string NormalCharacter, FastCharacter, EliteCharacter, BossCharacter;
+        public string FirstStage;
+        public string LaterStage;
+        public string BossStage;
+        public string NormalCharacter;
+        public string FastCharacter;
+        public string EliteCharacter;
+        public string BossCharacter;
         // 可选远程类型；阶段从原普通怪名额中替换，不增加批量或高速怪数量。
         public string RangedCharacter;
         // 可选快速精英：每轮独立时间点请求一次，与普通精英共用优先队列。
         public string FastEliteCharacter;
         public double FastEliteAt;
-        public double EliteAt, BossAt, RefillInterval, HealthPerRound, DamagePerRound;
-        public int MaxAlive, RefillNormal, RefillBoss, BatchPerRound, MaxBatch;
+        public double EliteAt;
+        public double BossAt;
+        public double RefillInterval;
+        public double HealthPerRound;
+        public double DamagePerRound;
+        public int MaxAlive;
+        public int RefillNormal;
+        public int RefillBoss;
+        public int BatchPerRound;
+        public int MaxBatch;
+
         public override Definition Copy() => (WaveDefinition)MemberwiseClone();
     }
 
@@ -22,9 +36,13 @@ namespace GamePlayArchitecture.Combat
     [Serializable]
     public sealed class WaveStageDefinition : Definition
     {
-        public double Interval, CountMultiplier;
-        public int BaseCount, NormalWeight, FastWeight;
+        public double Interval;
+        public double CountMultiplier;
+        public int BaseCount;
+        public int NormalWeight;
+        public int FastWeight;
         public int RangedCount;
+
         public override Definition Copy() => (WaveStageDefinition)MemberwiseClone();
     }
 
@@ -33,7 +51,14 @@ namespace GamePlayArchitecture.Combat
     public sealed class BossDashDefinition : Definition
     {
         public string SpeedBuff;
-        public double TriggerRange, WarningSeconds, Speed, Duration, RecoverySeconds, CooldownSeconds, Damage;
+        public double TriggerRange;
+        public double WarningSeconds;
+        public double Speed;
+        public double Duration;
+        public double RecoverySeconds;
+        public double CooldownSeconds;
+        public double Damage;
+
         public override Definition Copy() => (BossDashDefinition)MemberwiseClone();
     }
 
@@ -41,7 +66,11 @@ namespace GamePlayArchitecture.Combat
     [Serializable]
     public sealed class RunLevelDefinition : Definition
     {
-        public int FirstExperience, ExperiencePerLevel, ChoiceCount, FallbackGold;
+        public int FirstExperience;
+        public int ExperiencePerLevel;
+        public int ChoiceCount;
+        public int FallbackGold;
+
         public override Definition Copy() => (RunLevelDefinition)MemberwiseClone();
     }
 }

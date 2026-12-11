@@ -13,9 +13,14 @@ namespace GamePlayArchitecture
     {
         private readonly TimerScheduler _frames = new TimerScheduler(Debug.LogException);
         private readonly HashSet<TimerScope> _scopes = new HashSet<TimerScope>();
+
         public int ActiveScopeCount => _scopes.Count;
 
-        protected override void Awake() { base.Awake(); }
+        protected override void Awake()
+        {
+            base.Awake();
+        }
+
         private void Update() => Tick(Time.deltaTime, Time.unscaledDeltaTime);
 
         // 保留原有 Tick 入口，已有对象池/生命周期回归仍可确定性推进普通定时器。
@@ -31,6 +36,7 @@ namespace GamePlayArchitecture
             _scopes.Add(scope);
             return scope;
         }
+
         public bool OwnsScope(TimerScope scope) => scope != null && _scopes.Contains(scope);
 
         /// <summary>兼容原帧计时 API；ActorPool 的延迟归还和已有演示无需修改调用方。</summary>
@@ -38,19 +44,31 @@ namespace GamePlayArchitecture
             float interval = -1f, Action onTrigger = null, string timerName = null,
             bool isLoop = false, bool isUnScaled = false, bool isChase = true)
             => _frames.CreateTimer(duration, onComplete, interval, onTrigger, timerName, isLoop, isUnScaled, isChase);
+
         public void StopTimer(TimerHandle handle) => _frames.StopTimer(handle);
+
         public void StopTimer(string timerName) => _frames.StopTimer(timerName);
+
         public void SetPaused(TimerHandle handle, bool isPaused) => _frames.SetPaused(handle, isPaused);
+
         public void SetPaused(string timerName, bool isPaused) => _frames.SetPaused(timerName, isPaused);
+
         public float GetTimeRemaining(TimerHandle handle) => _frames.GetTimeRemaining(handle);
+
         public float GetTimeRemaining(string timerName) => _frames.GetTimeRemaining(timerName);
+
         public bool IsHandleValid(TimerHandle handle) => _frames.IsHandleValid(handle);
+
         public TimerHandle GetHandleByName(string timerName) => _frames.GetHandleByName(timerName);
 
         protected override void OnDestroy()
         {
             // 使用副本，因为 Dispose 会向宿主注销自己。退出后不遗留回调或旧场景引用。
-            foreach (var scope in new List<TimerScope>(_scopes)) scope.Dispose();
+            foreach (var scope in new List<TimerScope>(_scopes))
+            {
+                scope.Dispose();
+            }
+
             _frames.Clear();
             base.OnDestroy();
         }

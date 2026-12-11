@@ -5,31 +5,38 @@ using UnityEngine;
 namespace GamePlayArchitecture
 {
     /// <summary>
-    /// °üº¬¸´ÔÓ±ÈÈü×´Ì¬»úµÄ¼Æ·Ö°å£¬×´Ì¬¸Ä±äÊ±Ö÷¶¯Í¨¹ı EventSystem ¹ã²¥
+    /// åŒ…å«å¤æ‚æ¯”èµ›çŠ¶æ€æœºçš„è®¡åˆ†æ¿ï¼ŒçŠ¶æ€æ”¹å˜æ—¶ä¸»åŠ¨é€šè¿‡ EventSystem å¹¿æ’­
     /// </summary>
     public class AGameState : AGameStateBase
     {
         public enum EMatchState
         {
-            EnteringMap,      // ¸Õ½øµØÍ¼
-            WaitingToStart,   // µ¹¼ÆÊ±×¼±¸½×¶Î
-            InProgress,       // ±ÈÈü½øĞĞÖĞ
-            WaitingPostMatch  // ±ÈÈü½áÊø£¬Õ¹Ê¾½áËã»­Ãæ
+            EnteringMap,      // åˆšè¿›åœ°å›¾
+            WaitingToStart,   // å€’è®¡æ—¶å‡†å¤‡é˜¶æ®µ
+            InProgress,       // æ¯”èµ›è¿›è¡Œä¸­
+            WaitingPostMatch  // æ¯”èµ›ç»“æŸï¼Œå±•ç¤ºç»“ç®—ç”»é¢
         }
 
-        public EMatchState MatchState { get; protected set; } = EMatchState.EnteringMap;
+        public EMatchState MatchState
+        {
+            get;
+            protected set;
+        } = EMatchState.EnteringMap;
 
-        // ¹©²ÃÅĞµ÷ÓÃµÄÎ¨Ò»ĞŞ¸Ä½Ó¿Ú
+        // ä¾›è£åˆ¤è°ƒç”¨çš„å”¯ä¸€ä¿®æ”¹æ¥å£
         public void SetMatchState(EMatchState newState)
         {
-            if (MatchState == newState) return;
+            if (MatchState == newState)
+            {
+                return;
+            }
 
             EMatchState oldState = MatchState;
             MatchState = newState;
 
-            Log.D($"[GameState] ±ÈÈü½×¶ÎÇĞ»»: {oldState} -> {newState}");
+            Log.D($"[GameState] æ¯”èµ›é˜¶æ®µåˆ‡æ¢: {oldState} -> {newState}");
 
-            // [ÊÂ¼şÏµÍ³] ×é×°ĞÅ¼ş²¢¼Ä³ö£¡UI ¼àÌı´ËÊÂ¼ş¼´¿É£¬³¹µ×¸æ±ğ Update
+            // [äº‹ä»¶ç³»ç»Ÿ] ç»„è£…ä¿¡ä»¶å¹¶å¯„å‡ºï¼UI ç›‘å¬æ­¤äº‹ä»¶å³å¯ï¼Œå½»åº•å‘Šåˆ« Update
             MatchStateChangedEventArgs evt = new MatchStateChangedEventArgs()
             {
                 OldState = oldState,
@@ -38,16 +45,15 @@ namespace GamePlayArchitecture
             EventSystem.Instance.Trigger(evt);
         }
 
-
-        // ¡¾ºËĞÄ·ÀÏß¡¿£ºÀûÓÃ»ùÀàµÄ OnDestroy ½øĞĞ×ÔÇåÀí
+        // ã€æ ¸å¿ƒé˜²çº¿ã€‘ï¼šåˆ©ç”¨åŸºç±»çš„ OnDestroy è¿›è¡Œè‡ªæ¸…ç†
         protected override void OnDestroy()
         {
-            // ×¢ÒâÕâÀïÒÀÈ»ÒªÓÃ HasInstance ·ÀÓù¡°ÓÄÁéµ¥Àı¡±±¨´í£¡
+            // æ³¨æ„è¿™é‡Œä¾ç„¶è¦ç”¨ HasInstance é˜²å¾¡â€œå¹½çµå•ä¾‹â€æŠ¥é”™ï¼
             if (World.HasInstance)
             {
                 World.Instance.UnRegisterGameState(this);
             }
-            // ÏÈ×¢Ïúworld¶ÔGameStateµÄ°ó¶¨£¬ÔÙ×¢Ïúactor
+            // å…ˆæ³¨é”€worldå¯¹GameStateçš„ç»‘å®šï¼Œå†æ³¨é”€actor
             base.OnDestroy();
         }
     }

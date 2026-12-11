@@ -13,7 +13,13 @@ namespace LifeSurvivor
         public readonly bool IsDash;
 
         public EnemyContactImpact(CombatIdentity source, long sequence, Vector2 direction, double time, bool isDash)
-        { Source = source; Sequence = sequence; Direction = direction; Time = time; IsDash = isDash; }
+        {
+            Source = source;
+            Sequence = sequence;
+            Direction = direction;
+            Time = time;
+            IsDash = isDash;
+        }
     }
 
     /// <summary>表现接收端不能确认、延迟或取消攻击；伤害结算完成后才收到通知。</summary>

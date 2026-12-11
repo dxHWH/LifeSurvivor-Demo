@@ -12,12 +12,21 @@ namespace GamePlayArchitecture
     }
     public interface IEventArgs
     {
-        public Priority Priority { get; set; }
+        public Priority Priority
+        {
+            get;
+            set;
+        }
     }
     public abstract class AbstractEventArgs : IEventArgs
     {
         private Priority _priority = Priority.Logic;
-        public Priority Priority { get => _priority; set => _priority = value; }
+
+        public Priority Priority
+        {
+            get => _priority;
+            set => _priority = value;
+        }
     }
 
     public class EventSystem : MonoSingleton<EventSystem>
@@ -31,7 +40,7 @@ namespace GamePlayArchitecture
         private RingBuffer<Action>[] _frontBuffers;
         //多级事件缓冲区
         private RingBuffer<Action>[] _backBuffers;
-        //需要一个字典，来存储事件对象和回调的对应关系  
+        //需要一个字典，来存储事件对象和回调的对应关系
         private Dictionary<Type, Delegate> _listenersDic;//Delegate : Action（不带返回）和 Func的 基类。类似一个C++通用函数指针。
 
         override protected void Awake()
@@ -48,9 +57,13 @@ namespace GamePlayArchitecture
 
         public void Register<T>(Action<T> listener) where T : IEventArgs
         {
-            if (listener == null) return;
+            if (listener == null)
+            {
+                return;
+            }
+
             Type type = typeof(T);
-            
+
             if (_listenersDic.ContainsKey(type))
             {
                 _listenersDic[type] = Delegate.Combine(_listenersDic[type], listener);
@@ -63,9 +76,13 @@ namespace GamePlayArchitecture
 
         public void UnRegister<T>(Action<T> listener) where T : IEventArgs
         {
-            if (listener == null) return;
+            if (listener == null)
+            {
+                return;
+            }
+
             Type type = typeof(T);
-            
+
             if (_listenersDic.ContainsKey(type))
             {
                 var result = Delegate.Remove(_listenersDic[type], listener);
@@ -78,27 +95,32 @@ namespace GamePlayArchitecture
                     _listenersDic.Remove(type);
                 }
             }
-
         }
+
         public void Trigger<T>(T e) where T : IEventArgs
         {
             Delegate rawDelegate;
-           
-            if (!_listenersDic.TryGetValue(e.GetType(), out rawDelegate)) return;
-            
+
+            if (!_listenersDic.TryGetValue(e.GetType(), out rawDelegate))
+            {
+                return;
+            }
 
             if (rawDelegate is Action<T> callback)
             {
                 Action task = () => callback(e);
                 Priority priority = e.Priority;
-                
+
                 _backBuffers[(int)priority].TryEnqueue(task);
             }
         }
 
         private void Update()
         {
-            if (_frontBuffers == null || _backBuffers == null) return;
+            if (_frontBuffers == null || _backBuffers == null)
+            {
+                return;
+            }
 
             var temp = _frontBuffers;
             _frontBuffers = _backBuffers;
@@ -120,7 +142,7 @@ namespace GamePlayArchitecture
         private readonly int PRIORITY_LEVEL_NUM = (int)Priority.Max + 1;
         //最长事件缓冲区长度
         private readonly int MAX_EVENTQUEUE_LENGTH = 2000;
- 
+
         //多级事件触发队列(线程安全)
         private ThreadSafeRingBuffer<Action>[] _threadSafeFrontBuffers;
         //多级事件缓冲区(线程安全)
@@ -145,9 +167,13 @@ namespace GamePlayArchitecture
 
         public void Register<T>(Action<T> listener) where T : IEventArgs
         {
-            if (listener == null) return;
+            if (listener == null)
+            {
+                return;
+            }
+
             Type type = typeof(T);
-            lock(_listenerDicLock)
+            lock (_listenerDicLock)
             {
                 if (_ThreadSafeListenersDic.ContainsKey(type))
                 {
@@ -162,9 +188,13 @@ namespace GamePlayArchitecture
 
         public void UnRegister<T>(Action<T> listener) where T : IEventArgs
         {
-            if (listener == null) return;
+            if (listener == null)
+            {
+                return;
+            }
+
             Type type = typeof(T);
-            lock(_listenerDicLock)
+            lock (_listenerDicLock)
             {
                 if (_ThreadSafeListenersDic.ContainsKey(type))
                 {
@@ -179,21 +209,24 @@ namespace GamePlayArchitecture
                     }
                 }
             }
-            
         }
+
         public void Trigger<T>(T e) where T : IEventArgs
         {
             Delegate rawDelegate;
-            lock(_listenerDicLock)
+            lock (_listenerDicLock)
             {
-                if (!_ThreadSafeListenersDic.TryGetValue(e.GetType(), out rawDelegate)) return;
+                if (!_ThreadSafeListenersDic.TryGetValue(e.GetType(), out rawDelegate))
+                {
+                    return;
+                }
             }
-           
+
             if (rawDelegate is Action<T> callback)
             {
                 Action task = () => callback(e);
                 Priority priority = e.Priority;
-                lock(_swapLock)
+                lock (_swapLock)
                 {
                     _ThreadSafeBackBuffers[(int)priority].TryEnqueue(task);
                 }
@@ -202,9 +235,12 @@ namespace GamePlayArchitecture
 
         private void Update()
         {
-            if (_threadSafeFrontBuffers == null || _ThreadSafeBackBuffers == null) return;
+            if (_threadSafeFrontBuffers == null || _ThreadSafeBackBuffers == null)
+            {
+                return;
+            }
 
-            lock(_swapLock)
+            lock (_swapLock)
             {
                 var temp = _threadSafeFrontBuffers;
                 _threadSafeFrontBuffers = _ThreadSafeBackBuffers;
@@ -221,4 +257,3 @@ namespace GamePlayArchitecture
         }
     }
 }
-

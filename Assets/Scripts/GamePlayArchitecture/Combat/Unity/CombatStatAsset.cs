@@ -6,7 +6,9 @@ namespace GamePlayArchitecture.Combat
     public sealed class CombatStatAsset : CombatDefinitionAsset
     {
         public StatDefinition Data = new StatDefinition();
+
         public override Definition Definition => Data;
+
         public override void SetDefinition(Definition value) => Data = (StatDefinition)value.Copy();
     }
 }

@@ -6,12 +6,21 @@ namespace GamePlayArchitecture.Combat
     public readonly struct ProjectileShot
     {
         public readonly CombatIdentity Source;
-        public readonly long Weapon, Execution;
+        public readonly long Weapon;
+        public readonly long Execution;
         public readonly Vector2 Direction;
-        public readonly double Time, Interval;
+        public readonly double Time;
+        public readonly double Interval;
 
         public ProjectileShot(CombatIdentity source, long weapon, long execution, Vector2 direction, double time, double interval)
-        { Source = source; Weapon = weapon; Execution = execution; Direction = direction; Time = time; Interval = interval; }
+        {
+            Source = source;
+            Weapon = weapon;
+            Execution = execution;
+            Direction = direction;
+            Time = time;
+            Interval = interval;
+        }
     }
 
     /// <summary>

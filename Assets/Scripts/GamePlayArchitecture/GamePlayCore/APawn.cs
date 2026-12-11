@@ -9,8 +9,14 @@ namespace GamePlayArchitecture
     public class APawn : AActor
     {
         private PawnMovement _movement;
+
         /// <summary>当前控制者；引用由 AController 的控制权转移流程维护。</summary>
-        public AController Controller { get; private set; }
+        public AController Controller
+        {
+            get;
+            private set;
+        }
+
         /// <summary>是否允许建立控制关系；玩法子类可以保留基类条件并追加死亡等限制。</summary>
         public virtual bool CanBePossessed => isActiveAndEnabled && !IsRetiring;
 
@@ -26,8 +32,16 @@ namespace GamePlayArchitecture
         {
             get
             {
-                if (_movement == null) _movement = GetComponent<PawnMovement>();
-                if (_movement != null) _movement.Initialize(this);
+                if (_movement == null)
+                {
+                    _movement = GetComponent<PawnMovement>();
+                }
+
+                if (_movement != null)
+                {
+                    _movement.Initialize(this);
+                }
+
                 return _movement;
             }
         }
@@ -76,19 +90,26 @@ namespace GamePlayArchitecture
 
         // 对外入口统一交给 Controller，不能绕过它只写 Pawn.Controller，破坏双向关系。
         public void PossessedBy(AController newController) => newController?.Possess(this);
+
         public void UnPossessed() => Controller?.UnPossess();
 
         internal void BindController(AController controller) => Controller = controller;
+
         internal void NotifyPossessed(AController controller) => OnPossess(controller);
+
         internal void NotifyUnPossessed(AController previousController) => OnUnPossess(previousController);
 
-        protected virtual void OnPossess(AController newController) { }
+        protected virtual void OnPossess(AController newController)
+        {
+        }
 
         /// <summary>通知到达时双方引用已经清空；如需访问旧控制器，使用参数而不是 Controller 属性。</summary>
         protected virtual void OnUnPossess(AController previousController) => OnUnPossess();
 
         // 保留无参数钩子，兼容不关心旧控制器的现有 Pawn 子类。
-        protected virtual void OnUnPossess() { }
+        protected virtual void OnUnPossess()
+        {
+        }
 
         // 退出玩法立即解绑；归还和销毁时重复做幂等兜底，避免控制器继续驱动不可用身体。
         protected override void OnRetire()

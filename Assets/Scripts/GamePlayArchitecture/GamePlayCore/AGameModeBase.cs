@@ -5,11 +5,15 @@ using UnityEngine;
 namespace GamePlayArchitecture
 {
     /// <summary>
-    /// ×îÇáÁ¿¼¶µÄÄ£Ê½»ùÀà£¬¸ºÔğÊµÌåÉú³ÉºÍ»ù´¡Á÷³Ì
+    /// æœ€è½»é‡çº§çš„æ¨¡å¼åŸºç±»ï¼Œè´Ÿè´£å®ä½“ç”Ÿæˆå’ŒåŸºç¡€æµç¨‹
     /// </summary>
     public class AGameModeBase : AActor
     {
-        public AGameStateBase GameState { get; protected set; }
+        public AGameStateBase GameState
+        {
+            get;
+            protected set;
+        }
 
         [Header("Default Classes")]
         public APawn DefaultPawnClass;
@@ -18,33 +22,32 @@ namespace GamePlayArchitecture
         public override void BeginPlay()
         {
             base.BeginPlay();
-            //Ò»¶¨ÒªÏÈ×¢²á×ÔÉí£¬ÔÙÈ¥×¢²áGameState
+            //ä¸€å®šè¦å…ˆæ³¨å†Œè‡ªèº«ï¼Œå†å»æ³¨å†ŒGameState
             World.RegisterGameMode(this);
             InitGameState();
             StartPlay();
-            
         }
 
         protected virtual void InitGameState()
         {
-            //¾É°æ±¾£¬²»±£ÏÕµÄ·½·¨
+            //æ—§ç‰ˆæœ¬ï¼Œä¸ä¿é™©çš„æ–¹æ³•
             GameState = FindObjectOfType<AGameStateBase>();
             if (GameState == null)
             {
                 GameObject gsObj = new GameObject("GameStateBase");
                 GameState = gsObj.AddComponent<AGameStateBase>();
             }
-            Log.N("[GameModeBase] »ù´¡¼Æ·Ö°åÒÑ¾ÍÎ»");
+            Log.N("[GameModeBase] åŸºç¡€è®¡åˆ†æ¿å·²å°±ä½");
         }
 
         public virtual void StartPlay()
         {
-            Log.N("[GameModeBase] ÓÎÏ·»ù´¡Á÷³Ì¿ªÊ¼");
-            // ¼òµ¥µ¥»úÓÎÏ·ÔÚÕâÀïÖ±½ÓÉú³É DefaultPawnClass ¼´¿É
+            Log.N("[GameModeBase] æ¸¸æˆåŸºç¡€æµç¨‹å¼€å§‹");
+            // ç®€å•å•æœºæ¸¸æˆåœ¨è¿™é‡Œç›´æ¥ç”Ÿæˆ DefaultPawnClass å³å¯
         }
 
         public virtual void EndMatch()
-        { 
+        {
         }
     }
 }

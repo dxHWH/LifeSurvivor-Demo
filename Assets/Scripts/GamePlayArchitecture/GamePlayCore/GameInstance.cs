@@ -2,21 +2,24 @@ namespace GamePlayArchitecture
 {
     public class GameInstance : MonoSingleton<GameInstance>
     {
-        // ×¢Òâ£ºÕâÀïÒª¸Ä³É protected override void Awake()
+        // æ³¨æ„ï¼šè¿™é‡Œè¦æ”¹æˆ protected override void Awake()
         protected override void Awake()
         {
-            base.Awake(); // ¡¾¼«ÆäÖØÒª¡¿£ºÏÈµ÷»ùÀà£¬Èç¹ûÎÒÊÇ¶àÓàµÄ£¬»ùÀà»á°ÑÎÒÉ±µô£¡
+            base.Awake(); // ã€æžå…¶é‡è¦ã€‘ï¼šå…ˆè°ƒåŸºç±»ï¼Œå¦‚æžœæˆ‘æ˜¯å¤šä½™çš„ï¼ŒåŸºç±»ä¼šæŠŠæˆ‘æ€æŽ‰ï¼
 
-            // ·ÀÓùÐÔ±à³Ì£ºÈç¹û»ùÀà·¢ÏÖÎÒÊÇ¶àÓàµÄ£¬ÒÑ¾­µ÷ÁË Destroy£¬ºóÐø´úÂë¾Í²»Ó¦¸ÃÔÙÖ´ÐÐÁË
-            if (this == null || Instance != this) return;
+            // é˜²å¾¡æ€§ç¼–ç¨‹ï¼šå¦‚æžœåŸºç±»å‘çŽ°æˆ‘æ˜¯å¤šä½™çš„ï¼Œå·²ç»è°ƒäº† Destroyï¼ŒåŽç»­ä»£ç å°±ä¸åº”è¯¥å†æ‰§è¡Œäº†
+            if (this == null || Instance != this)
+            {
+                return;
+            }
 
-            // Ö»ÓÐºÏ·¨µÄÕýÅÆµ¥Àý£¬²ÅÓÐ×Ê¸ñ¹ÒÔØÈ«¾ÖÃâËÀ½ðÅÆ
+            // åªæœ‰åˆæ³•çš„æ­£ç‰Œå•ä¾‹ï¼Œæ‰æœ‰èµ„æ ¼æŒ‚è½½å…¨å±€å…æ­»é‡‘ç‰Œ
             DontDestroyOnLoad(this.gameObject);
 
 #if ENABLE_LOGSAVE
             Log.InitLogSave();
 #endif
-            Log.N("[GameInstance] È«¾ÖÓÎÏ·ÊµÀýÒÑÆô¶¯£¬×¼±¸ÕÆ¿ØËùÓÐ³¡¾°£¡");
+            Log.N("[GameInstance] å…¨å±€æ¸¸æˆå®žä¾‹å·²å¯åŠ¨ï¼Œå‡†å¤‡æŽŒæŽ§æ‰€æœ‰åœºæ™¯ï¼");
         }
 
         public World CurrentWorld => World.Instance;

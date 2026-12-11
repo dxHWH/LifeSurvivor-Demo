@@ -11,7 +11,11 @@ public class RingBuffer<T>
 
     public RingBuffer(int capacity)
     {
-        if (capacity <= 0) throw new ArgumentException("Capacity must be greater than 0");
+        if (capacity <= 0)
+        {
+            throw new ArgumentException("Capacity must be greater than 0");
+        }
+
         _capacity = capacity;
         _buffer = new T[capacity];
         _head = 0;
@@ -58,7 +62,6 @@ public class RingBuffer<T>
         }
         e = _buffer[_head];
         return true;
-        
     }
 
     public int Count

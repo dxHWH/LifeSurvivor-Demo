@@ -11,21 +11,60 @@ namespace GamePlayArchitecture.Combat
     /// </summary>
     public sealed class BuffSpec
     {
-        public string Buff { get; }
-        public AttackSnapshot Attack { get; }
-        public EffectExecution Execution { get; }
-        public string Entry { get; }
-        public string Skill { get; }
-        public long Weapon { get; }
-        public IReadOnlyDictionary<string, double> Parameters { get; }
+        public string Buff
+        {
+            get;
+        }
+
+        public AttackSnapshot Attack
+        {
+            get;
+        }
+
+        public EffectExecution Execution
+        {
+            get;
+        }
+
+        public string Entry
+        {
+            get;
+        }
+
+        public string Skill
+        {
+            get;
+        }
+
+        public long Weapon
+        {
+            get;
+        }
+
+        public IReadOnlyDictionary<string, double> Parameters
+        {
+            get;
+        }
+
         public BuffSpec(string buff, AttackSnapshot attack, EffectExecution execution, string entry, string skill = null, long weapon = 0, IReadOnlyDictionary<string, double> parameters = null)
         {
-            Buff = buff; Attack = attack; Execution = execution ?? throw new ArgumentNullException(nameof(execution));
-            Entry = entry; Skill = skill; Weapon = weapon;
+            Buff = buff;
+            Attack = attack;
+            Execution = execution ?? throw new ArgumentNullException(nameof(execution));
+            Entry = entry;
+            Skill = skill;
+            Weapon = weapon;
             // 参数字典复制一次，调用方之后改动不能篡改已经准备好的效果请求。
             var copy = new Dictionary<string, double>(StringComparer.Ordinal);
-            if (parameters != null) foreach (var pair in parameters)
-            { Numbers.RequireFinite(pair.Value, pair.Key); copy.Add(pair.Key, pair.Value); }
+            if (parameters != null)
+            {
+                foreach (var pair in parameters)
+                {
+                    Numbers.RequireFinite(pair.Value, pair.Key);
+                    copy.Add(pair.Key, pair.Value);
+                }
+            }
+
             Parameters = new ReadOnlyDictionary<string, double>(copy);
         }
     }

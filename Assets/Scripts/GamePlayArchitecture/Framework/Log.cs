@@ -17,17 +17,24 @@ namespace GamePlayArchitecture
         private static string _logPath;
         private static bool _isInitialized = false;
         private static bool _deleteOldWhenRestart = true;
+
 #endif
 
 #if ENABLE_LOGSAVE
         public static void InitLogSave()
         {
             // 双重检查锁定 (Double-Check Locking) 避免不必要的锁开销
-            if (_isInitialized) return;
+            if (_isInitialized)
+            {
+                return;
+            }
 
             lock (_lock)
             {
-                if (_isInitialized) return;
+                if (_isInitialized)
+                {
+                    return;
+                }
 
                 // 【注意】Application.persistentDataPath 只能在主线程访问
                 // 如果第一次调用 Log 是在子线程，这里会报错。
@@ -36,9 +43,14 @@ namespace GamePlayArchitecture
 
                 try
                 {
-                    if (_deleteOldWhenRestart && File.Exists(_logPath)) File.Delete(_logPath);
+                    if (_deleteOldWhenRestart && File.Exists(_logPath))
+                    {
+                        File.Delete(_logPath);
+                    }
                 }
-                catch { }
+                catch
+                {
+                }
 
                 Application.quitting += Flush;
 
@@ -48,6 +60,7 @@ namespace GamePlayArchitecture
                 AppendInternal("日志系统已加载，路径：" + _logPath);
             }
         }
+
 #endif
 
         [Conditional("ENABLE_CONSOLELOG"), Conditional("ENABLE_LOGSAVE")]
@@ -88,7 +101,11 @@ namespace GamePlayArchitecture
         private static void AppendToFile(string msg)
         {
             // 初始化检查放在锁外，性能更好。InitLogSave 内部有锁。
-            if (!_isInitialized) InitLogSave();
+            if (!_isInitialized)
+            {
+                InitLogSave();
+            }
+
             AppendInternal(msg);
         }
 
@@ -120,7 +137,11 @@ namespace GamePlayArchitecture
         // 真正的写入逻辑 (必须在锁内被调用)
         private static void FlushInternal()
         {
-            if (_buffer.Length == 0) return;
+            if (_buffer.Length == 0)
+            {
+                return;
+            }
+
             try
             {
                 File.AppendAllText(_logPath, _buffer.ToString());

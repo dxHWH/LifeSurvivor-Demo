@@ -19,12 +19,18 @@ namespace LifeSurvivor
             position = default;
             // 本游戏按 XY 平面设计。透视相机或明显倾斜的相机不满足下方矩形计算的前提。
             if (camera == null || !camera.orthographic || margin <= 0f
-                || Mathf.Abs(camera.transform.forward.z) < 0.9999f) return false;
+                || Mathf.Abs(camera.transform.forward.z) < 0.9999f)
+            {
+                return false;
+            }
 
             // ViewportToWorldPoint 的第三项是沿摄像机前方的距离，不是世界坐标 Z。
             // 由 cameraZ + forwardZ * depth = planeZ 解出 depth；同时兼容朝 +Z 和 -Z 观察。
             float depth = (planeZ - camera.transform.position.z) / camera.transform.forward.z;
-            if (depth <= camera.nearClipPlane || depth >= camera.farClipPlane) return false;
+            if (depth <= camera.nearClipPlane || depth >= camera.farClipPlane)
+            {
+                return false;
+            }
 
             // 视口 (0.5, 0.5) 是画面中心。正交 Size 是可见半高，半宽 = 半高 × 宽高比。
             // 给半宽、半高都加 margin，得到围绕整个画面的外扩矩形。
@@ -38,13 +44,21 @@ namespace LifeSurvivor
             // 从左上角顺时针沿“上 → 右 → 下 → 左”走 distance；每越过一条边就扣掉边长。
             // 下方 else-if 会修改 distance，最后一条边使用的是扣掉前两边后的剩余距离。
             if (distance < 2f * halfWidth)
+            {
                 local = new Vector2(-halfWidth + distance, halfHeight);
+            }
             else if ((distance -= 2f * halfWidth) < 2f * halfHeight)
+            {
                 local = new Vector2(halfWidth, halfHeight - distance);
+            }
             else if ((distance -= 2f * halfHeight) < 2f * halfWidth)
+            {
                 local = new Vector2(halfWidth - distance, -halfHeight);
+            }
             else
+            {
                 local = new Vector2(-halfWidth, -halfHeight + distance - 2f * halfWidth);
+            }
 
             // local 是摄像机右、上方向的偏移；用其方向向量转回世界坐标，支持镜头绕 Z 旋转。
             position = center + camera.transform.right * local.x + camera.transform.up * local.y;

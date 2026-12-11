@@ -15,6 +15,11 @@ namespace LifeSurvivor
         public readonly EnemyKind Kind;
 
         public EnemyDeath(DamageResult result, Vector3 position, string dropTableId, EnemyKind kind = EnemyKind.Normal)
-        { Result = result; Position = position; DropTableId = dropTableId; Kind = kind; }
+        {
+            Result = result;
+            Position = position;
+            DropTableId = dropTableId;
+            Kind = kind;
+        }
     }
 }

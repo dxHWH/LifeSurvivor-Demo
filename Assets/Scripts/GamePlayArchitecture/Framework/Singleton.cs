@@ -4,11 +4,12 @@ using UnityEngine;
 namespace GamePlayArchitecture
 {
     //创建两种类型的单例模板
-    
+
     //纯C# 单例，无需挂载到GO上
     public class Singleton<T> where T : new()       //质检门，传进来的类型 T，必须拥有一个公开的、无参数的构造函数（也就是说，必须能被 new 出来）。
     {
         private static T _instance;                 //T类型的唯一实例，以static实现类变量
+
         public static T Instance => _instance ??= new T(); //需要开一个公开的（public）窗口。因为我们要拿的是静态的实体，所以这个窗口也必须是静态的（static）。
         //语法糖，与下列没区别
         /*public static T Instance
@@ -25,11 +26,8 @@ namespace GamePlayArchitecture
            _instance = new T();
         }
         return _instance;*/
-
-
     }
 
-    
     //Unity单例，必须集成自MoniBehavior
     public class MonoSingleton<T> : MonoBehaviour where T : MonoBehaviour //安检门 类型 T，它自己也必须继承自 MonoBehaviour。
     {
@@ -42,12 +40,11 @@ namespace GamePlayArchitecture
         // --- 处理场景预挂载单例的防重 ---
         protected virtual void Awake()
         {
-
             if (_instance == null)
             {
                 _instance = this as T;
             }
-    
+
             else if (_instance != this)
             {
                 Destroy(gameObject);
@@ -93,6 +90,4 @@ namespace GamePlayArchitecture
             _isApplicationQuitting = true;
         }
     }
-
 }
-

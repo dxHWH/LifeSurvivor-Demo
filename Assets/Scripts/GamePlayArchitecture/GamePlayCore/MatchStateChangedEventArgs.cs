@@ -5,7 +5,7 @@ using GamePlayArchitecture;
 namespace GamePlayArchitecture
 {
     /// <summary>
-    /// µ±±ÈÈü½×¶Î·¢Éú±ä»¯Ê±£¬ÓÉ GameState Å×³öµÄÈ«¾ÖÊÂ¼ş
+    /// å½“æ¯”èµ›é˜¶æ®µå‘ç”Ÿå˜åŒ–æ—¶ï¼Œç”± GameState æŠ›å‡ºçš„å…¨å±€äº‹ä»¶
     /// </summary>
     public class MatchStateChangedEventArgs : AbstractEventArgs
     {
@@ -14,7 +14,7 @@ namespace GamePlayArchitecture
 
         public MatchStateChangedEventArgs()
         {
-            // ½×¶ÎÇĞ»»ÊÇ¼«ÆäºËĞÄµÄÂß¼­£¬ÓÅÏÈ¼¶ÉèÎª×î¸ß (Logic = 0)
+            // é˜¶æ®µåˆ‡æ¢æ˜¯æå…¶æ ¸å¿ƒçš„é€»è¾‘ï¼Œä¼˜å…ˆçº§è®¾ä¸ºæœ€é«˜ (Logic = 0)
             Priority = Priority.Logic;
         }
     }

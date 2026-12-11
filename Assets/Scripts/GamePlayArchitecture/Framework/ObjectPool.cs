@@ -23,13 +23,20 @@ namespace GamePlayArchitecture
         internal readonly ObjectPool<T> Owner;
 
         /// <summary>池内槽位索引；同一个索引可以先后服务于多次借出。</summary>
-        public int Index { get; }
+        public int Index
+        {
+            get;
+        }
 
         /// <summary>该槽位的借出代次，每次借出递增，用于拒绝“归还后又借出”的旧票据。</summary>
-        public ulong Generation { get; }
+        public ulong Generation
+        {
+            get;
+        }
 
         /// <summary>默认值没有所属池且代次为零，因此不会误指向有效对象。</summary>
         public static PoolObject<T> Invalid => default;
+
         public bool IsValid => Owner != null && Owner.IsValid(this);
 
         /// <summary>仅在租约仍有效时返回对象，否则返回 null；原始对象引用本身不具备租约校验能力。</summary>
@@ -37,6 +44,7 @@ namespace GamePlayArchitecture
 
         // 保留旧调用代码的字段名称，但改为只读属性，禁止调用者伪造或修改租约。
         public T elem => Value;
+
         public int index => Index;
 
         internal PoolObject(ObjectPool<T> owner, int index, ulong generation)
@@ -56,7 +64,13 @@ namespace GamePlayArchitecture
     {
         // 空闲 → 借出回调中 → 使用中 → 归还回调中 → 空闲。
         // 只有 InUse 接受访问与归还，过渡状态用于阻止回调重入时重复归还同一对象。
-        private enum EntryState { Available, Acquiring, InUse, Releasing }
+        private enum EntryState
+        {
+            Available,
+            Acquiring,
+            InUse,
+            Releasing
+        }
 
         // 数组连续存储的是槽位元数据与对象引用，T 实例本身仍是独立的引用类型对象。
         private struct Entry
@@ -87,6 +101,7 @@ namespace GamePlayArchitecture
 
         /// <summary>可借出的空闲槽位数；其中被丢弃过实例的槽位会在下次借出时重新创建实例。</summary>
         public int CountInactive => _available.Count;
+
         public bool IsDisposed => _disposed;
 
         /// <summary>创建并预热对象池；初始容量为零时，第一次借出才扩容。</summary>
@@ -97,13 +112,23 @@ namespace GamePlayArchitecture
         public ObjectPool(int initialCapacity, Func<T> factory = null,
             Action<T> onDestroy = null, int maxCapacity = int.MaxValue)
         {
-            if (initialCapacity < 0) throw new ArgumentOutOfRangeException(nameof(initialCapacity));
+            if (initialCapacity < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(initialCapacity));
+            }
+
             if (maxCapacity < 1 || initialCapacity > maxCapacity)
+            {
                 throw new ArgumentOutOfRangeException(nameof(maxCapacity));
+            }
+
             _factory = factory ?? (() => Activator.CreateInstance<T>());
             _onDestroy = onDestroy;
             _maxCapacity = maxCapacity;
-            if (initialCapacity > 0) Grow(initialCapacity);
+            if (initialCapacity > 0)
+            {
+                Grow(initialCapacity);
+            }
         }
 
         /// <summary>
@@ -116,7 +141,10 @@ namespace GamePlayArchitecture
             ThrowIfUnavailable();
             if (_available.Count == 0)
             {
-                if (Capacity == _maxCapacity) return false;
+                if (Capacity == _maxCapacity)
+                {
+                    return false;
+                }
                 // 从零容量也能增长；使用 long 计算翻倍，避免 int 乘法溢出。
                 int nextCapacity = (int)Math.Min(_maxCapacity, Math.Max(1L, (long)Capacity * 2));
                 Grow(nextCapacity);
@@ -138,8 +166,14 @@ namespace GamePlayArchitecture
                     _entries[index].Value = value;
                 }
                 ++_callbackDepth;
-                try { _entries[index].Value.OnSpawn(); }
-                finally { --_callbackDepth; }
+                try
+                {
+                    _entries[index].Value.OnSpawn();
+                }
+                finally
+                {
+                    --_callbackDepth;
+                }
 
                 // 回调可能借出其他对象并触发扩容，所以回调后必须重新按索引访问当前数组。
                 _entries[index].State = EntryState.InUse;
@@ -175,7 +209,11 @@ namespace GamePlayArchitecture
         /// </summary>
         public bool Recycle(ref PoolObject<T> obj)
         {
-            if (_growing || !IsValid(obj)) return false;
+            if (_growing || !IsValid(obj))
+            {
+                return false;
+            }
+
             PoolObject<T> lease = obj;
             obj = default;
             return Recycle(lease);
@@ -184,15 +222,25 @@ namespace GamePlayArchitecture
         /// <summary>按值归还租约；无效租约返回 false，OnRecycle 失败时丢弃实例并抛出异常。</summary>
         public bool Recycle(PoolObject<T> obj)
         {
-            if (_growing || !IsValid(obj)) return false;
+            if (_growing || !IsValid(obj))
+            {
+                return false;
+            }
+
             int index = obj.Index;
             // 先让所有租约副本失效，再调用用户代码，防止 OnRecycle 重入归还同一槽位。
             _entries[index].State = EntryState.Releasing;
             try
             {
                 ++_callbackDepth;
-                try { _entries[index].Value.OnRecycle(); }
-                finally { --_callbackDepth; }
+                try
+                {
+                    _entries[index].Value.OnRecycle();
+                }
+                finally
+                {
+                    --_callbackDepth;
+                }
             }
             catch (Exception error)
             {
@@ -206,7 +254,11 @@ namespace GamePlayArchitecture
         /// <summary>跳过 OnRecycle，永久销毁异常实例并清空租约；保留空槽位供下次借出时重建实例。</summary>
         public bool Discard(ref PoolObject<T> obj)
         {
-            if (_growing || !IsValid(obj)) return false;
+            if (_growing || !IsValid(obj))
+            {
+                return false;
+            }
+
             PoolObject<T> lease = obj;
             obj = default;
             return Discard(lease);
@@ -215,13 +267,23 @@ namespace GamePlayArchitecture
         /// <summary>按值丢弃实例；销毁回调即使抛出异常，空槽位仍会归还，原租约保持失效。</summary>
         public bool Discard(PoolObject<T> obj)
         {
-            if (_growing || !IsValid(obj)) return false;
+            if (_growing || !IsValid(obj))
+            {
+                return false;
+            }
+
             int index = obj.Index;
             _entries[index].State = EntryState.Releasing;
             T value = _entries[index].Value;
             _entries[index].Value = null;
-            try { DestroyInstance(value); }
-            finally { ReturnSlot(index); }
+            try
+            {
+                DestroyInstance(value);
+            }
+            finally
+            {
+                ReturnSlot(index);
+            }
             return true;
         }
 
@@ -229,8 +291,14 @@ namespace GamePlayArchitecture
         private T CreateInstance()
         {
             ++_callbackDepth;
-            try { return _factory() ?? throw new InvalidOperationException("Pool factory returned null."); }
-            finally { --_callbackDepth; }
+            try
+            {
+                return _factory() ?? throw new InvalidOperationException("Pool factory returned null.");
+            }
+            finally
+            {
+                --_callbackDepth;
+            }
         }
 
         // 只在本轮回调和清理结束后归还索引，确保同一槽位不会提前被再次借出。
@@ -247,9 +315,18 @@ namespace GamePlayArchitecture
             T value = _entries[index].Value;
             _entries[index].Value = null;
             _entries[index].State = EntryState.Releasing;
-            try { DestroyInstance(value); }
-            catch (Exception cleanupError) { throw new AggregateException(error, cleanupError); }
-            finally { ReturnSlot(index); }
+            try
+            {
+                DestroyInstance(value);
+            }
+            catch (Exception cleanupError)
+            {
+                throw new AggregateException(error, cleanupError);
+            }
+            finally
+            {
+                ReturnSlot(index);
+            }
         }
 
         /// <summary>先完整构建新存储，再一次提交；工厂失败时保持旧数组和空闲栈不变。</summary>
@@ -264,14 +341,24 @@ namespace GamePlayArchitecture
                 // 复制槽位元数据和已有对象引用，不复制对象本身，也不改变已有租约的索引。
                 Array.Copy(_entries, expanded, oldCapacity);
                 for (; created < newCapacity; ++created)
+                {
                     expanded[created].Value = CreateInstance();
+                }
 
                 // 全部工厂调用成功后才构建并发布新空闲栈，防止栈中出现旧数组尚未拥有的索引。
                 int[] oldIndices = _available.ToArray();
                 var available = new Stack<int>(newCapacity);
                 // ToArray 按栈顶到栈底输出，反向压入以保留原有空闲槽位的借出顺序。
-                for (int i = oldIndices.Length - 1; i >= 0; --i) available.Push(oldIndices[i]);
-                for (int i = oldCapacity; i < newCapacity; ++i) available.Push(i);
+                for (int i = oldIndices.Length - 1; i >= 0; --i)
+                {
+                    available.Push(oldIndices[i]);
+                }
+
+                for (int i = oldCapacity; i < newCapacity; ++i)
+                {
+                    available.Push(i);
+                }
+
                 _entries = expanded;
                 _available = available;
             }
@@ -281,36 +368,73 @@ namespace GamePlayArchitecture
                 List<Exception> errors = null;
                 for (int i = oldCapacity; i < created; ++i)
                 {
-                    try { DestroyInstance(expanded[i].Value); }
+                    try
+                    {
+                        DestroyInstance(expanded[i].Value);
+                    }
                     catch (Exception cleanupError)
                     {
-                        if (errors == null) errors = new List<Exception> { error };
+                        if (errors == null)
+                        {
+                            errors = new List<Exception>
+                            {
+                                error
+                            };
+                        }
+
                         errors.Add(cleanupError);
                     }
                 }
-                if (errors != null) throw new AggregateException(errors);
+                if (errors != null)
+                {
+                    throw new AggregateException(errors);
+                }
+
                 throw;
             }
-            finally { _growing = false; }
+            finally
+            {
+                _growing = false;
+            }
         }
 
         // 普通对象池不依赖 Unity；GameObject 的实际销毁由 ActorPool 提供的回调负责。
         private void DestroyInstance(T value)
         {
-            if (value == null) return;
+            if (value == null)
+            {
+                return;
+            }
+
             ++_callbackDepth;
             try
             {
-                if (_onDestroy != null) _onDestroy(value);
-                else if (value is IDisposable disposable) disposable.Dispose();
+                if (_onDestroy != null)
+                {
+                    _onDestroy(value);
+                }
+                else if (value is IDisposable disposable)
+                {
+                    disposable.Dispose();
+                }
             }
-            finally { --_callbackDepth; }
+            finally
+            {
+                --_callbackDepth;
+            }
         }
 
         private void ThrowIfUnavailable()
         {
-            if (_disposed) throw new ObjectDisposedException(GetType().Name);
-            if (_growing) throw new InvalidOperationException("Cannot acquire while the pool factory is expanding storage.");
+            if (_disposed)
+            {
+                throw new ObjectDisposedException(GetType().Name);
+            }
+
+            if (_growing)
+            {
+                throw new InvalidOperationException("Cannot acquire while the pool factory is expanding storage.");
+            }
         }
 
         /// <summary>
@@ -319,9 +443,15 @@ namespace GamePlayArchitecture
         /// </summary>
         public void Dispose()
         {
-            if (_disposed) return;
+            if (_disposed)
+            {
+                return;
+            }
+
             if (_callbackDepth != 0 || _growing)
+            {
                 throw new InvalidOperationException("Cannot dispose a pool from one of its callbacks.");
+            }
             // 先关闭池并移走存储，再逐个执行销毁回调，回调无法继续借用正在销毁的对象。
             _disposed = true;
             Entry[] entries = _entries;
@@ -331,15 +461,24 @@ namespace GamePlayArchitecture
             List<Exception> errors = null;
             foreach (Entry entry in entries)
             {
-                try { DestroyInstance(entry.Value); }
+                try
+                {
+                    DestroyInstance(entry.Value);
+                }
                 catch (Exception error)
                 {
-                    if (errors == null) errors = new List<Exception>();
+                    if (errors == null)
+                    {
+                        errors = new List<Exception>();
+                    }
+
                     errors.Add(error);
                 }
             }
-            if (errors != null) throw new AggregateException(errors);
+            if (errors != null)
+            {
+                throw new AggregateException(errors);
+            }
         }
     }
 }
-

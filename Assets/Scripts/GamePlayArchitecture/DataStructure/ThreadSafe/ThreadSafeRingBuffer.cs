@@ -13,7 +13,11 @@ namespace GamePlayArchitecture
 
         public ThreadSafeRingBuffer(int capacity)
         {
-            if (capacity <= 0) throw new ArgumentException("Capacity must be greater than 0");
+            if (capacity <= 0)
+            {
+                throw new ArgumentException("Capacity must be greater than 0");
+            }
+
             _capacity = capacity;
             _buffer = new T[capacity];
             _head = 0;
@@ -27,7 +31,7 @@ namespace GamePlayArchitecture
             {
                 if (_size >= _capacity)
                 {
-                    return false; 
+                    return false;
                 }
                 _buffer[_tail++] = e;
                 _tail %= _capacity;
@@ -38,7 +42,7 @@ namespace GamePlayArchitecture
 
         public bool TryDequeue(out T e)
         {
-            lock(_lockObject)
+            lock (_lockObject)
             {
                 if (_size == 0)
                 {
@@ -59,7 +63,7 @@ namespace GamePlayArchitecture
 
         public bool TryPeek(out T e)
         {
-            lock(_lockObject)
+            lock (_lockObject)
             {
                 if (_size == 0)
                 {
@@ -75,7 +79,7 @@ namespace GamePlayArchitecture
         {
             get
             {
-                lock(_lockObject)
+                lock (_lockObject)
                 {
                     return _size;
                 }

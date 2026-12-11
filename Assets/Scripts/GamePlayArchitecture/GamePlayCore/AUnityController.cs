@@ -4,7 +4,11 @@ using UnityEngine.InputSystem;
 namespace GamePlayArchitecture
 {
     /// <summary>把二维操作方向映射到世界平面；不决定角色使用哪种移动方式。</summary>
-    public enum MovementInputPlane { XZ, XY }
+    public enum MovementInputPlane
+    {
+        XZ,
+        XY
+    }
 
     /// <summary>
     /// 采集输入并向 Pawn 提交移动意图，不直接修改 Transform 或刚体。
@@ -15,8 +19,9 @@ namespace GamePlayArchitecture
     {
         [SerializeField, Tooltip("可选：实现 IMovementInputSource 的组件。留空使用同物体的默认输入源。")]
         private MonoBehaviour _inputSourceComponent;
-        // 通用框架默认 XZ；LifeSurvivor 在 TopDownGameMode.StartPlay 中明确改为 XY。
-        [SerializeField] private MovementInputPlane _inputPlane = MovementInputPlane.XZ;
+        // 通用框架默认 XZ；LifeSurvivor 在 ATopDownGameMode.StartPlay 中明确改为 XY。
+        [SerializeField]
+        private MovementInputPlane _inputPlane = MovementInputPlane.XZ;
 
         // 输入优先级：运行时注入 → Inspector 指定组件 → 同物体的默认 Unity 输入源。
         private IMovementInputSource _runtimeInputSource;
@@ -34,7 +39,11 @@ namespace GamePlayArchitecture
             get => _inputPlane;
             set
             {
-                if (_inputPlane == value) return;
+                if (_inputPlane == value)
+                {
+                    return;
+                }
+
                 StopSimulation();
                 _inputPlane = value;
                 ++_inputRevision;
@@ -79,11 +88,17 @@ namespace GamePlayArchitecture
 
         private void EnsureDefaultInputSource()
         {
-            if (_defaultInputSource != null) return;
+            if (_defaultInputSource != null)
+            {
+                return;
+            }
+
             _defaultInputSource = GetComponent<UnityMovementInputSource>();
             // 已有 prefab 不会因为新增 RequireComponent 自动补组件，保留迁移兜底。
             if (_defaultInputSource == null)
+            {
                 _defaultInputSource = gameObject.AddComponent<UnityMovementInputSource>();
+            }
         }
 
         /// <summary>
@@ -101,12 +116,21 @@ namespace GamePlayArchitecture
         /// <summary>只监听当前 Unity 输入源的失效事件；切换、停用和销毁时解除旧订阅。</summary>
         private void ObserveInputSource(UnityMovementInputSource source)
         {
-            if (ReferenceEquals(_observedInputSource, source)) return;
+            if (ReferenceEquals(_observedInputSource, source))
+            {
+                return;
+            }
+
             if (!ReferenceEquals(_observedInputSource, null))
+            {
                 _observedInputSource.InputInvalidated -= OnInputInvalidated;
+            }
+
             _observedInputSource = source;
             if (_observedInputSource != null)
+            {
                 _observedInputSource.InputInvalidated += OnInputInvalidated;
+            }
         }
 
         /// <summary>输入源被停用、销毁或切换 Action 时，立即废弃旧样本并停止身体。</summary>
@@ -119,18 +143,36 @@ namespace GamePlayArchitecture
         /// <summary>只解析来源，不接管来源生命周期；明确配置的错误来源也不静默替换为其他输入。</summary>
         private IMovementInputSource ResolveInputSource()
         {
-            if (_runtimeInputSource != null) return _runtimeInputSource;
+            if (_runtimeInputSource != null)
+            {
+                return _runtimeInputSource;
+            }
+
             if (!ReferenceEquals(_inputSourceComponent, null))
+            {
                 return _inputSourceComponent as IMovementInputSource;
+            }
+
             return _defaultInputSource;
         }
 
         private static bool IsSourceAvailable(IMovementInputSource source)
         {
-            if (source == null) return false;
+            if (source == null)
+            {
+                return false;
+            }
             // interface 引用不会使用 Unity 的特殊判空，必须额外识别已销毁组件。
-            if (source is Object unityObject && unityObject == null) return false;
-            if (source is Behaviour behaviour && !behaviour.isActiveAndEnabled) return false;
+            if (source is Object unityObject && unityObject == null)
+            {
+                return false;
+            }
+
+            if (source is Behaviour behaviour && !behaviour.isActiveAndEnabled)
+            {
+                return false;
+            }
+
             return !(source is UnityMovementInputSource unitySource) || unitySource.IsInputAvailable;
         }
 
@@ -140,7 +182,11 @@ namespace GamePlayArchitecture
         /// </summary>
         public override void Tick(float deltaTime)
         {
-            if (ControlledPawn == null) return;
+            if (ControlledPawn == null)
+            {
+                return;
+            }
+
             ObserveInputSource(isActiveAndEnabled ? MovementInputSource as UnityMovementInputSource : null);
             if (!CanSubmitMovement)
             {
@@ -152,7 +198,10 @@ namespace GamePlayArchitecture
             var source = MovementInputSource;
             uint revision = _inputRevision;
             Vector2 input;
-            try { input = source.ReadMovement(); }
+            try
+            {
+                input = source.ReadMovement();
+            }
             catch
             {
                 // 输入源异常时也不能让上一帧指令继续驱动角色。
@@ -161,7 +210,11 @@ namespace GamePlayArchitecture
             }
             // 自定义源可在读取中更换输入源、切换平面或触发夺舍，旧采样不能作用于新的目标。
             if (revision != _inputRevision || !ReferenceEquals(source, MovementInputSource) ||
-                !ReferenceEquals(pawn, ControlledPawn)) return;
+                !ReferenceEquals(pawn, ControlledPawn))
+            {
+                return;
+            }
+
             if (!CanSubmitMovement)
             {
                 StopSimulation();
@@ -184,4 +237,3 @@ namespace GamePlayArchitecture
         }
     }
 }
-

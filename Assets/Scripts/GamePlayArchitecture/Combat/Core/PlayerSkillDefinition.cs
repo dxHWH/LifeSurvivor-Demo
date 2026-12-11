@@ -7,18 +7,33 @@ namespace GamePlayArchitecture.Combat
     [Serializable]
     public sealed class PlayerSkillDefinition : Definition
     {
-        public string DodgeSkill, DodgeInvulnerabilityBuff, GrenadeSkill;
+        public string DodgeSkill;
+        public string DodgeInvulnerabilityBuff;
+        public string GrenadeSkill;
         // 距离为世界单位；闪避时长唯一取自 DodgeSkill.RecoverySeconds。
         public double DodgeDistance;
-        public int GrenadeInitial, GrenadeCapacity, GrenadePoolCapacity;
-        public double GrenadeRange, GrenadeFlightSeconds, GrenadeFuseSeconds, GrenadeBlastVisualSeconds;
+        public int GrenadeInitial;
+        public int GrenadeCapacity;
+        public int GrenadePoolCapacity;
+        public double GrenadeRange;
+        public double GrenadeFlightSeconds;
+        public double GrenadeFuseSeconds;
+        public double GrenadeBlastVisualSeconds;
+
         public override Definition Copy() => (PlayerSkillDefinition)MemberwiseClone();
 
         internal void Validate(Dictionary<string, Definition> definitions, List<string> errors)
         {
-            void Need(bool ok, string field) { if (!ok) errors.Add(Id + "." + field + ": invalid player skill configuration"); }
+            void Need(bool ok, string field)
+            {
+                if (!ok)
+                {
+                    errors.Add(Id + "." + field + ": invalid player skill configuration");
+                }
+            }
             SkillDefinition Skill(string id) => id != null && definitions.TryGetValue(id, out var value) ? value as SkillDefinition : null;
-            var dodge = Skill(DodgeSkill); var grenade = Skill(GrenadeSkill);
+            var dodge = Skill(DodgeSkill);
+            var grenade = Skill(GrenadeSkill);
             Need(dodge != null && dodge.TargetPolicy == AbilityTargetPolicy.Self && dodge.WindupSeconds == 0 &&
                 dodge.RecoverySeconds > 0 && dodge.CooldownSeconds >= dodge.RecoverySeconds &&
                 string.IsNullOrEmpty(dodge.ReleaseEvent) && dodge.Entries.Length == 0, "DodgeSkill");

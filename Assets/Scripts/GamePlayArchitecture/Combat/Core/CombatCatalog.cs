@@ -8,7 +8,11 @@ namespace GamePlayArchitecture.Combat
     public sealed class ConfigurationException : Exception
     {
         public readonly IReadOnlyList<string> Errors;
-        public ConfigurationException(IReadOnlyList<string> errors) : base(string.Join("\n", errors)) { Errors = errors; }
+
+        public ConfigurationException(IReadOnlyList<string> errors) : base(string.Join("\n", errors))
+        {
+            Errors = errors;
+        }
     }
 
     /// <summary>SO 直接编辑、CSV 预检、运行实例都经过同一校验器。失败时不能创建半有效 Catalog。</summary>
@@ -16,24 +20,44 @@ namespace GamePlayArchitecture.Combat
     {
         private readonly Dictionary<string, Definition> _definitions;
         private readonly Dictionary<StatRole, StatDefinition> _roles;
-        public RulesDefinition Rules { get; }
-        public GameplayTagRegistry Tags { get; }
+
+        public RulesDefinition Rules
+        {
+            get;
+        }
+
+        public GameplayTagRegistry Tags
+        {
+            get;
+        }
+
         public CombatCatalog(IEnumerable<Definition> definitions)
         {
             var input = definitions.ToArray();
             var errors = Validate(input);
-            if (errors.Count != 0) throw new ConfigurationException(errors);
+            if (errors.Count != 0)
+            {
+                throw new ConfigurationException(errors);
+            }
+
             _definitions = input.Select(x => x.Copy()).ToDictionary(x => x.Id, StringComparer.Ordinal);
             _roles = _definitions.Values.OfType<StatDefinition>().Where(x => x.Role != StatRole.Custom).ToDictionary(x => x.Role);
             Rules = _definitions.Values.OfType<RulesDefinition>().Single();
             Tags = new GameplayTagRegistry(All<TagDefinition>());
         }
+
         public T Get<T>(string id) where T : Definition
         {
-            if (id != null && _definitions.TryGetValue(id, out var item) && item is T typed) return typed;
+            if (id != null && _definitions.TryGetValue(id, out var item) && item is T typed)
+            {
+                return typed;
+            }
+
             throw new InvalidOperationException("Missing " + typeof(T).Name + ": " + id);
         }
+
         public StatDefinition Stat(StatRole role) => _roles[role];
+
         public IEnumerable<T> All<T>() where T : Definition => _definitions.Values.OfType<T>();
 
         public static List<string> Validate(IEnumerable<Definition> definitions)
@@ -43,17 +67,40 @@ namespace GamePlayArchitecture.Combat
             var byId = new Dictionary<string, Definition>(StringComparer.Ordinal);
             foreach (var item in items)
             {
-                if (item == null) { errors.Add("<null>: definition is missing"); continue; }
+                if (item == null)
+                {
+                    errors.Add("<null>: definition is missing");
+                    continue;
+                }
                 if (string.IsNullOrWhiteSpace(item.Id) || item.Id.Any(c => !(char.IsLetterOrDigit(c) || c == '_' || c == '-' || c == '.')))
+                {
                     errors.Add(item.Id + ".Id: use a stable ID containing letters, digits, '_', '-' or '.'");
-                else if (byId.ContainsKey(item.Id)) errors.Add(item.Id + ".Id: duplicate ID");
-                else byId.Add(item.Id, item);
+                }
+                else if (byId.ContainsKey(item.Id))
+                {
+                    errors.Add(item.Id + ".Id: duplicate ID");
+                }
+                else
+                {
+                    byId.Add(item.Id, item);
+                }
+
                 ValidateFields(item, item.Id ?? "<empty>", errors);
             }
             // 先完成结构检查，避免缺失数组引发异常、掩盖有用的字段诊断。
-            if (errors.Count != 0) return errors;
+            if (errors.Count != 0)
+            {
+                return errors;
+            }
+
             ValidateAbilitiesAndTags(items, byId, errors);
-            Action<string, string, bool, string> need = (id, field, ok, reason) => { if (!ok) errors.Add(id + "." + field + ": " + reason); };
+            Action<string, string, bool, string> need = (id, field, ok, reason) =>
+{
+    if (!ok)
+    {
+        errors.Add(id + "." + field + ": " + reason);
+    }
+};
             Func<string, Type, bool> exists = (id, type) => id != null && byId.TryGetValue(id, out var value) && type.IsInstanceOfType(value);
             var roles = new Dictionary<StatRole, StatDefinition>();
             foreach (var stat in items.OfType<StatDefinition>())
@@ -64,16 +111,35 @@ namespace GamePlayArchitecture.Combat
                     roles[stat.Role] = stat;
                 }
                 need(stat.Id, "Maximum", !stat.HasMinimum || !stat.HasMaximum || stat.Minimum <= stat.Maximum, "maximum is below minimum");
-                if (stat.Role == StatRole.MaxHealth) need(stat.Id, "Minimum", stat.HasMinimum && stat.Minimum > 0, "health must have a positive minimum");
+                if (stat.Role == StatRole.MaxHealth)
+                {
+                    need(stat.Id, "Minimum", stat.HasMinimum && stat.Minimum > 0, "health must have a positive minimum");
+                }
+
                 if (stat.Role == StatRole.CritChance)
                 {
                     need(stat.Id, "Minimum", stat.HasMinimum && stat.Minimum >= 0, "probability minimum must be >= 0");
                     need(stat.Id, "Maximum", stat.HasMaximum && stat.Maximum <= 1, "probability maximum must be <= 1");
                     need(stat.Id, "AllowPercent", !stat.AllowPercent, "crit chance uses flat percentage points");
                 }
-                if (stat.Role == StatRole.CritMultiplier) need(stat.Id, "Minimum", stat.HasMinimum && stat.Minimum >= 1, "critical multiplier minimum must be >= 1");
-                if (new[] { StatRole.Defense, StatRole.Attack, StatRole.AttackFrequency, StatRole.ExtraPierce, StatRole.MoveSpeed, StatRole.PickupRadius }.Contains(stat.Role))
+                if (stat.Role == StatRole.CritMultiplier)
+                {
+                    need(stat.Id, "Minimum", stat.HasMinimum && stat.Minimum >= 1, "critical multiplier minimum must be >= 1");
+                }
+
+                if (new[]
+                {
+                    StatRole.Defense,
+                    StatRole.Attack,
+                    StatRole.AttackFrequency,
+                    StatRole.ExtraPierce,
+                    StatRole.MoveSpeed,
+                    StatRole.PickupRadius
+                }.Contains(stat.Role))
+                {
                     need(stat.Id, "Minimum", stat.HasMinimum && stat.Minimum >= 0, "this algorithm requires a nonnegative minimum");
+                }
+
                 if (stat.Role == StatRole.ProjectileCount || stat.Role == StatRole.ExtraPierce)
                 {
                     need(stat.Id, "Rounding", stat.Rounding == RoundingPolicy.Floor, "counts require floor rounding");
@@ -81,10 +147,18 @@ namespace GamePlayArchitecture.Combat
                     need(stat.Id, "Maximum", !stat.HasMaximum || (stat.Maximum <= int.MaxValue - 1 && stat.Maximum == Math.Floor(stat.Maximum)), "count maximum must fit int");
                 }
                 if (stat.Role == StatRole.Range || stat.Role == StatRole.ProjectileSpeed)
+                {
                     need(stat.Id, "Minimum", stat.HasMinimum && stat.Minimum > 0, "delivery requires a positive minimum");
+                }
             }
             foreach (StatRole role in Enum.GetValues(typeof(StatRole)))
-                if (role != StatRole.Custom) need("catalog", "Stats", roles.ContainsKey(role), "missing role " + role);
+            {
+                if (role != StatRole.Custom)
+                {
+                    need("catalog", "Stats", roles.ContainsKey(role), "missing role " + role);
+                }
+            }
+
             var rules = items.OfType<RulesDefinition>().ToArray();
             need("catalog", "Rules", rules.Length == 1, "exactly one rules definition is required");
             foreach (var rule in rules)
@@ -95,24 +169,35 @@ namespace GamePlayArchitecture.Combat
                 need(rule.Id, "ProjectilePoolCapacity", rule.ProjectilePoolCapacity > 0 && rule.ProjectilePoolInitial >= 0 && rule.ProjectilePoolInitial <= rule.ProjectilePoolCapacity, "invalid projectile pool capacities");
                 var pairs = new HashSet<string>();
                 foreach (var pair in rule.HostilePairs)
+                {
                     need(rule.Id, "HostilePairs", !string.IsNullOrWhiteSpace(pair.Attacker) && !string.IsNullOrWhiteSpace(pair.Target) && pairs.Add(pair.Attacker + "\n" + pair.Target), "invalid or duplicate faction pair");
+                }
             }
             foreach (var item in items)
             {
                 // 所有 ID 建表后再运行项目扩展，保证跨定义引用也能正常校验。
                 bool handled = false;
                 ValidateProjectDefinition(item, byId, errors, ref handled);
-                if (handled) continue;
+                if (handled)
+                {
+                    continue;
+                }
+
                 if (item is CharacterDefinition character)
                 {
                     need(item.Id, "Faction", !string.IsNullOrWhiteSpace(character.Faction), "required");
                     ValidateBases(item.Id, character.Stats, byId, errors);
                     foreach (var role in roles.Values)
+                    {
                         need(item.Id, "Stats", character.Stats.Any(x => x.Stat == role.Id), "missing base " + role.Id);
+                    }
+
                     need(item.Id, "InitialHealthFraction", character.InitialHealthFraction > 0 && character.InitialHealthFraction <= 1, "fraction must be in (0,1]");
                     need(item.Id, "BaseReduction", character.BaseReduction >= 0 && rules.Length == 1 && character.BaseReduction <= rules[0].ReductionCap, "invalid base reduction");
                     if (!string.IsNullOrEmpty(character.HurtInvulnerabilityBuff))
+                    {
                         need(item.Id, "HurtInvulnerabilityBuff", exists(character.HurtInvulnerabilityBuff, typeof(BuffDefinition)) && ((BuffDefinition)byId[character.HurtInvulnerabilityBuff]).Invulnerable, "must reference an invulnerability Buff");
+                    }
                 }
                 else if (item is WeaponDefinition weapon)
                 {
@@ -180,7 +265,10 @@ namespace GamePlayArchitecture.Combat
                             bool valid = entry.DependsOn != null && entries.TryGetValue(entry.DependsOn, out previous) && previous.Trigger == entry.Trigger && previous.Target == entry.Target && exists(previous.Buff, typeof(BuffDefinition)) && ((BuffDefinition)byId[previous.Buff]).Lifetime == BuffLifetime.Instant && ((BuffDefinition)byId[previous.Buff]).Operations.Any(x => x.Action == BuffAction.Damage);
                             need(item.Id, "Entries.DependsOn", valid, "must reference an earlier instant damage entry for the same trigger and target");
                         }
-                        if (!string.IsNullOrEmpty(entry.Id)) entries[entry.Id] = entry;
+                        if (!string.IsNullOrEmpty(entry.Id))
+                        {
+                            entries[entry.Id] = entry;
+                        }
                     }
                 }
                 else if (item is GrowthDefinition growth)
@@ -206,7 +294,10 @@ namespace GamePlayArchitecture.Combat
                         }
                     }
                 }
-                else if (!(item is StatDefinition) && !(item is RulesDefinition) && !(item is TagDefinition)) errors.Add(item.Id + ": unsupported definition type");
+                else if (!(item is StatDefinition) && !(item is RulesDefinition) && !(item is TagDefinition))
+                {
+                    errors.Add(item.Id + ": unsupported definition type");
+                }
             }
             return errors;
         }
@@ -219,10 +310,19 @@ namespace GamePlayArchitecture.Combat
                 var value = values[i];
                 string field = ".Stats[" + i + "]";
                 if (value.Stat == null || !definitions.TryGetValue(value.Stat, out var item) || !(item is StatDefinition stat))
-                { errors.Add(id + field + ".Stat: unknown stat " + value.Stat); continue; }
-                if (!ids.Add(value.Stat)) errors.Add(id + field + ".Stat: duplicate base " + value.Stat);
+                {
+                    errors.Add(id + field + ".Stat: unknown stat " + value.Stat);
+                    continue;
+                }
+                if (!ids.Add(value.Stat))
+                {
+                    errors.Add(id + field + ".Stat: duplicate base " + value.Stat);
+                }
+
                 if ((stat.HasMinimum && value.Value < stat.Minimum) || (stat.HasMaximum && value.Value > stat.Maximum) || (stat.Rounding == RoundingPolicy.Floor && Math.Floor(value.Value) != value.Value))
+                {
                     errors.Add(id + field + ".Value: base value outside configured limits or noninteger count (" + value.Stat + ")");
+                }
             }
         }
 
@@ -230,17 +330,37 @@ namespace GamePlayArchitecture.Combat
 
         private static void ValidateFields(object value, string path, List<string> errors)
         {
-            if (value == null) { errors.Add(path + ": required object/array is null"); return; }
+            if (value == null)
+            {
+                errors.Add(path + ": required object/array is null");
+                return;
+            }
             foreach (var field in value.GetType().GetFields(BindingFlags.Instance | BindingFlags.Public))
             {
                 var data = field.GetValue(value);
                 string name = path + "." + field.Name;
-                if (field.FieldType.IsEnum && !Enum.IsDefined(field.FieldType, data)) errors.Add(name + ": unknown strategy");
-                else if (data is double number && (double.IsNaN(number) || double.IsInfinity(number))) errors.Add(name + ": must be finite");
+                if (field.FieldType.IsEnum && !Enum.IsDefined(field.FieldType, data))
+                {
+                    errors.Add(name + ": unknown strategy");
+                }
+                else if (data is double number && (double.IsNaN(number) || double.IsInfinity(number)))
+                {
+                    errors.Add(name + ": must be finite");
+                }
                 else if (field.FieldType.IsArray)
                 {
-                    if (data == null) errors.Add(name + ": array is null");
-                    else { int index = 0; foreach (var child in (Array)data) ValidateFields(child, name + "[" + index++ + "]", errors); }
+                    if (data == null)
+                    {
+                        errors.Add(name + ": array is null");
+                    }
+                    else
+                    {
+                        int index = 0;
+                        foreach (var child in (Array)data)
+                        {
+                            ValidateFields(child, name + "[" + index++ + "]", errors);
+                        }
+                    }
                 }
             }
         }

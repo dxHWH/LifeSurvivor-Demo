@@ -7,7 +7,9 @@ namespace GamePlayArchitecture.Combat
     public sealed class CombatPermanentOfferAsset : CombatDefinitionAsset
     {
         public PermanentOfferDefinition Data = new PermanentOfferDefinition();
+
         public override Definition Definition => Data;
+
         public override void SetDefinition(Definition value) => Data = (PermanentOfferDefinition)value.Copy();
     }
 }

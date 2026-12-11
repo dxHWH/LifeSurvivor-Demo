@@ -8,7 +8,9 @@ namespace GamePlayArchitecture.Combat
     {
         public SupplyDefinition Data = new SupplyDefinition();
         public Sprite Icon;
+
         public override Definition Definition => Data;
+
         public override void SetDefinition(Definition value) => Data = (SupplyDefinition)value.Copy();
     }
 }

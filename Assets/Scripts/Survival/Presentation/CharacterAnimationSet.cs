@@ -6,12 +6,29 @@ namespace LifeSurvivor
     [CreateAssetMenu(menuName = "LifeSurvivor/Character Animation Set")]
     public sealed class CharacterAnimationSet : ScriptableObject
     {
-        [Min(1)] public float FramesPerSecond = 20;
-        public Sprite[] Idle, Up, Down, Left, Right;
+        [Min(1)]
+        public float FramesPerSecond = 20;
+        public Sprite[] Idle;
+        public Sprite[] Up;
+        public Sprite[] Down;
+        public Sprite[] Left;
+        public Sprite[] Right;
+
         public Sprite[] Frames(int direction)
         {
             switch (direction)
-            { case 1: return Up; case 2: return Down; case 3: return Left; case 4: return Right; default: return Idle; }
+            {
+                case 1:
+                    return Up;
+                case 2:
+                    return Down;
+                case 3:
+                    return Left;
+                case 4:
+                    return Right;
+                default:
+                    return Idle;
+            }
         }
     }
 }

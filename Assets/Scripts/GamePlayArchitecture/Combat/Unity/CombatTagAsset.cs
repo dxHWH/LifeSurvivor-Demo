@@ -6,7 +6,9 @@ namespace GamePlayArchitecture.Combat
     public sealed class CombatTagAsset : CombatDefinitionAsset
     {
         public TagDefinition Data = new TagDefinition();
+
         public override Definition Definition => Data;
+
         public override void SetDefinition(Definition definition) => Data = (TagDefinition)definition.Copy();
     }
 }

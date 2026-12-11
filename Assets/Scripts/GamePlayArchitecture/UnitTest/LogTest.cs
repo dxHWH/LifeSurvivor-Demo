@@ -50,7 +50,10 @@ public class LogTest : MonoBehaviour
             Application.OpenURL(Application.persistentDataPath);
         }
 
-        if (GUILayout.Button("清空控制台显示")) _guiLog = "";
+        if (GUILayout.Button("清空控制台显示"))
+        {
+            _guiLog = "";
+        }
 
         GUILayout.Space(10);
         _scrollPos = GUILayout.BeginScrollView(_scrollPos, GUILayout.Height(400), GUILayout.Width(430));
@@ -121,7 +124,10 @@ public class LogTest : MonoBehaviour
 
         // 记录开始时的文件长度，用于粗略估算增加量
         long startLength = 0;
-        if (File.Exists(_logFilePath)) startLength = new FileInfo(_logFilePath).Length;
+        if (File.Exists(_logFilePath))
+        {
+            startLength = new FileInfo(_logFilePath).Length;
+        }
 
         List<Thread> threads = new List<Thread>();
 
@@ -129,14 +135,17 @@ public class LogTest : MonoBehaviour
         {
             int threadId = i;
             Thread t = new Thread(() =>
-            {
-                for (int j = 0; j < logsPerThread; j++)
-                {
-                    // 混合写入
-                    Log.D($"Thread[{threadId}] Log Index:{j}");
-                    if (j % 100 == 0) Log.N($"Thread[{threadId}] Milestone:{j}");
-                }
-            });
+{
+    for (int j = 0; j < logsPerThread; j++)
+    {
+        // 混合写入
+        Log.D($"Thread[{threadId}] Log Index:{j}");
+        if (j % 100 == 0)
+        {
+            Log.N($"Thread[{threadId}] Milestone:{j}");
+        }
+    }
+});
             threads.Add(t);
             t.Start();
         }

@@ -7,7 +7,9 @@ namespace GamePlayArchitecture.Combat
     public sealed class CombatDropTableAsset : CombatDefinitionAsset
     {
         public DropTableDefinition Data = new DropTableDefinition();
+
         public override Definition Definition => Data;
+
         public override void SetDefinition(Definition value) => Data = (DropTableDefinition)value.Copy();
     }
 }

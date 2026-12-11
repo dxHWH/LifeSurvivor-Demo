@@ -4,8 +4,8 @@ using System;
 namespace GamePlayArchitecture
 {
     /// <summary>
-    /// °üº¬¸´ÔÓ±ÈÈü×´Ì¬»úµÄÄ£Ê½Àà¡£
-    /// ½ö¶¨Òå×´Ì¬ÓëÁ÷³Ì¿ò¼Ü£¬¾ßÌåÁ÷×ªÌõ¼ş£¨Èçµ¹¼ÆÊ±£©ÓÉ×ÓÀàÊµÏÖ¡£
+    /// åŒ…å«å¤æ‚æ¯”èµ›çŠ¶æ€æœºçš„æ¨¡å¼ç±»ã€‚
+    /// ä»…å®šä¹‰çŠ¶æ€ä¸æµç¨‹æ¡†æ¶ï¼Œå…·ä½“æµè½¬æ¡ä»¶ï¼ˆå¦‚å€’è®¡æ—¶ï¼‰ç”±å­ç±»å®ç°ã€‚
     /// </summary>
     public class AGameMode : AGameModeBase
     {
@@ -15,41 +15,41 @@ namespace GamePlayArchitecture
 
         override protected void InitGameState()
         {
-            // 1. »ñÈ¡Ó¦¸ÃÉú³ÉµÄ¾ßÌåÀàĞÍ
+            // 1. è·å–åº”è¯¥ç”Ÿæˆçš„å…·ä½“ç±»å‹
             Type stateType = GameStateClass;
 
-            // 2. ¶¯Ì¬Éú³ÉÎïÌå
+            // 2. åŠ¨æ€ç”Ÿæˆç‰©ä½“
             GameObject gsObj = new GameObject($"GameState_{this.GetType().Name}");
 
-            // 3. Ê¹ÓÃ·´Éä°æµÄ AddComponent£¬¶¯Ì¬¹ÒÔØ¶ÔÓ¦µÄ×ÓÀà¼Æ·Ö°å£¡
+            // 3. ä½¿ç”¨åå°„ç‰ˆçš„ AddComponentï¼ŒåŠ¨æ€æŒ‚è½½å¯¹åº”çš„å­ç±»è®¡åˆ†æ¿ï¼
             base.GameState = gsObj.AddComponent(stateType) as AGameState;
 
-            // 4. È¨Íşµ£±££º²ÃÅĞÇ××ÔÈ¥ÊÀ½çÖĞĞÄ×¢²á£¡
+            // 4. æƒå¨æ‹…ä¿ï¼šè£åˆ¤äº²è‡ªå»ä¸–ç•Œä¸­å¿ƒæ³¨å†Œï¼
             if (World.HasInstance)
             {
                 World.Instance.RegisterGameState(this, GameState);
             }
 
-            // 5. ¶¯Ì¬ÈÕÖ¾£¬Ë­µ÷ÓÃµÄ´òÓ¡Ë­µÄÃû×Ö
-            Log.N($"[{this.GetType().Name}] ×¨Êô¼Æ·Ö°å ({stateType.Name}) ÒÑ¾ÍÎ»£¬²¢ÓÉ GameMode µ£±£×¢²áÍê±Ï£¡");
+            // 5. åŠ¨æ€æ—¥å¿—ï¼Œè°è°ƒç”¨çš„æ‰“å°è°çš„åå­—
+            Log.N($"[{this.GetType().Name}] ä¸“å±è®¡åˆ†æ¿ ({stateType.Name}) å·²å°±ä½ï¼Œå¹¶ç”± GameMode æ‹…ä¿æ³¨å†Œå®Œæ¯•ï¼");
         }
 
         public override void StartPlay()
         {
             base.StartPlay();
 
-            // »ùÀàÖ»¸ºÔğÇĞÈë»ù´¡×´Ì¬£¬²»¸ºÔğ¾ßÌåµÄ¼ÆÊ±Âß¼­
+            // åŸºç±»åªè´Ÿè´£åˆ‡å…¥åŸºç¡€çŠ¶æ€ï¼Œä¸è´Ÿè´£å…·ä½“çš„è®¡æ—¶é€»è¾‘
             if (GameState != null)
             {
                 GameState.SetMatchState(AGameState.EMatchState.WaitingToStart);
             }
-            Log.N("[GameMode] ½øÈëµÈ´ı½×¶Î...");
+            Log.N("[GameMode] è¿›å…¥ç­‰å¾…é˜¶æ®µ...");
         }
 
-        // Ìá¹©¸ø×ÓÀàµ÷ÓÃµÄÕıÊ½¿ªÊ¼½Ó¿Ú
+        // æä¾›ç»™å­ç±»è°ƒç”¨çš„æ­£å¼å¼€å§‹æ¥å£
         protected virtual void StartMatch()
         {
-            Log.N("[GameMode] ±ÈÈüÕıÊ½¿ªÊ¼£¡");
+            Log.N("[GameMode] æ¯”èµ›æ­£å¼å¼€å§‹ï¼");
 
             if (GameState != null)
             {
@@ -57,9 +57,9 @@ namespace GamePlayArchitecture
             }
         }
 
-        override public  void EndMatch()
+        override public void EndMatch()
         {
-            Log.N("[GameMode] ±ÈÈü½áÊø£¬×¼±¸½áËã£¡");
+            Log.N("[GameMode] æ¯”èµ›ç»“æŸï¼Œå‡†å¤‡ç»“ç®—ï¼");
 
             if (GameState != null)
             {

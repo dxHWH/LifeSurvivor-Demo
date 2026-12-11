@@ -2,7 +2,13 @@ using System;
 
 namespace GamePlayArchitecture.Combat
 {
-    public enum AbilityTaskState { Running, Completed, Cancelled, TimedOut }
+    public enum AbilityTaskState
+    {
+        Running,
+        Completed,
+        Cancelled,
+        TimedOut
+    }
 
     /// <summary>
     /// 一次技能执行拥有的工作。先锁定完成状态、停止计时并移出运行实例，再调用后续阶段；
@@ -12,23 +18,56 @@ namespace GamePlayArchitecture.Combat
     {
         protected readonly AbilityExecution Execution;
         protected TimerHandle Timer = TimerHandle.Invalid;
-        public AbilityTaskState State { get; private set; } = AbilityTaskState.Running;
-        protected AbilityTask(AbilityExecution execution) { Execution = execution; execution.Track(this); }
+
+        public AbilityTaskState State
+        {
+            get;
+            private set;
+        } = AbilityTaskState.Running;
+
+        protected AbilityTask(AbilityExecution execution)
+        {
+            Execution = execution;
+            execution.Track(this);
+        }
+
         protected void Finish(AbilityTaskState state, Action continuation)
         {
-            if (State != AbilityTaskState.Running) return;
-            if (!Execution.IsActive || !Execution.Owner.IsAlive) { Dispose(); return; }
+            if (State != AbilityTaskState.Running)
+            {
+                return;
+            }
+
+            if (!Execution.IsActive || !Execution.Owner.IsAlive)
+            {
+                Dispose();
+                return;
+            }
             State = state;
-            Execution.Owner.World.Timers.StopTimer(Timer); Timer = TimerHandle.Invalid;
+            Execution.Owner.World.Timers.StopTimer(Timer);
+            Timer = TimerHandle.Invalid;
             Execution.Untrack(this);
-            try { continuation?.Invoke(); }
-            catch { Execution.Fail(AbilityFailure.Faulted); throw; }
+            try
+            {
+                continuation?.Invoke();
+            }
+            catch
+            {
+                Execution.Fail(AbilityFailure.Faulted);
+                throw;
+            }
         }
+
         public void Dispose()
         {
-            if (State != AbilityTaskState.Running) return;
+            if (State != AbilityTaskState.Running)
+            {
+                return;
+            }
+
             State = AbilityTaskState.Cancelled;
-            Execution.Owner.World.Timers.StopTimer(Timer); Timer = TimerHandle.Invalid;
+            Execution.Owner.World.Timers.StopTimer(Timer);
+            Timer = TimerHandle.Invalid;
             Execution.Untrack(this);
         }
     }
@@ -43,7 +82,11 @@ namespace GamePlayArchitecture.Combat
                 Timer = execution.Owner.World.Timers.ScheduleAt(execution.Owner.World.Time + seconds,
                     () => Finish(AbilityTaskState.Completed, completed), usesBudget: false, group: long.MaxValue);
             }
-            catch { Dispose(); throw; }
+            catch
+            {
+                Dispose();
+                throw;
+            }
         }
     }
 
@@ -52,20 +95,33 @@ namespace GamePlayArchitecture.Combat
     {
         private readonly string _tag;
         private readonly Action<AbilitySignal> _completed;
+
         internal WaitGameplayEventTask(AbilityExecution execution, string tag, double timeout, Action<AbilitySignal> completed) : base(execution)
         {
-            _tag = tag; _completed = completed;
+            _tag = tag;
+            _completed = completed;
             try
             {
                 if (timeout > 0)
+                {
                     Timer = execution.Owner.World.Timers.ScheduleAt(execution.Owner.World.Time + timeout,
                         () => Finish(AbilityTaskState.TimedOut, () => execution.Fail(AbilityFailure.Timeout)), usesBudget: false, group: long.MaxValue);
+                }
             }
-            catch { Dispose(); throw; }
+            catch
+            {
+                Dispose();
+                throw;
+            }
         }
+
         internal bool Signal(AbilitySignal signal)
         {
-            if (State != AbilityTaskState.Running || signal.Tag != _tag) return false;
+            if (State != AbilityTaskState.Running || signal.Tag != _tag)
+            {
+                return false;
+            }
+
             Finish(AbilityTaskState.Completed, () => _completed?.Invoke(signal));
             return true;
         }
